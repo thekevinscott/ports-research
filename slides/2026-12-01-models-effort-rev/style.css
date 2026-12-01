@@ -57,6 +57,8 @@
 .nb-table thead th { color: var(--muted); font-weight: 600; }
 .nb-table.small { font-size: .68rem; }
 .nb-table.small th, .nb-table.small td { padding: 2px 5px; }
+.nb-table.tiny { font-size: .5rem; line-height: 1; }
+.nb-table.tiny th, .nb-table.tiny td { padding: 0 5px; }
 .nb-table td.dim { color: var(--muted); }
 .nb-table td.hot { font-weight: 700; color: var(--accent); }
 .nb-note { margin-top: 8px; color: var(--muted); font-size: .8rem; }

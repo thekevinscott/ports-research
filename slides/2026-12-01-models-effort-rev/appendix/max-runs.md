@@ -2,7 +2,7 @@
 
 # max against very high: 30 runs so far, 1 to 9 per cell
 
-<table class="nb-table small">
+<table class="nb-table small tiny">
 <thead><tr><th>direction</th><th>model</th><th>effort</th><th>n</th><th>wall min</th><th>tokens</th><th>cost $</th><th>LOC</th><th>diff lines</th><th>behaviour %</th><th>API %</th><th>driven</th></tr></thead>
 <tr><td>Python → TypeScript</td><td>Fable</td><td>very high</td><td>12</td><td>31.3</td><td>5,205,744</td><td>14.36</td><td>1,036</td><td>1,676</td><td>–</td><td>–</td><td>–</td></tr>
 <tr><td>Python → TypeScript</td><td>Fable</td><td>max</td><td>12</td><td>43.6</td><td>5,139,142</td><td>17.74</td><td>1,026</td><td>1,684</td><td>–</td><td>–</td><td>–</td></tr>
