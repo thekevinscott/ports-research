@@ -15,8 +15,12 @@ const MODELS = [
   ['claude-opus-5-5', 'Opus'],
   ['claude-sonnet-5-5', 'Sonnet'],
   ['claude-haiku-5-5', 'Haiku'],
+  ['gpt-6.1-sol', 'GPT-6.1 Sol'],
+  ['gpt-6.1-terra', 'GPT-6.1 Terra'],
+  ['gpt-6-astra', 'GPT-6 Astra'],
+  ['gpt-6-luna', 'GPT-6 Luna'],
 ]
-const EFFORTS = [['low', 'low'], ['medium', 'medium'], ['high', 'high'], ['xhigh', 'very high']]
+const EFFORTS = [['low', 'low'], ['medium', 'medium'], ['high', 'high'], ['xhigh', 'very high'], ['max', 'max']]
 const UNIT = [['off', 'no unit tests'], ['on', 'unit tests']]
 const INTEGRATION = [['none', 'none'], ['source', 'source'], ['target', 'target'], ['both', 'both']]
 const CONDITION = {
@@ -69,7 +73,7 @@ function colour(value) {
   const [a, b] = [RAMP[i], RAMP[i + 1]]
   return `#${hex(mix(a.slice(1, 3), b.slice(1, 3)))}${hex(mix(a.slice(3, 5), b.slice(3, 5)))}${hex(mix(a.slice(5, 7), b.slice(5, 7)))}`
 }
-const left = computed(() => active.value === 'tests' ? 84 : 52)
+const left = computed(() => active.value === 'tests' ? 84 : 88)
 const top = 18
 </script>
 

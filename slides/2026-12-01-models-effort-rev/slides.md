@@ -6,7 +6,7 @@ layout: cover
 qr: false
 ---
 
-<div class="eyebrow">NYC AI Co-working<span class="date">2026-10-29</span></div>
+<div class="eyebrow">NYC AI Co-working<span class="date">2026-10-29 · revised 2026-12-01</span></div>
 
 # Asking Agents To<br>Port Codebases
 

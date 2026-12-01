@@ -18,9 +18,10 @@ from src.Codebase import exclude_args, pinned_reference, run_git_diff  # noqa: E
 from src.corpus import EXCLUDE_BY_LANGUAGE, REFERENCE  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).parent))
+from cost_metrics import MODELS  # noqa: E402
 from run_metrics import condition  # noqa: E402
 
-EFFORTS = ["low", "medium", "high", "xhigh"]
+EFFORTS = ["low", "medium", "high", "xhigh", "max"]
 
 
 def main() -> None:
@@ -37,7 +38,7 @@ def main() -> None:
         params = run.get("params") or {}
         if run.get("exit_code") != 0 or run.get("excluded"):
             continue
-        if args.by == "model-effort" and params.get("effort") not in EFFORTS:
+        if args.by == "model-effort" and (params.get("effort") not in EFFORTS or params.get("model") not in MODELS):
             continue
         target = "javascript" if params["source-language"] == "python" else "python"
         if not any(path.is_file() for path in (run_json.parent / "ported_implementation").rglob("*")):
