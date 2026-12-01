@@ -80,6 +80,8 @@ def describe_cli():
         invoke(SOURCE_LANGUAGE)
         gbnf_experiment.assert_called_once_with(
             agent=claude_agent.return_value,
+            model="claude-opus-5",
+            effort="high",
             run_directory=output,
             source_language="javascript",
             include_unit_tests=False,
@@ -231,6 +233,11 @@ def describe_cli():
         assert isinstance(agent, PiAgent)
         assert (agent.provider, agent.model, agent.host_home) == ("rcllm", "default:max", pi_home)
         claude_agent.assert_not_called()
+
+    def it_records_glm_under_the_model_and_effort_given(gbnf_experiment, pi_home, invoke):
+        invoke([*SOURCE_LANGUAGE, "--model", "glm-5.3-flash", "--effort", "max", "--pi-home", str(pi_home)])
+        kwargs = gbnf_experiment.call_args.kwargs
+        assert (kwargs["model"], kwargs["effort"]) == ("glm-5.3-flash", "max")
 
     def it_rejects_an_unknown_glm_model(gbnf_experiment, pi_home, invoke):
         result = invoke([*SOURCE_LANGUAGE, "--model", "glm-4.6", "--pi-home", str(pi_home)])

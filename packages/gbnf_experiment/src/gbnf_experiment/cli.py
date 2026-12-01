@@ -65,6 +65,8 @@ def cli(
     asyncio.run(
         run_gbnf_experiment(
             agent=agent,
+            model=model,
+            effort=effort,
             run_directory=run_directory,
             source_language=source_language,
             include_unit_tests=include_unit_tests == "1",

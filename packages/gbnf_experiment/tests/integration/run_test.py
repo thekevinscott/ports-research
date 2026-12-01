@@ -66,7 +66,9 @@ def experiment(data_directory, docker_daemon, claude_home):
         agent = ClaudeAgent(model=model, effort=effort, host_home=claude_home)
         run_directory = data_directory / f"run-{len(list(data_directory.glob('run-*')))}"
         run_directory.mkdir(parents=True)
-        await run_gbnf_experiment(**{"agent": agent, "run_directory": run_directory, **CONFIG, **kwargs})
+        await run_gbnf_experiment(
+            **{"agent": agent, "model": model, "effort": effort, "run_directory": run_directory, **CONFIG, **kwargs}
+        )
 
     return run
 
@@ -539,7 +541,9 @@ def describe_the_kept_container():
     def attempt(run_directory, docker_daemon, claude_home):
         async def attempt():
             agent = ClaudeAgent(model="claude-opus-5", effort="high", host_home=claude_home)
-            await run_gbnf_experiment(agent=agent, run_directory=run_directory, **CONFIG)
+            await run_gbnf_experiment(
+                agent=agent, model="claude-opus-5", effort="high", run_directory=run_directory, **CONFIG
+            )
 
         return attempt
 

@@ -5,7 +5,7 @@ from unittest.mock import DEFAULT, Mock, patch
 
 import pytest
 
-from botbox import ClaudeAgent, CodexAgent, RunResult
+from botbox import ClaudeAgent, CodexAgent, PiAgent, RunResult
 from prompt import Prompt
 
 from gbnf_experiment.run_gbnf_experiment import PROMPT_PATH, AgentFailed, run_gbnf_experiment
@@ -98,6 +98,8 @@ AGENT.sessions_dir = ".claude/projects"
 
 CONFIG = {
     "agent": AGENT,
+    "model": "claude-opus-5",
+    "effort": "high",
     "run_directory": Path("/experiments/v2-models-effort/runs/brave-otter"),
     "source_language": "javascript",
     "include_unit_tests": False,
@@ -126,6 +128,8 @@ def describe_the_signature():
         "omitted",
         [
             "agent",
+            "model",
+            "effort",
             "run_directory",
             "source_language",
             "include_unit_tests",
@@ -351,6 +355,8 @@ def describe_the_manifest():
         chosen.sessions_dir = ".claude/projects"
         await experiment(
             agent=chosen,
+            model="claude-sonnet-4-5",
+            effort="low",
             source_language="python",
             include_source_integration_tests=True,
         )
@@ -364,6 +370,20 @@ def describe_the_manifest():
             "effort": "low",
             "model": "claude-sonnet-4-5",
         }
+
+    async def it_records_the_model_and_effort_it_was_given_not_the_agent_s(
+        experiment,
+        prepare_reference_implementation,
+        port_codebase,
+        write_manifest,
+    ):
+        pi = Mock(spec=PiAgent, name="pi", model="default:max")
+        pi.sessions_dir = ".pi/sessions"
+        with patch("gbnf_experiment.run_gbnf_experiment.reported_error", return_value=None):
+            await experiment(agent=pi, model="glm-5.3-flash", effort="max")
+        condition = write_manifest.call_args.kwargs["condition"]
+        assert (condition["model"], condition["effort"]) == ("glm-5.3-flash", "max")
+        assert condition["name"].endswith("_effort-max_model-glm-5.3-flash")
 
     async def it_records_the_pinned_commit(
         experiment,
