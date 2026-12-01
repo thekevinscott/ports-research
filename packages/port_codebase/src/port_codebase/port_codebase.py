@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from adocker import Container, DockerException, Volume
-from botbox import Agent, Botbox, ClaudeAgent, CodexAgent, RunResult
+from botbox import Agent, Botbox, ClaudeAgent, CodexAgent, PiAgent, RunResult
 
 from prompt import Prompt
 
@@ -10,6 +10,7 @@ PROMPT_PATH = Path(__file__).parent / "prompts" / "prompt.txt"
 DOCKERFILES = {
     ClaudeAgent: Path(__file__).parent / "Dockerfile.claude",
     CodexAgent: Path(__file__).parent / "Dockerfile.codex",
+    PiAgent: Path(__file__).parent / "Dockerfile.pi",
 }
 CONTINUE_PROMPT = "Continue the port where you left off."
 
