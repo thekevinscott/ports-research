@@ -24,6 +24,17 @@
  {
   "direction": "javascript\u2192python",
   "model": "claude-fable-5-1",
+  "effort": "max",
+  "ports": 12,
+  "pair_lines_median": 1947,
+  "pair_pct_median": 51.1,
+  "pairs": 66,
+  "reference_lines_median": 2327,
+  "reference_pct_median": 30.4
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "claude-fable-5-1",
   "effort": "medium",
   "ports": 12,
   "pair_lines_median": 912,
@@ -64,6 +75,17 @@
   "pairs": 66,
   "reference_lines_median": 2785,
   "reference_pct_median": 1.4
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "claude-haiku-5-5",
+  "effort": "max",
+  "ports": 12,
+  "pair_lines_median": 1639,
+  "pair_pct_median": 45.4,
+  "pairs": 66,
+  "reference_lines_median": 2630,
+  "reference_pct_median": 16.5
  },
  {
   "direction": "javascript\u2192python",
@@ -112,6 +134,17 @@
  {
   "direction": "javascript\u2192python",
   "model": "claude-opus-5-5",
+  "effort": "max",
+  "ports": 12,
+  "pair_lines_median": 1618,
+  "pair_pct_median": 56.2,
+  "pairs": 66,
+  "reference_lines_median": 2377,
+  "reference_pct_median": 31.7
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "claude-opus-5-5",
   "effort": "medium",
   "ports": 12,
   "pair_lines_median": 1112,
@@ -156,6 +189,17 @@
  {
   "direction": "javascript\u2192python",
   "model": "claude-sonnet-5-5",
+  "effort": "max",
+  "ports": 12,
+  "pair_lines_median": 1710,
+  "pair_pct_median": 56.3,
+  "pairs": 66,
+  "reference_lines_median": 2414,
+  "reference_pct_median": 32.4
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "claude-sonnet-5-5",
   "effort": "medium",
   "ports": 12,
   "pair_lines_median": 510,
@@ -174,6 +218,226 @@
   "pairs": 66,
   "reference_lines_median": 2198,
   "reference_pct_median": 33.6
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "ports": 12,
+  "pair_lines_median": 2232,
+  "pair_pct_median": 13.4,
+  "pairs": 66,
+  "reference_lines_median": 2714,
+  "reference_pct_median": 3.3
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "gpt-6-astra",
+  "effort": "low",
+  "ports": 12,
+  "pair_lines_median": 1238,
+  "pair_pct_median": 4.3,
+  "pairs": 66,
+  "reference_lines_median": 2518,
+  "reference_pct_median": 0.5
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "gpt-6-astra",
+  "effort": "max",
+  "ports": 12,
+  "pair_lines_median": 1192,
+  "pair_pct_median": 62.4,
+  "pairs": 66,
+  "reference_lines_median": 2409,
+  "reference_pct_median": 24.4
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "gpt-6-astra",
+  "effort": "medium",
+  "ports": 12,
+  "pair_lines_median": 1397,
+  "pair_pct_median": 36.7,
+  "pairs": 66,
+  "reference_lines_median": 2670,
+  "reference_pct_median": 0.6
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "gpt-6-astra",
+  "effort": "xhigh",
+  "ports": 12,
+  "pair_lines_median": 1035,
+  "pair_pct_median": 64.6,
+  "pairs": 66,
+  "reference_lines_median": 2314,
+  "reference_pct_median": 24.1
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "ports": 12,
+  "pair_lines_median": 790,
+  "pair_pct_median": 21.1,
+  "pairs": 66,
+  "reference_lines_median": 2153,
+  "reference_pct_median": 0.0
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "ports": 12,
+  "pair_lines_median": 656,
+  "pair_pct_median": 15.8,
+  "pairs": 66,
+  "reference_lines_median": 2009,
+  "reference_pct_median": 0.0
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "gpt-6-luna",
+  "effort": "max",
+  "ports": 12,
+  "pair_lines_median": 2498,
+  "pair_pct_median": 2.9,
+  "pairs": 66,
+  "reference_lines_median": 2993,
+  "reference_pct_median": 0.5
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "ports": 12,
+  "pair_lines_median": 633,
+  "pair_pct_median": 14.4,
+  "pairs": 66,
+  "reference_lines_median": 1957,
+  "reference_pct_median": 0.0
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "ports": 12,
+  "pair_lines_median": 2224,
+  "pair_pct_median": 0.8,
+  "pairs": 66,
+  "reference_lines_median": 2638,
+  "reference_pct_median": 1.2
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "ports": 12,
+  "pair_lines_median": 956,
+  "pair_pct_median": 65.9,
+  "pairs": 66,
+  "reference_lines_median": 2252,
+  "reference_pct_median": 24.5
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "ports": 12,
+  "pair_lines_median": 1082,
+  "pair_pct_median": 0.2,
+  "pairs": 66,
+  "reference_lines_median": 2027,
+  "reference_pct_median": 0.5
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "gpt-6.1-sol",
+  "effort": "max",
+  "ports": 12,
+  "pair_lines_median": 1172,
+  "pair_pct_median": 61.4,
+  "pairs": 66,
+  "reference_lines_median": 2378,
+  "reference_pct_median": 24.5
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "gpt-6.1-sol",
+  "effort": "medium",
+  "ports": 12,
+  "pair_lines_median": 2118,
+  "pair_pct_median": 8.1,
+  "pairs": 66,
+  "reference_lines_median": 2690,
+  "reference_pct_median": 1.0
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "ports": 12,
+  "pair_lines_median": 1089,
+  "pair_pct_median": 63.2,
+  "pairs": 66,
+  "reference_lines_median": 2324,
+  "reference_pct_median": 24.3
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "gpt-6.1-terra",
+  "effort": "high",
+  "ports": 12,
+  "pair_lines_median": 447,
+  "pair_pct_median": 39.7,
+  "pairs": 66,
+  "reference_lines_median": 1988,
+  "reference_pct_median": 0.2
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "ports": 12,
+  "pair_lines_median": 458,
+  "pair_pct_median": 36.6,
+  "pairs": 66,
+  "reference_lines_median": 1978,
+  "reference_pct_median": 0.0
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "gpt-6.1-terra",
+  "effort": "max",
+  "ports": 12,
+  "pair_lines_median": 1112,
+  "pair_pct_median": 58.8,
+  "pairs": 66,
+  "reference_lines_median": 2261,
+  "reference_pct_median": 24.0
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "ports": 12,
+  "pair_lines_median": 461,
+  "pair_pct_median": 39.3,
+  "pairs": 66,
+  "reference_lines_median": 1983,
+  "reference_pct_median": 0.0
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "ports": 12,
+  "pair_lines_median": 744,
+  "pair_pct_median": 27.1,
+  "pairs": 66,
+  "reference_lines_median": 2058,
+  "reference_pct_median": 0.6
  },
  {
   "direction": "python\u2192javascript",
@@ -196,6 +460,17 @@
   "pairs": 66,
   "reference_lines_median": 1726,
   "reference_pct_median": 40.8
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "claude-fable-5-1",
+  "effort": "max",
+  "ports": 12,
+  "pair_lines_median": 686,
+  "pair_pct_median": 76.1,
+  "pairs": 66,
+  "reference_lines_median": 1684,
+  "reference_pct_median": 41.3
  },
  {
   "direction": "python\u2192javascript",
@@ -244,6 +519,17 @@
  {
   "direction": "python\u2192javascript",
   "model": "claude-haiku-5-5",
+  "effort": "max",
+  "ports": 12,
+  "pair_lines_median": 3948,
+  "pair_pct_median": 30.9,
+  "pairs": 66,
+  "reference_lines_median": 2604,
+  "reference_pct_median": 9.5
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "claude-haiku-5-5",
   "effort": "medium",
   "ports": 12,
   "pair_lines_median": 1018,
@@ -284,6 +570,17 @@
   "pairs": 66,
   "reference_lines_median": 2500,
   "reference_pct_median": 8.2
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "claude-opus-5-5",
+  "effort": "max",
+  "ports": 12,
+  "pair_lines_median": 1408,
+  "pair_pct_median": 58.2,
+  "pairs": 66,
+  "reference_lines_median": 2784,
+  "reference_pct_median": 8.9
  },
  {
   "direction": "python\u2192javascript",
@@ -332,6 +629,17 @@
  {
   "direction": "python\u2192javascript",
   "model": "claude-sonnet-5-5",
+  "effort": "max",
+  "ports": 12,
+  "pair_lines_median": 1814,
+  "pair_pct_median": 47.0,
+  "pairs": 66,
+  "reference_lines_median": 2063,
+  "reference_pct_median": 33.3
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "claude-sonnet-5-5",
   "effort": "medium",
   "ports": 12,
   "pair_lines_median": 2151,
@@ -350,5 +658,225 @@
   "pairs": 66,
   "reference_lines_median": 2857,
   "reference_pct_median": 3.7
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "ports": 12,
+  "pair_lines_median": 808,
+  "pair_pct_median": 68.6,
+  "pairs": 66,
+  "reference_lines_median": 2682,
+  "reference_pct_median": 1.3
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "gpt-6-astra",
+  "effort": "low",
+  "ports": 12,
+  "pair_lines_median": 1954,
+  "pair_pct_median": 0.0,
+  "pairs": 66,
+  "reference_lines_median": 2484,
+  "reference_pct_median": 0.0
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "gpt-6-astra",
+  "effort": "max",
+  "ports": 12,
+  "pair_lines_median": 1058,
+  "pair_pct_median": 65.1,
+  "pairs": 66,
+  "reference_lines_median": 2947,
+  "reference_pct_median": 0.0
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "gpt-6-astra",
+  "effort": "medium",
+  "ports": 12,
+  "pair_lines_median": 1075,
+  "pair_pct_median": 49.0,
+  "pairs": 66,
+  "reference_lines_median": 2452,
+  "reference_pct_median": 0.0
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "gpt-6-astra",
+  "effort": "xhigh",
+  "ports": 12,
+  "pair_lines_median": 790,
+  "pair_pct_median": 71.5,
+  "pairs": 66,
+  "reference_lines_median": 2825,
+  "reference_pct_median": 0.0
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "ports": 12,
+  "pair_lines_median": 1020,
+  "pair_pct_median": 13.3,
+  "pairs": 66,
+  "reference_lines_median": 2018,
+  "reference_pct_median": 0.0
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "ports": 12,
+  "pair_lines_median": 922,
+  "pair_pct_median": 0.0,
+  "pairs": 66,
+  "reference_lines_median": 1926,
+  "reference_pct_median": 0.0
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "gpt-6-luna",
+  "effort": "max",
+  "ports": 12,
+  "pair_lines_median": 2535,
+  "pair_pct_median": 12.6,
+  "pairs": 66,
+  "reference_lines_median": 2949,
+  "reference_pct_median": 0.0
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "ports": 12,
+  "pair_lines_median": 658,
+  "pair_pct_median": 15.6,
+  "pairs": 66,
+  "reference_lines_median": 1826,
+  "reference_pct_median": 0.0
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "ports": 12,
+  "pair_lines_median": 2430,
+  "pair_pct_median": 0.0,
+  "pairs": 66,
+  "reference_lines_median": 2827,
+  "reference_pct_median": 0.0
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "ports": 12,
+  "pair_lines_median": 1292,
+  "pair_pct_median": 51.2,
+  "pairs": 66,
+  "reference_lines_median": 2772,
+  "reference_pct_median": 0.1
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "ports": 12,
+  "pair_lines_median": 1116,
+  "pair_pct_median": 44.4,
+  "pairs": 66,
+  "reference_lines_median": 2414,
+  "reference_pct_median": 0.0
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "gpt-6.1-sol",
+  "effort": "max",
+  "ports": 12,
+  "pair_lines_median": 1018,
+  "pair_pct_median": 66.5,
+  "pairs": 66,
+  "reference_lines_median": 2976,
+  "reference_pct_median": 0.0
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "gpt-6.1-sol",
+  "effort": "medium",
+  "ports": 12,
+  "pair_lines_median": 2224,
+  "pair_pct_median": 0.2,
+  "pairs": 66,
+  "reference_lines_median": 2600,
+  "reference_pct_median": 0.0
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "ports": 12,
+  "pair_lines_median": 858,
+  "pair_pct_median": 70.0,
+  "pairs": 66,
+  "reference_lines_median": 2882,
+  "reference_pct_median": 0.0
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "gpt-6.1-terra",
+  "effort": "high",
+  "ports": 12,
+  "pair_lines_median": 1022,
+  "pair_pct_median": 12.2,
+  "pairs": 66,
+  "reference_lines_median": 2020,
+  "reference_pct_median": 0.0
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "ports": 12,
+  "pair_lines_median": 456,
+  "pair_pct_median": 38.4,
+  "pairs": 66,
+  "reference_lines_median": 1821,
+  "reference_pct_median": 0.0
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "gpt-6.1-terra",
+  "effort": "max",
+  "ports": 12,
+  "pair_lines_median": 1408,
+  "pair_pct_median": 49.8,
+  "pairs": 66,
+  "reference_lines_median": 2814,
+  "reference_pct_median": 0.5
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "ports": 12,
+  "pair_lines_median": 624,
+  "pair_pct_median": 32.0,
+  "pairs": 66,
+  "reference_lines_median": 1886,
+  "reference_pct_median": 0.0
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "gpt-6.1-terra",
+  "effort": "xhigh",
+  "ports": 12,
+  "pair_lines_median": 1979,
+  "pair_pct_median": 0.3,
+  "pairs": 66,
+  "reference_lines_median": 2467,
+  "reference_pct_median": 0.1
  }
 ]
