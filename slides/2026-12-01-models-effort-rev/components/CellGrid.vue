@@ -75,17 +75,18 @@ function colour(value) {
 }
 const left = computed(() => active.value === 'tests' ? 84 : 88)
 const top = 18
+const size = computed(() => Math.min(props.cell, Math.floor(280 / layout.value.rows.length)))
 </script>
 
 <template>
   <div class="block">
     <div v-if="title" class="title">{{ title }}</div>
-    <svg v-if="data" :width="left + layout.cols.length * cell" :height="top + layout.rows.length * cell" :viewBox="`0 0 ${left + layout.cols.length * cell} ${top + layout.rows.length * cell}`">
-      <text v-for="([id, label], i) in layout.cols" :key="id" :x="left + (i + 0.5) * cell" :y="top - 6" class="label" text-anchor="middle">{{ label }}</text>
-      <text v-for="([id, label], i) in layout.rows" :key="id" :x="left - 6" :y="top + (i + 0.5) * cell + 4" class="label" text-anchor="end">{{ label }}</text>
+    <svg v-if="data" :width="left + layout.cols.length * size" :height="top + layout.rows.length * size" :viewBox="`0 0 ${left + layout.cols.length * size} ${top + layout.rows.length * size}`">
+      <text v-for="([id, label], i) in layout.cols" :key="id" :x="left + (i + 0.5) * size" :y="top - 6" class="label" text-anchor="middle">{{ label }}</text>
+      <text v-for="([id, label], i) in layout.rows" :key="id" :x="left - 6" :y="top + (i + 0.5) * size + 4" class="label" text-anchor="end">{{ label }}</text>
       <g v-for="c in cells" :key="c.row + ':' + c.col">
-        <rect :x="left + c.col * cell + 1" :y="top + c.row * cell + 1" :width="cell - 2" :height="cell - 2" :fill="colour(c.value)" rx="3"><title>{{ c.model }} {{ c.effort ?? c.condition }}: median {{ c.pair_lines_median }} diff lines between ports ({{ c.pair_pct_median }}% similar) over {{ c.pairs }} pairs of {{ c.ports }} ports; median {{ c.reference_lines_median }} lines vs the reference</title></rect>
-        <text :x="left + (c.col + 0.5) * cell" :y="top + (c.row + 0.5) * cell + 5" class="value" text-anchor="middle" :fill="t(c.value) > 0.5 ? '#fff' : '#17243a'">{{ c.value }}</text>
+        <rect :x="left + c.col * size + 1" :y="top + c.row * size + 1" :width="size - 2" :height="size - 2" :fill="colour(c.value)" rx="3"><title>{{ c.model }} {{ c.effort ?? c.condition }}: median {{ c.pair_lines_median }} diff lines between ports ({{ c.pair_pct_median }}% similar) over {{ c.pairs }} pairs of {{ c.ports }} ports; median {{ c.reference_lines_median }} lines vs the reference</title></rect>
+        <text :x="left + (c.col + 0.5) * size" :y="top + (c.row + 0.5) * size + 5" class="value" :font-size="Math.min(14, Math.round(size * 0.34))" text-anchor="middle" :fill="t(c.value) > 0.5 ? '#fff' : '#17243a'">{{ c.value }}</text>
       </g>
     </svg>
   </div>
@@ -95,5 +96,5 @@ const top = 18
 .block { display: inline-block; }
 .title { font-size: 12px; font-weight: 600; color: #17243a; margin-bottom: 2px; }
 .label { font-size: 10px; fill: #61718a; }
-.value { font-size: 14px; font-weight: 600; }
+.value { font-weight: 600; }
 </style>
