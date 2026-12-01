@@ -1,0 +1,1386 @@
+{
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300
+    },
+    "axis": {
+      "labelAngle": -45
+    },
+    "axisX": {
+      "labelAngle": -37.5
+    }
+  },
+  "concat": [
+    {
+      "layer": [
+        {
+          "mark": {
+            "type": "rule",
+            "color": "#4c78a8",
+            "opacity": 0.25,
+            "strokeWidth": 8
+          },
+          "encoding": {
+            "x": {
+              "axis": {
+                "labelExpr": "[datum.label, {'none': 'n=12', 'unit': 'n=12', 'source': 'n=12', 'target': 'n=12', 'unit + source': 'n=12', 'unit + target': 'n=12', 'source + target': 'n=12', 'all': 'n=12'}[datum.label]]"
+              },
+              "field": "condition",
+              "scale": {
+                "domain": [
+                  "none",
+                  "unit",
+                  "source",
+                  "target",
+                  "unit + source",
+                  "unit + target",
+                  "source + target",
+                  "all"
+                ],
+                "paddingInner": 0.25,
+                "paddingOuter": 0.125
+              },
+              "sort": [
+                "none",
+                "unit",
+                "source",
+                "target",
+                "unit + source",
+                "unit + target",
+                "source + target",
+                "all"
+              ],
+              "title": "test inclusion",
+              "type": "nominal"
+            },
+            "y": {
+              "aggregate": "q1",
+              "field": "value",
+              "scale": {
+                "domain": [
+                  0,
+                  100
+                ]
+              },
+              "title": null,
+              "type": "quantitative"
+            },
+            "y2": {
+              "aggregate": "q3",
+              "field": "value"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "tick",
+            "color": "#0b0b0b",
+            "opacity": 0.7,
+            "size": 30,
+            "thickness": 2
+          },
+          "encoding": {
+            "x": {
+              "axis": {
+                "labelExpr": "[datum.label, {'none': 'n=12', 'unit': 'n=12', 'source': 'n=12', 'target': 'n=12', 'unit + source': 'n=12', 'unit + target': 'n=12', 'source + target': 'n=12', 'all': 'n=12'}[datum.label]]"
+              },
+              "field": "condition",
+              "scale": {
+                "domain": [
+                  "none",
+                  "unit",
+                  "source",
+                  "target",
+                  "unit + source",
+                  "unit + target",
+                  "source + target",
+                  "all"
+                ],
+                "paddingInner": 0.25,
+                "paddingOuter": 0.125
+              },
+              "sort": [
+                "none",
+                "unit",
+                "source",
+                "target",
+                "unit + source",
+                "unit + target",
+                "source + target",
+                "all"
+              ],
+              "title": "test inclusion",
+              "type": "nominal"
+            },
+            "y": {
+              "aggregate": "median",
+              "field": "value",
+              "scale": {
+                "domain": [
+                  0,
+                  100
+                ]
+              },
+              "title": null,
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "fillOpacity": 0.5,
+            "filled": true,
+            "size": 96,
+            "stroke": "#4c78a8",
+            "strokeOpacity": 1,
+            "strokeWidth": 2
+          },
+          "encoding": {
+            "x": {
+              "axis": {
+                "labelExpr": "[datum.label, {'none': 'n=12', 'unit': 'n=12', 'source': 'n=12', 'target': 'n=12', 'unit + source': 'n=12', 'unit + target': 'n=12', 'source + target': 'n=12', 'all': 'n=12'}[datum.label]]"
+              },
+              "field": "condition",
+              "scale": {
+                "domain": [
+                  "none",
+                  "unit",
+                  "source",
+                  "target",
+                  "unit + source",
+                  "unit + target",
+                  "source + target",
+                  "all"
+                ],
+                "paddingInner": 0.25,
+                "paddingOuter": 0.125
+              },
+              "sort": [
+                "none",
+                "unit",
+                "source",
+                "target",
+                "unit + source",
+                "unit + target",
+                "source + target",
+                "all"
+              ],
+              "title": "test inclusion",
+              "type": "nominal"
+            },
+            "xOffset": {
+              "field": "nudge",
+              "scale": {
+                "domain": [
+                  -5.0,
+                  5.0
+                ],
+                "range": [
+                  3.0,
+                  27.0
+                ]
+              },
+              "title": null,
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "value",
+              "scale": {
+                "domain": [
+                  0,
+                  100
+                ]
+              },
+              "title": null,
+              "type": "quantitative"
+            }
+          }
+        }
+      ],
+      "data": {
+        "name": "data-053b0e11f547a8fe679620b2eeb17cc1"
+      },
+      "height": 140,
+      "title": {
+        "text": "python \u2192 javascript",
+        "anchor": "start",
+        "color": "#0b0b0b",
+        "fontSize": 11
+      },
+      "width": 320
+    },
+    {
+      "layer": [
+        {
+          "mark": {
+            "type": "rule",
+            "color": "#4c78a8",
+            "opacity": 0.25,
+            "strokeWidth": 8
+          },
+          "encoding": {
+            "x": {
+              "axis": {
+                "labelExpr": "[datum.label, {'none': 'n=12', 'unit': 'n=12', 'source': 'n=12', 'target': 'n=12', 'unit + source': 'n=12', 'unit + target': 'n=12', 'source + target': 'n=12', 'all': 'n=12'}[datum.label]]"
+              },
+              "field": "condition",
+              "scale": {
+                "domain": [
+                  "none",
+                  "unit",
+                  "source",
+                  "target",
+                  "unit + source",
+                  "unit + target",
+                  "source + target",
+                  "all"
+                ],
+                "paddingInner": 0.25,
+                "paddingOuter": 0.125
+              },
+              "sort": [
+                "none",
+                "unit",
+                "source",
+                "target",
+                "unit + source",
+                "unit + target",
+                "source + target",
+                "all"
+              ],
+              "title": "test inclusion",
+              "type": "nominal"
+            },
+            "y": {
+              "aggregate": "q1",
+              "field": "value",
+              "scale": {
+                "domain": [
+                  0,
+                  100
+                ]
+              },
+              "title": null,
+              "type": "quantitative"
+            },
+            "y2": {
+              "aggregate": "q3",
+              "field": "value"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "tick",
+            "color": "#0b0b0b",
+            "opacity": 0.7,
+            "size": 30,
+            "thickness": 2
+          },
+          "encoding": {
+            "x": {
+              "axis": {
+                "labelExpr": "[datum.label, {'none': 'n=12', 'unit': 'n=12', 'source': 'n=12', 'target': 'n=12', 'unit + source': 'n=12', 'unit + target': 'n=12', 'source + target': 'n=12', 'all': 'n=12'}[datum.label]]"
+              },
+              "field": "condition",
+              "scale": {
+                "domain": [
+                  "none",
+                  "unit",
+                  "source",
+                  "target",
+                  "unit + source",
+                  "unit + target",
+                  "source + target",
+                  "all"
+                ],
+                "paddingInner": 0.25,
+                "paddingOuter": 0.125
+              },
+              "sort": [
+                "none",
+                "unit",
+                "source",
+                "target",
+                "unit + source",
+                "unit + target",
+                "source + target",
+                "all"
+              ],
+              "title": "test inclusion",
+              "type": "nominal"
+            },
+            "y": {
+              "aggregate": "median",
+              "field": "value",
+              "scale": {
+                "domain": [
+                  0,
+                  100
+                ]
+              },
+              "title": null,
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "fillOpacity": 0.5,
+            "filled": true,
+            "size": 96,
+            "stroke": "#4c78a8",
+            "strokeOpacity": 1,
+            "strokeWidth": 2
+          },
+          "encoding": {
+            "x": {
+              "axis": {
+                "labelExpr": "[datum.label, {'none': 'n=12', 'unit': 'n=12', 'source': 'n=12', 'target': 'n=12', 'unit + source': 'n=12', 'unit + target': 'n=12', 'source + target': 'n=12', 'all': 'n=12'}[datum.label]]"
+              },
+              "field": "condition",
+              "scale": {
+                "domain": [
+                  "none",
+                  "unit",
+                  "source",
+                  "target",
+                  "unit + source",
+                  "unit + target",
+                  "source + target",
+                  "all"
+                ],
+                "paddingInner": 0.25,
+                "paddingOuter": 0.125
+              },
+              "sort": [
+                "none",
+                "unit",
+                "source",
+                "target",
+                "unit + source",
+                "unit + target",
+                "source + target",
+                "all"
+              ],
+              "title": "test inclusion",
+              "type": "nominal"
+            },
+            "xOffset": {
+              "field": "nudge",
+              "scale": {
+                "domain": [
+                  -5.5,
+                  5.5
+                ],
+                "range": [
+                  3.0,
+                  27.0
+                ]
+              },
+              "title": null,
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "value",
+              "scale": {
+                "domain": [
+                  0,
+                  100
+                ]
+              },
+              "title": null,
+              "type": "quantitative"
+            }
+          }
+        }
+      ],
+      "data": {
+        "name": "data-d91e5479e92fc3802b8834e7fbe72a20"
+      },
+      "height": 140,
+      "title": {
+        "text": "javascript \u2192 python",
+        "anchor": "start",
+        "color": "#0b0b0b",
+        "fontSize": 11
+      },
+      "width": 320
+    }
+  ],
+  "columns": 2,
+  "title": {
+    "text": "Held-out behavior agreement with the reference (%)",
+    "anchor": "start"
+  },
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "datasets": {
+    "data-053b0e11f547a8fe679620b2eeb17cc1": [
+      {
+        "condition": "none",
+        "value": 96.87108886107634,
+        "nudge": 0.0
+      },
+      {
+        "condition": "none",
+        "value": 97.49687108886107,
+        "nudge": -3.5
+      },
+      {
+        "condition": "none",
+        "value": 97.49687108886107,
+        "nudge": -2.5
+      },
+      {
+        "condition": "none",
+        "value": 97.49687108886107,
+        "nudge": -1.5
+      },
+      {
+        "condition": "none",
+        "value": 97.49687108886107,
+        "nudge": -0.5
+      },
+      {
+        "condition": "none",
+        "value": 97.49687108886107,
+        "nudge": 0.5
+      },
+      {
+        "condition": "none",
+        "value": 97.49687108886107,
+        "nudge": 1.5
+      },
+      {
+        "condition": "none",
+        "value": 97.49687108886107,
+        "nudge": 2.5
+      },
+      {
+        "condition": "none",
+        "value": 97.49687108886107,
+        "nudge": 3.5
+      },
+      {
+        "condition": "none",
+        "value": 56.195244055068834,
+        "nudge": -1.0
+      },
+      {
+        "condition": "none",
+        "value": 56.195244055068834,
+        "nudge": 0.0
+      },
+      {
+        "condition": "none",
+        "value": 56.195244055068834,
+        "nudge": 1.0
+      },
+      {
+        "condition": "unit",
+        "value": 56.195244055068834,
+        "nudge": -2.0
+      },
+      {
+        "condition": "unit",
+        "value": 56.195244055068834,
+        "nudge": -1.0
+      },
+      {
+        "condition": "unit",
+        "value": 56.195244055068834,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit",
+        "value": 56.195244055068834,
+        "nudge": 1.0
+      },
+      {
+        "condition": "unit",
+        "value": 56.195244055068834,
+        "nudge": 2.0
+      },
+      {
+        "condition": "unit",
+        "value": 97.49687108886107,
+        "nudge": -0.5
+      },
+      {
+        "condition": "unit",
+        "value": 97.49687108886107,
+        "nudge": 0.5
+      },
+      {
+        "condition": "unit",
+        "value": 9.637046307884857,
+        "nudge": -1.5
+      },
+      {
+        "condition": "unit",
+        "value": 9.637046307884857,
+        "nudge": -0.5
+      },
+      {
+        "condition": "unit",
+        "value": 9.637046307884857,
+        "nudge": 0.5
+      },
+      {
+        "condition": "unit",
+        "value": 9.637046307884857,
+        "nudge": 1.5
+      },
+      {
+        "condition": "unit",
+        "value": 55.56946182728411,
+        "nudge": 0.0
+      },
+      {
+        "condition": "source",
+        "value": 9.637046307884857,
+        "nudge": -3.0
+      },
+      {
+        "condition": "source",
+        "value": 9.637046307884857,
+        "nudge": -2.0
+      },
+      {
+        "condition": "source",
+        "value": 9.637046307884857,
+        "nudge": -1.0
+      },
+      {
+        "condition": "source",
+        "value": 9.637046307884857,
+        "nudge": 0.0
+      },
+      {
+        "condition": "source",
+        "value": 9.637046307884857,
+        "nudge": 1.0
+      },
+      {
+        "condition": "source",
+        "value": 9.637046307884857,
+        "nudge": 2.0
+      },
+      {
+        "condition": "source",
+        "value": 9.637046307884857,
+        "nudge": 3.0
+      },
+      {
+        "condition": "source",
+        "value": 97.49687108886107,
+        "nudge": -1.5
+      },
+      {
+        "condition": "source",
+        "value": 97.49687108886107,
+        "nudge": -0.5
+      },
+      {
+        "condition": "source",
+        "value": 97.49687108886107,
+        "nudge": 0.5
+      },
+      {
+        "condition": "source",
+        "value": 97.49687108886107,
+        "nudge": 1.5
+      },
+      {
+        "condition": "source",
+        "value": 96.87108886107634,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target",
+        "value": 97.49687108886107,
+        "nudge": -5.0
+      },
+      {
+        "condition": "target",
+        "value": 97.49687108886107,
+        "nudge": -4.0
+      },
+      {
+        "condition": "target",
+        "value": 97.49687108886107,
+        "nudge": -3.0
+      },
+      {
+        "condition": "target",
+        "value": 97.49687108886107,
+        "nudge": -2.0
+      },
+      {
+        "condition": "target",
+        "value": 97.49687108886107,
+        "nudge": -1.0
+      },
+      {
+        "condition": "target",
+        "value": 97.49687108886107,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target",
+        "value": 97.49687108886107,
+        "nudge": 1.0
+      },
+      {
+        "condition": "target",
+        "value": 97.49687108886107,
+        "nudge": 2.0
+      },
+      {
+        "condition": "target",
+        "value": 97.49687108886107,
+        "nudge": 3.0
+      },
+      {
+        "condition": "target",
+        "value": 97.49687108886107,
+        "nudge": 4.0
+      },
+      {
+        "condition": "target",
+        "value": 97.49687108886107,
+        "nudge": 5.0
+      },
+      {
+        "condition": "target",
+        "value": 0.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit + source",
+        "value": 97.49687108886107,
+        "nudge": -3.5
+      },
+      {
+        "condition": "unit + source",
+        "value": 97.49687108886107,
+        "nudge": -2.5
+      },
+      {
+        "condition": "unit + source",
+        "value": 97.49687108886107,
+        "nudge": -1.5
+      },
+      {
+        "condition": "unit + source",
+        "value": 97.49687108886107,
+        "nudge": -0.5
+      },
+      {
+        "condition": "unit + source",
+        "value": 97.49687108886107,
+        "nudge": 0.5
+      },
+      {
+        "condition": "unit + source",
+        "value": 97.49687108886107,
+        "nudge": 1.5
+      },
+      {
+        "condition": "unit + source",
+        "value": 97.49687108886107,
+        "nudge": 2.5
+      },
+      {
+        "condition": "unit + source",
+        "value": 97.49687108886107,
+        "nudge": 3.5
+      },
+      {
+        "condition": "unit + source",
+        "value": 9.637046307884857,
+        "nudge": -1.5
+      },
+      {
+        "condition": "unit + source",
+        "value": 9.637046307884857,
+        "nudge": -0.5
+      },
+      {
+        "condition": "unit + source",
+        "value": 9.637046307884857,
+        "nudge": 0.5
+      },
+      {
+        "condition": "unit + source",
+        "value": 9.637046307884857,
+        "nudge": 1.5
+      },
+      {
+        "condition": "unit + target",
+        "value": 97.49687108886107,
+        "nudge": -5.0
+      },
+      {
+        "condition": "unit + target",
+        "value": 97.49687108886107,
+        "nudge": -4.0
+      },
+      {
+        "condition": "unit + target",
+        "value": 97.49687108886107,
+        "nudge": -3.0
+      },
+      {
+        "condition": "unit + target",
+        "value": 97.49687108886107,
+        "nudge": -2.0
+      },
+      {
+        "condition": "unit + target",
+        "value": 97.49687108886107,
+        "nudge": -1.0
+      },
+      {
+        "condition": "unit + target",
+        "value": 97.49687108886107,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit + target",
+        "value": 97.49687108886107,
+        "nudge": 1.0
+      },
+      {
+        "condition": "unit + target",
+        "value": 97.49687108886107,
+        "nudge": 2.0
+      },
+      {
+        "condition": "unit + target",
+        "value": 97.49687108886107,
+        "nudge": 3.0
+      },
+      {
+        "condition": "unit + target",
+        "value": 97.49687108886107,
+        "nudge": 4.0
+      },
+      {
+        "condition": "unit + target",
+        "value": 97.49687108886107,
+        "nudge": 5.0
+      },
+      {
+        "condition": "unit + target",
+        "value": 0.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "source + target",
+        "value": 97.49687108886107,
+        "nudge": -2.5
+      },
+      {
+        "condition": "source + target",
+        "value": 97.49687108886107,
+        "nudge": -1.5
+      },
+      {
+        "condition": "source + target",
+        "value": 97.49687108886107,
+        "nudge": -0.5
+      },
+      {
+        "condition": "source + target",
+        "value": 97.49687108886107,
+        "nudge": 0.5
+      },
+      {
+        "condition": "source + target",
+        "value": 97.49687108886107,
+        "nudge": 1.5
+      },
+      {
+        "condition": "source + target",
+        "value": 97.49687108886107,
+        "nudge": 2.5
+      },
+      {
+        "condition": "source + target",
+        "value": 0.0,
+        "nudge": -2.0
+      },
+      {
+        "condition": "source + target",
+        "value": 0.0,
+        "nudge": -1.0
+      },
+      {
+        "condition": "source + target",
+        "value": 0.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "source + target",
+        "value": 0.0,
+        "nudge": 1.0
+      },
+      {
+        "condition": "source + target",
+        "value": 0.0,
+        "nudge": 2.0
+      },
+      {
+        "condition": "source + target",
+        "value": 96.87108886107634,
+        "nudge": 0.0
+      },
+      {
+        "condition": "all",
+        "value": 97.49687108886107,
+        "nudge": -5.0
+      },
+      {
+        "condition": "all",
+        "value": 97.49687108886107,
+        "nudge": -4.0
+      },
+      {
+        "condition": "all",
+        "value": 97.49687108886107,
+        "nudge": -3.0
+      },
+      {
+        "condition": "all",
+        "value": 97.49687108886107,
+        "nudge": -2.0
+      },
+      {
+        "condition": "all",
+        "value": 97.49687108886107,
+        "nudge": -1.0
+      },
+      {
+        "condition": "all",
+        "value": 97.49687108886107,
+        "nudge": 0.0
+      },
+      {
+        "condition": "all",
+        "value": 97.49687108886107,
+        "nudge": 1.0
+      },
+      {
+        "condition": "all",
+        "value": 97.49687108886107,
+        "nudge": 2.0
+      },
+      {
+        "condition": "all",
+        "value": 97.49687108886107,
+        "nudge": 3.0
+      },
+      {
+        "condition": "all",
+        "value": 97.49687108886107,
+        "nudge": 4.0
+      },
+      {
+        "condition": "all",
+        "value": 97.49687108886107,
+        "nudge": 5.0
+      },
+      {
+        "condition": "all",
+        "value": 96.7459324155194,
+        "nudge": 0.0
+      }
+    ],
+    "data-d91e5479e92fc3802b8834e7fbe72a20": [
+      {
+        "condition": "none",
+        "value": 99.37421777221527,
+        "nudge": -4.5
+      },
+      {
+        "condition": "none",
+        "value": 99.37421777221527,
+        "nudge": -3.5
+      },
+      {
+        "condition": "none",
+        "value": 99.37421777221527,
+        "nudge": -2.5
+      },
+      {
+        "condition": "none",
+        "value": 99.37421777221527,
+        "nudge": -1.5
+      },
+      {
+        "condition": "none",
+        "value": 99.37421777221527,
+        "nudge": -0.5
+      },
+      {
+        "condition": "none",
+        "value": 99.37421777221527,
+        "nudge": 0.5
+      },
+      {
+        "condition": "none",
+        "value": 99.37421777221527,
+        "nudge": 1.5
+      },
+      {
+        "condition": "none",
+        "value": 99.37421777221527,
+        "nudge": 2.5
+      },
+      {
+        "condition": "none",
+        "value": 99.37421777221527,
+        "nudge": 3.5
+      },
+      {
+        "condition": "none",
+        "value": 99.37421777221527,
+        "nudge": 4.5
+      },
+      {
+        "condition": "none",
+        "value": 0.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "none",
+        "value": 96.87108886107634,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit",
+        "value": 0.0,
+        "nudge": -3.5
+      },
+      {
+        "condition": "unit",
+        "value": 0.0,
+        "nudge": -2.5
+      },
+      {
+        "condition": "unit",
+        "value": 0.0,
+        "nudge": -1.5
+      },
+      {
+        "condition": "unit",
+        "value": 0.0,
+        "nudge": -0.5
+      },
+      {
+        "condition": "unit",
+        "value": 0.0,
+        "nudge": 0.5
+      },
+      {
+        "condition": "unit",
+        "value": 0.0,
+        "nudge": 1.5
+      },
+      {
+        "condition": "unit",
+        "value": 0.0,
+        "nudge": 2.5
+      },
+      {
+        "condition": "unit",
+        "value": 0.0,
+        "nudge": 3.5
+      },
+      {
+        "condition": "unit",
+        "value": 39.799749687108886,
+        "nudge": -1.5
+      },
+      {
+        "condition": "unit",
+        "value": 39.799749687108886,
+        "nudge": -0.5
+      },
+      {
+        "condition": "unit",
+        "value": 39.799749687108886,
+        "nudge": 0.5
+      },
+      {
+        "condition": "unit",
+        "value": 39.799749687108886,
+        "nudge": 1.5
+      },
+      {
+        "condition": "source",
+        "value": 0.0,
+        "nudge": -3.5
+      },
+      {
+        "condition": "source",
+        "value": 0.0,
+        "nudge": -2.5
+      },
+      {
+        "condition": "source",
+        "value": 0.0,
+        "nudge": -1.5
+      },
+      {
+        "condition": "source",
+        "value": 0.0,
+        "nudge": -0.5
+      },
+      {
+        "condition": "source",
+        "value": 0.0,
+        "nudge": 0.5
+      },
+      {
+        "condition": "source",
+        "value": 0.0,
+        "nudge": 1.5
+      },
+      {
+        "condition": "source",
+        "value": 0.0,
+        "nudge": 2.5
+      },
+      {
+        "condition": "source",
+        "value": 0.0,
+        "nudge": 3.5
+      },
+      {
+        "condition": "source",
+        "value": 39.799749687108886,
+        "nudge": -1.5
+      },
+      {
+        "condition": "source",
+        "value": 39.799749687108886,
+        "nudge": -0.5
+      },
+      {
+        "condition": "source",
+        "value": 39.799749687108886,
+        "nudge": 0.5
+      },
+      {
+        "condition": "source",
+        "value": 39.799749687108886,
+        "nudge": 1.5
+      },
+      {
+        "condition": "target",
+        "value": 99.37421777221527,
+        "nudge": -5.0
+      },
+      {
+        "condition": "target",
+        "value": 99.37421777221527,
+        "nudge": -4.0
+      },
+      {
+        "condition": "target",
+        "value": 99.37421777221527,
+        "nudge": -3.0
+      },
+      {
+        "condition": "target",
+        "value": 99.37421777221527,
+        "nudge": -2.0
+      },
+      {
+        "condition": "target",
+        "value": 99.37421777221527,
+        "nudge": -1.0
+      },
+      {
+        "condition": "target",
+        "value": 99.37421777221527,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target",
+        "value": 99.37421777221527,
+        "nudge": 1.0
+      },
+      {
+        "condition": "target",
+        "value": 99.37421777221527,
+        "nudge": 2.0
+      },
+      {
+        "condition": "target",
+        "value": 99.37421777221527,
+        "nudge": 3.0
+      },
+      {
+        "condition": "target",
+        "value": 99.37421777221527,
+        "nudge": 4.0
+      },
+      {
+        "condition": "target",
+        "value": 99.37421777221527,
+        "nudge": 5.0
+      },
+      {
+        "condition": "target",
+        "value": 0.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit + source",
+        "value": 39.799749687108886,
+        "nudge": -3.0
+      },
+      {
+        "condition": "unit + source",
+        "value": 39.799749687108886,
+        "nudge": -2.0
+      },
+      {
+        "condition": "unit + source",
+        "value": 39.799749687108886,
+        "nudge": -1.0
+      },
+      {
+        "condition": "unit + source",
+        "value": 39.799749687108886,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit + source",
+        "value": 39.799749687108886,
+        "nudge": 1.0
+      },
+      {
+        "condition": "unit + source",
+        "value": 39.799749687108886,
+        "nudge": 2.0
+      },
+      {
+        "condition": "unit + source",
+        "value": 39.799749687108886,
+        "nudge": 3.0
+      },
+      {
+        "condition": "unit + source",
+        "value": 86.10763454317897,
+        "nudge": -0.5
+      },
+      {
+        "condition": "unit + source",
+        "value": 86.10763454317897,
+        "nudge": 0.5
+      },
+      {
+        "condition": "unit + source",
+        "value": 0.0,
+        "nudge": -0.5
+      },
+      {
+        "condition": "unit + source",
+        "value": 0.0,
+        "nudge": 0.5
+      },
+      {
+        "condition": "unit + source",
+        "value": 99.37421777221527,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit + target",
+        "value": 99.37421777221527,
+        "nudge": -5.5
+      },
+      {
+        "condition": "unit + target",
+        "value": 99.37421777221527,
+        "nudge": -4.5
+      },
+      {
+        "condition": "unit + target",
+        "value": 99.37421777221527,
+        "nudge": -3.5
+      },
+      {
+        "condition": "unit + target",
+        "value": 99.37421777221527,
+        "nudge": -2.5
+      },
+      {
+        "condition": "unit + target",
+        "value": 99.37421777221527,
+        "nudge": -1.5
+      },
+      {
+        "condition": "unit + target",
+        "value": 99.37421777221527,
+        "nudge": -0.5
+      },
+      {
+        "condition": "unit + target",
+        "value": 99.37421777221527,
+        "nudge": 0.5
+      },
+      {
+        "condition": "unit + target",
+        "value": 99.37421777221527,
+        "nudge": 1.5
+      },
+      {
+        "condition": "unit + target",
+        "value": 99.37421777221527,
+        "nudge": 2.5
+      },
+      {
+        "condition": "unit + target",
+        "value": 99.37421777221527,
+        "nudge": 3.5
+      },
+      {
+        "condition": "unit + target",
+        "value": 99.37421777221527,
+        "nudge": 4.5
+      },
+      {
+        "condition": "unit + target",
+        "value": 99.37421777221527,
+        "nudge": 5.5
+      },
+      {
+        "condition": "source + target",
+        "value": 99.37421777221527,
+        "nudge": -5.5
+      },
+      {
+        "condition": "source + target",
+        "value": 99.37421777221527,
+        "nudge": -4.5
+      },
+      {
+        "condition": "source + target",
+        "value": 99.37421777221527,
+        "nudge": -3.5
+      },
+      {
+        "condition": "source + target",
+        "value": 99.37421777221527,
+        "nudge": -2.5
+      },
+      {
+        "condition": "source + target",
+        "value": 99.37421777221527,
+        "nudge": -1.5
+      },
+      {
+        "condition": "source + target",
+        "value": 99.37421777221527,
+        "nudge": -0.5
+      },
+      {
+        "condition": "source + target",
+        "value": 99.37421777221527,
+        "nudge": 0.5
+      },
+      {
+        "condition": "source + target",
+        "value": 99.37421777221527,
+        "nudge": 1.5
+      },
+      {
+        "condition": "source + target",
+        "value": 99.37421777221527,
+        "nudge": 2.5
+      },
+      {
+        "condition": "source + target",
+        "value": 99.37421777221527,
+        "nudge": 3.5
+      },
+      {
+        "condition": "source + target",
+        "value": 99.37421777221527,
+        "nudge": 4.5
+      },
+      {
+        "condition": "source + target",
+        "value": 99.37421777221527,
+        "nudge": 5.5
+      },
+      {
+        "condition": "all",
+        "value": 99.37421777221527,
+        "nudge": -5.5
+      },
+      {
+        "condition": "all",
+        "value": 99.37421777221527,
+        "nudge": -4.5
+      },
+      {
+        "condition": "all",
+        "value": 99.37421777221527,
+        "nudge": -3.5
+      },
+      {
+        "condition": "all",
+        "value": 99.37421777221527,
+        "nudge": -2.5
+      },
+      {
+        "condition": "all",
+        "value": 99.37421777221527,
+        "nudge": -1.5
+      },
+      {
+        "condition": "all",
+        "value": 99.37421777221527,
+        "nudge": -0.5
+      },
+      {
+        "condition": "all",
+        "value": 99.37421777221527,
+        "nudge": 0.5
+      },
+      {
+        "condition": "all",
+        "value": 99.37421777221527,
+        "nudge": 1.5
+      },
+      {
+        "condition": "all",
+        "value": 99.37421777221527,
+        "nudge": 2.5
+      },
+      {
+        "condition": "all",
+        "value": 99.37421777221527,
+        "nudge": 3.5
+      },
+      {
+        "condition": "all",
+        "value": 99.37421777221527,
+        "nudge": 4.5
+      },
+      {
+        "condition": "all",
+        "value": 99.37421777221527,
+        "nudge": 5.5
+      }
+    ]
+  }
+}
