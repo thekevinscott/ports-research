@@ -1,9 +1,15 @@
-"""Price each banked run from its transcript at Claude API list rates.
+"""Price each banked run from its transcript at Claude or OpenAI API list rates.
 
   python3 -I scripts/cost_metrics.py --runs-root .../experiments/<experiment>/runs --output public/<experiment>-cost.csv
 
 Every assistant message in the transcript is one API call, priced by its own model and usage.
+A Codex run's calls are its transcript's token_usage_record lines, one per response_id.
 result.json's total_cost_usd drops calls on some runs; this reads the transcript instead.
+
+OPENAI_PER_MTOK: Standard tier, short context (<=272K input tokens), from
+https://developers.openai.com/api/docs/pricing, read 2026-12-01. No Codex call in
+v2-models-effort reaches 272K input or writes to the cache, so the long-context and
+cache-write rates are not used.
 Reads banked run data; writes only the requested CSV.
 """
 
@@ -18,6 +24,14 @@ PER_MTOK = {
     "claude-sonnet-5-5": {"input": 2.0, "output": 10.0, "cache_read": 0.10, "cache_5m": 2.5, "cache_1h": 4.0},
     "claude-haiku-5-5": {"input": 0.10, "output": 0.50, "cache_read": 0.01, "cache_5m": 0.125, "cache_1h": 0.20},
 }
+OPENAI_PER_MTOK = {
+    "gpt-6.1-sol": {"input": 2.0, "cached_input": 0.10, "output": 10.0},
+    "gpt-6.1-terra": {"input": 1.0, "cached_input": 0.05, "output": 5.0},
+    "gpt-6-astra": {"input": 10.0, "cached_input": 1.0, "output": 50.0},
+    "gpt-6-luna": {"input": 0.10, "cached_input": 0.01, "output": 0.50},
+}
+OPENAI_LONG_PROMPT = 272_000
+MODELS = (*PER_MTOK, *OPENAI_PER_MTOK)
 HAIKU_LONG = {"input": 0.50, "output": 2.50, "cache_read": 0.05, "cache_5m": 0.625, "cache_1h": 1.0}
 LONG_PROMPT = 100_000
 
@@ -32,6 +46,8 @@ def rates(model: str, usage: dict) -> dict:
 
 
 def price(model: str, usage: dict) -> float:
+    if model in OPENAI_PER_MTOK:
+        return openai_price(model, usage)
     r = rates(model, usage)
     creation = usage.get("cache_creation") or {}
     write_5m = creation.get("ephemeral_5m_input_tokens", 0)
@@ -47,6 +63,23 @@ def price(model: str, usage: dict) -> float:
     ) / 1_000_000
 
 
+def openai_price(model: str, usage: dict) -> float:
+    if usage["cache_creation_input_tokens"] or usage["input_tokens"] + usage["cache_read_input_tokens"] > OPENAI_LONG_PROMPT:
+        raise ValueError(f"{model} call outside the priced tier: {usage}")
+    r = OPENAI_PER_MTOK[model]
+    return (usage["input_tokens"] * r["input"] + usage["cache_read_input_tokens"] * r["cached_input"] + usage["output_tokens"] * r["output"]) / 1_000_000
+
+
+def codex_usage(usage: dict) -> dict:
+    """Codex counts cached and cache-write tokens inside input_tokens; split them out the way Claude reports them."""
+    return {
+        "input_tokens": usage["input_tokens"] - usage["cached_input_tokens"] - usage["cache_write_input_tokens"],
+        "cache_creation_input_tokens": usage["cache_write_input_tokens"],
+        "cache_read_input_tokens": usage["cached_input_tokens"],
+        "output_tokens": usage["output_tokens"],
+    }
+
+
 def transcript_calls(run_dir: Path) -> dict:
     calls = {}
     for path in sorted(run_dir.glob("transcript/**/*.jsonl")):
@@ -55,12 +88,26 @@ def transcript_calls(run_dir: Path) -> dict:
                 record = json.loads(line)
             except ValueError:
                 continue
+            if isinstance(record, dict) and record.get("type") == "token_usage_record":
+                payload = record["payload"]
+                calls.setdefault(payload["response_id"], ("", codex_usage(payload["usage"])))
             if isinstance(record, dict) and record.get("type") == "assistant":
                 message = record["message"]
                 if message.get("model") == "<synthetic>":
                     continue
                 calls.setdefault(message["id"], (message.get("model", ""), message["usage"]))
     return calls
+
+
+def claude_result(run_dir: Path) -> dict:
+    """result.json as Claude Code writes it; a Codex run's result.json is its event stream, so empty."""
+    path = run_dir / "result.json"
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text())
+    except ValueError:
+        return {}
 
 
 def main() -> None:
@@ -74,6 +121,8 @@ def main() -> None:
         params = run.get("params") or {}
         if run.get("exit_code") != 0 or run.get("excluded") or params.get("source-language") not in ("python", "javascript"):
             continue
+        if params.get("model") not in MODELS:
+            continue
         run_dir = run_json.parent
         calls = transcript_calls(run_dir)
         totals = {"input_tokens": 0, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "output_tokens": 0}
@@ -82,8 +131,7 @@ def main() -> None:
             cost += price(model or params["model"], usage)
             for key in totals:
                 totals[key] += usage.get(key, 0)
-        result_path = run_dir / "result.json"
-        result = json.loads(result_path.read_text()) if result_path.exists() else {}
+        result = claude_result(run_dir)
         result_usage = result.get("usage") or {}
         target = "javascript" if params["source-language"] == "python" else "python"
         rows.append(
