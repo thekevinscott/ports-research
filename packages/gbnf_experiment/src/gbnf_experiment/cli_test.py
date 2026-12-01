@@ -3,6 +3,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
+from botbox import PiAgent
 from click.testing import CliRunner
 
 from gbnf_experiment.cli import cli
@@ -49,6 +50,16 @@ def claude_agent():
 def codex_agent():
     with patch("gbnf_experiment.make_agent.CodexAgent", autospec=True) as m:
         yield m
+
+
+@pytest.fixture
+def pi_home(tmp_path):
+    folder = tmp_path / "pi-home"
+    folder.mkdir()
+    provider = {"baseUrl": "https://llm.rcdis.co/v1", "api": "openai-completions", "models": []}
+    (folder / "models.json").write_text(json.dumps({"providers": {"rcllm": provider}}))
+    (folder / "auth.json").write_text("{}")
+    return folder
 
 
 @pytest.fixture
@@ -210,6 +221,25 @@ def describe_cli():
 
     def it_rejects_a_codex_home_that_does_not_exist(gbnf_experiment, invoke, tmp_path):
         result = invoke([*SOURCE_LANGUAGE, "--model", "gpt-5.6-luna", "--codex-home", str(tmp_path / "missing")])
+        assert result.exit_code != 0
+        gbnf_experiment.assert_not_called()
+
+    def it_runs_glm_on_pi_with_the_effort_in_the_model(gbnf_experiment, claude_agent, pi_home, invoke):
+        result = invoke([*SOURCE_LANGUAGE, "--model", "glm-5.3-flash", "--effort", "max", "--pi-home", str(pi_home)])
+        assert result.exit_code == 0, result.output
+        agent = gbnf_experiment.call_args.kwargs["agent"]
+        assert isinstance(agent, PiAgent)
+        assert (agent.provider, agent.model, agent.host_home) == ("rcllm", "default:max", pi_home)
+        claude_agent.assert_not_called()
+
+    def it_rejects_an_unknown_glm_model(gbnf_experiment, pi_home, invoke):
+        result = invoke([*SOURCE_LANGUAGE, "--model", "glm-4.6", "--pi-home", str(pi_home)])
+        assert result.exit_code != 0
+        assert "glm-4.6" in result.output
+        gbnf_experiment.assert_not_called()
+
+    def it_rejects_a_pi_home_that_does_not_exist(gbnf_experiment, invoke, tmp_path):
+        result = invoke([*SOURCE_LANGUAGE, "--model", "glm-5.3-flash", "--pi-home", str(tmp_path / "missing")])
         assert result.exit_code != 0
         gbnf_experiment.assert_not_called()
 
