@@ -22,6 +22,9 @@ from gbnf_experiment.transcript_usage import transcript_usage  # noqa: E402
 from src.Codebase import Codebase, pinned_reference  # noqa: E402
 from src.corpus import EXCLUDE_BY_LANGUAGE, REFERENCE  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).parent))
+from cost_metrics import MODELS, OPENAI_PER_MTOK, price, transcript_calls  # noqa: E402
+
 FLAGS = ("include-unit-tests", "include-source-integration-tests", "include-target-integration-tests")
 FLAG_NAMES = ("unit", "source", "target")
 COLUMNS = (
@@ -58,8 +61,11 @@ def condition(params: dict) -> str:
     return " + ".join(on)
 
 
-def cost_usd(run_dir: Path) -> float | str:
-    """Claude Code's own list-price figure from result.json; empty when the run left none."""
+def cost_usd(run_dir: Path, model: str) -> float | str:
+    """Claude Code's own list-price figure from result.json; empty when the run left none.
+    Codex reports no cost, so its runs are priced from the transcript at OpenAI list rates."""
+    if model in OPENAI_PER_MTOK:
+        return round(sum(price(model, usage) for _, usage in transcript_calls(run_dir).values()), 4)
     result = run_dir / "result.json"
     if not result.exists():
         return ""
@@ -82,6 +88,8 @@ def main() -> None:
         params = run.get("params") or {}
         if run.get("exit_code") != 0 or run.get("excluded") or params.get("source-language") not in ("python", "javascript"):
             continue
+        if params.get("model") not in MODELS:
+            continue
         run_dir = run_json.parent
         target = "javascript" if params["source-language"] == "python" else "python"
         port = run_dir / "ported_implementation"
@@ -99,11 +107,14 @@ def main() -> None:
         except (FileNotFoundError, RuntimeError) as error:
             print(f"skipped {run_dir.name}: {error}", file=sys.stderr, flush=True)
             continue
-        try:
-            usage = transcript_usage(run_dir)
-        except AttributeError:
-            print(f"no usage for {run_dir.name}: transcript_usage choked on a non-object line", file=sys.stderr, flush=True)
-            usage = {}
+        if params["model"] in OPENAI_PER_MTOK:
+            usage = {"total_tokens": sum(sum(u.values()) for _, u in transcript_calls(run_dir).values())}
+        else:
+            try:
+                usage = transcript_usage(run_dir)
+            except AttributeError:
+                print(f"no usage for {run_dir.name}: transcript_usage choked on a non-object line", file=sys.stderr, flush=True)
+                usage = {}
         diff = codebase._reference_diff
         rows.append(
             {
@@ -114,7 +125,7 @@ def main() -> None:
                 "direction": f"{params['source-language']}→{target}",
                 "wall_minutes": minutes(run["created"], run["ended"]),
                 "total_tokens": usage.get("total_tokens", ""),
-                "cost_usd": cost_usd(run_dir),
+                "cost_usd": cost_usd(run_dir, params["model"]),
                 "file_count": codebase.file_count,
                 "loc": codebase.loc,
                 "diff_lines_changed": diff["insertions"] + diff["deletions"],

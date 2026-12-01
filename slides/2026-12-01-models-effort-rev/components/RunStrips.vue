@@ -185,7 +185,7 @@ const ticks = computed(() => {
   return Array.from({ length: Math.floor((hi.value - first) / step) + 1 }, (_, i) => first + i * step).map(value => (value - lo.value) / (hi.value - lo.value))
 })
 const lanes = computed(() => currentBy.value === 'pooled' ? 24 : 4)
-const rowHeight = computed(() => twoLabels.value ? (props.compact ? 14 : 18) : currentBy.value === 'pooled' ? 220 : currentBy.value === 'condition' ? (props.compact ? 26 : 36) : 38)
+const rowHeight = computed(() => twoLabels.value ? (props.compact ? 9 : 10) : currentBy.value === 'pooled' ? 220 : currentBy.value === 'condition' ? (props.compact ? 26 : 36) : 38)
 </script>
 
 <template>
@@ -243,7 +243,8 @@ const rowHeight = computed(() => twoLabels.value ? (props.compact ? 14 : 18) : c
 .tabs button.active { background:#17243a; color:#fff; border-color:#17243a; }
 .note { text-align:right; color:#61718a; font-size:9.5px; margin-top:3px; }
 .panel { background:#fff; border:1px solid #dbe0e4; border-radius:7px; padding:2px 14px 4px; --cols: 118px 1fr; }
-.strips.two .panel { --cols: 48px 50px 1fr; }
+.strips.two .panel { --cols: 58px 50px 1fr; }
+.strips.two .group { font-size: 8px; line-height: 1; }
 .row, .group { display:grid; grid-template-columns: var(--cols); align-items:center; column-gap:6px; font-size:10.5px; line-height:1.3; }
 .group { border-top:1.5px solid #b9c3cc; }
 .group .sub, .group .strip { border-top:1px solid #d9e0e4; }
