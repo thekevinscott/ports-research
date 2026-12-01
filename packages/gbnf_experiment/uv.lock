@@ -14,7 +14,6 @@ curtaincall = false
 dirsql = false
 labnotes = false
 lamp-the-djinn = false
-posix-tools = false
 pyskillet = false
 repo-name-checker = false
 
@@ -35,15 +34,11 @@ sdist = { url = "https://files.pythonhosted.org/packages/6a/fc/2e09f2de12c093783
 
 [[package]]
 name = "botbox"
-version = "0.1.91"
-source = { registry = "https://pypi.org/simple" }
+version = "0.1.93.dev8+g0a63a3ab9"
+source = { git = "https://github.com/thekevinscott/botbox?subdirectory=packages%2Fpython&rev=0a63a3ab9e04bbf8e0e18def9a7ae69fd3d65cc0#0a63a3ab9e04bbf8e0e18def9a7ae69fd3d65cc0" }
 dependencies = [
     { name = "json5" },
     { name = "posix-tools" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/e2/d6/a12bb360b8281238e01a85da71f25d62ae5c19f80fa8656632af130a6eb1/botbox-0.1.91.tar.gz", hash = "sha256:380a3bf35e3ba225e646208ab439448c622c79558f266093d6ebd360cbb1a222", size = 67967, upload-time = "2026-11-04T15:39:00.831Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/0c/01/a0420d4f93b6056bfd2da403ef8946e6943e4d9f26701ab3f32da002e082/botbox-0.1.91-py3-none-any.whl", hash = "sha256:bb8c6416a7a7ba09c20ea25f84c0186343d3a13abaadcee2478af9f9d70a3255", size = 57951, upload-time = "2026-11-04T15:38:59.416Z" },
 ]
 
 [[package]]
@@ -174,7 +169,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "botbox", specifier = ">=0.1.91,<0.2" },
+    { name = "botbox", git = "https://github.com/thekevinscott/botbox?subdirectory=packages%2Fpython&rev=0a63a3ab9e04bbf8e0e18def9a7ae69fd3d65cc0" },
     { name = "click", specifier = ">=8.5.0" },
     { name = "dirsql", specifier = ">=0.4.110" },
     { name = "port-codebase", editable = "../port_codebase" },
@@ -249,7 +244,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "botbox", specifier = ">=0.1.91,<0.2" },
+    { name = "botbox", git = "https://github.com/thekevinscott/botbox?subdirectory=packages%2Fpython&rev=0a63a3ab9e04bbf8e0e18def9a7ae69fd3d65cc0" },
     { name = "pathspec", specifier = ">=1.1.1" },
     { name = "prompt", editable = "../prompt" },
 ]
