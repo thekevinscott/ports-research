@@ -21,6 +21,8 @@ class AgentFailed(Exception):
 async def run_gbnf_experiment(
     *,
     agent: Agent,
+    model: str,
+    effort: str,
     run_directory: Path,
     source_language: str,
     include_unit_tests: bool,
@@ -42,14 +44,14 @@ async def run_gbnf_experiment(
         name=condition_name(
             source_language=source_language,
             **tests,
-            effort=agent.effort,
-            model=agent.model,
+            effort=effort,
+            model=model,
         ),
         source_language=source_language,
         target_language=target,
         **tests,
-        effort=agent.effort,
-        model=agent.model,
+        effort=effort,
+        model=model,
     )
     with prepared_filesystem.recording(agent, **condition) as run:
         result = run.result = await port_codebase(
