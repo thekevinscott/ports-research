@@ -3,7 +3,7 @@ from unittest.mock import Mock, patch
 
 import pytest
 from adocker import DockerException
-from botbox import ClaudeAgent, CodexAgent
+from botbox import ClaudeAgent, CodexAgent, PiAgent
 
 from port_codebase.port_codebase import CONTINUE_PROMPT, PROMPT_PATH, port_codebase
 
@@ -109,6 +109,13 @@ def describe_port_codebase():
         await call()
 
         botbox.assert_called_once_with(agent, dockerfile=Path(__file__).parent / "Dockerfile.codex", memory="8g")
+
+    async def it_builds_a_pi_box_from_the_pi_dockerfile(call, botbox, agent):
+        agent.__class__ = PiAgent
+
+        await call()
+
+        botbox.assert_called_once_with(agent, dockerfile=Path(__file__).parent / "Dockerfile.pi", memory="8g")
 
     async def it_requires_a_memory_cap(botbox, agent, source, output, tmp_path):
         with pytest.raises(TypeError, match="memory"):
