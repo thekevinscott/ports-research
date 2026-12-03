@@ -19,8 +19,8 @@ repo-name-checker = false
 
 [[package]]
 name = "botbox"
-version = "0.1.93.dev8+g0a63a3ab9"
-source = { git = "https://github.com/thekevinscott/botbox?subdirectory=packages%2Fpython&rev=0a63a3ab9e04bbf8e0e18def9a7ae69fd3d65cc0#0a63a3ab9e04bbf8e0e18def9a7ae69fd3d65cc0" }
+version = "0.1.93.dev12+gd9c0c3673"
+source = { git = "https://github.com/thekevinscott/botbox?subdirectory=packages%2Fpython&rev=d9c0c367335c671a5124d7aec69c48d0112a3be9#d9c0c367335c671a5124d7aec69c48d0112a3be9" }
 dependencies = [
     { name = "json5" },
     { name = "posix-tools" },
@@ -170,7 +170,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "botbox", git = "https://github.com/thekevinscott/botbox?subdirectory=packages%2Fpython&rev=0a63a3ab9e04bbf8e0e18def9a7ae69fd3d65cc0" },
+    { name = "botbox", git = "https://github.com/thekevinscott/botbox?subdirectory=packages%2Fpython&rev=d9c0c367335c671a5124d7aec69c48d0112a3be9" },
     { name = "pathspec", specifier = ">=1.1.1" },
     { name = "prompt", editable = "../prompt" },
 ]
