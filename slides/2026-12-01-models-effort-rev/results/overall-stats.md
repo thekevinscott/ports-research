@@ -1,8 +1,8 @@
 <div class="eyebrow">RESULTS · OVERALL STATISTICS</div>
 
-<RunStrips compact :sources="{ 'models-effort': '/models-effort-runs.csv', tests: '/tests-configuration-runs.csv' }" :measures="['wall_minutes', 'total_tokens', 'cost_usd', 'file_count', 'loc']" reference="/reference.json" />
+<RunStrips compact :sources="{ 'models-effort': '/models-effort-runs.csv', tests: '/tests-configuration-runs.csv' }" :measures="['wall_minutes', 'output_tokens', 'cost_usd', 'file_count', 'loc']" reference="/reference.json" />
 
-<div class="source">models × effort: 4 models × 4 efforts · tests: 8 test conditions, Opus medium · n=12 per cell and direction · cost = transcript API calls at list rates, <code>scripts/cost_metrics.py</code><span class="date">2026-10-29</span></div>
+<div class="source">models × effort: 4 models × 4 efforts · tests: 8 test conditions, Opus medium · n=12 per cell and direction · cost = transcript API calls at list rates, <code>scripts/cost_metrics.py</code> · Fable 5.2 ran on Claude Code 2.1.335, which also counts an estimate for responses cut off mid-stream; at most 82,985 tokens across the 5 runs that did not compact.<span class="date">2026-10-29</span></div>
 
 <!--
 - Wall time: effort matters

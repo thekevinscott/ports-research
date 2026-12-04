@@ -14,7 +14,7 @@ const props = defineProps({
 
 const LABELS = {
   wall_minutes: 'Wall time (min)',
-  total_tokens: 'Tokens (M)',
+  output_tokens: 'Output tokens',
   cost_usd: 'Cost (USD, list price)',
   file_count: 'Files',
   loc: 'LOC',
@@ -92,7 +92,7 @@ function niceStep(value) {
   const power = 10 ** Math.floor(Math.log10(value))
   return [1, 2, 2.5, 5, 10].find(candidate => candidate * power >= value) * power
 }
-function scaled(measure, value) { return measure === 'total_tokens' ? Number(value) / 1e6 : Number(value) }
+function scaled(measure, value) { return Number(value) }
 function median(values) {
   if (!values.length) return null
   const sorted = [...values].sort((a, b) => a - b)

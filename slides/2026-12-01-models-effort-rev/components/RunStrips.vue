@@ -18,7 +18,7 @@ const REFERENCE_COLOR = '#1f1f1f'
 
 const MEASURES = [
   ['wall_minutes', 'Wall time'],
-  ['total_tokens', 'Tokens'],
+  ['output_tokens', 'Output tokens'],
   ['cost_usd', 'Cost'],
   ['file_count', 'Files'],
   ['loc', 'LOC'],
@@ -164,7 +164,7 @@ function median(values) {
 }
 function formatted(value) {
   if (value === null) return '—'
-  if (selected.value === 'total_tokens') return `${(value / 1_000_000).toFixed(1)}M`
+  if (selected.value === 'output_tokens') return value >= 1_000_000 ? `${(value / 1_000_000).toFixed(1)}M` : `${Math.round(value / 1000)}k`
   if (selected.value === 'wall_minutes') return `${value.toFixed(1)} min`
   if (selected.value === 'cost_usd') return `$${value.toFixed(2)}`
   if (percent.value) return `${Math.round(value)}%`
