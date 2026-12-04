@@ -60,6 +60,15 @@ def describe_run():
         assert [r["outcome"] for r in written] == ["crash", "accept"]
         assert "timed out" in written[0]["error"]
 
+    def it_calls_a_pair_past_the_memory_cap_a_failure_and_moves_on(run_cli, make_corpus, implementations, tmp_path, language):
+        corpus = make_corpus(["allocate", "accept"])
+        result = run_cli("run", "--corpus", corpus, "--implementation", implementations[language], "--language", language, "--out", tmp_path / "o.jsonl")
+        assert result.returncode == 0, result.stderr
+        written = records(tmp_path / "o.jsonl")
+        assert [r["outcome"] for r in written][1:] == ["accept"]
+        assert written[0]["outcome"] in ("error", "crash")
+        assert "memory" in written[0]["error"].lower()
+
     def it_leaves_no_process_behind_after_a_hang(run_cli, make_corpus, implementations, tmp_path, language):
         implementation = shutil.copytree(implementations[language], tmp_path / "hanging")
         run_cli("run", "--corpus", make_corpus(["hang"]), "--implementation", implementation, "--language", language, "--out", tmp_path / "o.jsonl")
