@@ -128,11 +128,11 @@ def claude_result(run_dir: Path) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--runs-root", type=Path, required=True)
+    parser.add_argument("--runs-root", type=Path, required=True, action="append", help="repeat to cover several experiments")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     rows = []
-    for run_json in sorted(args.runs_root.glob("*/run.json")):
+    for run_json in sorted(path for root in args.runs_root for path in root.glob("*/run.json")):
         run = json.loads(run_json.read_text())
         params = run.get("params") or {}
         if run.get("exit_code") != 0 or run.get("excluded") or params.get("source-language") not in ("python", "javascript"):
