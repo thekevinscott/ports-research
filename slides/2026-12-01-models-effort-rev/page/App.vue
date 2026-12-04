@@ -1,15 +1,23 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import RunStrips from '../components/RunStrips.vue'
+import Questions from './Questions.vue'
 
 const labels = ['Overall statistics', 'Speed', 'Similarity', 'Held-out tests']
-const tab = ref(Number(location.hash.slice(1)) || 0)
-const pick = (index) => { tab.value = index; location.hash = index }
+const hash = ref(location.hash.slice(1))
+window.addEventListener('hashchange', () => { hash.value = location.hash.slice(1) })
+const onQuestions = computed(() => hash.value === 'q' || hash.value.startsWith('q/'))
+const question = computed(() => hash.value.startsWith('q/') ? hash.value.slice(2) : '')
+const tab = computed(() => Number(hash.value) || 0)
+const go = (target) => { location.hash = target }
 </script>
 
 <template>
   <main>
-    <nav><button v-for="(label, index) in labels" :key="label" :class="{ active: tab === index }" @click="pick(index)">{{ label }}</button></nav>
+    <nav class="top"><button :class="{ active: !onQuestions }" @click="go(tab)">Graphs</button><button :class="{ active: onQuestions }" @click="go('q')">Questions</button></nav>
+    <Questions v-if="onQuestions" :open="question" @open="id => go(id ? `q/${id}` : 'q')" />
+    <template v-else>
+    <nav><button v-for="(label, index) in labels" :key="label" :class="{ active: tab === index }" @click="go(index)">{{ label }}</button></nav>
     <section v-if="tab === 0">
       <div class="eyebrow">RESULTS · OVERALL STATISTICS</div>
       <RunStrips compact :sources="{ 'models-effort': '/models-effort-runs.csv', tests: '/tests-configuration-runs.csv' }" :measures="['wall_minutes', 'total_tokens', 'cost_usd', 'file_count', 'loc']" reference="/reference.json" />
@@ -30,6 +38,7 @@ const pick = (index) => { tab.value = index; location.hash = index }
       <RunStrips compact :sources="{ 'models-effort': '/models-effort-runs.csv', tests: '/tests-configuration-runs.csv' }" initial-measure="behavior_agreement_pct" :measures="['behavior_agreement_pct', 'api_agreement_pct']" />
       <div class="source">models × effort: 4 models × 4 efforts · tests: 8 test conditions, Opus medium · n=12 per cell and direction · drivers in <code>analysis/measure-behavior/drivers/</code><span class="date">2026-10-29</span></div>
     </section>
+    </template>
   </main>
 </template>
 
@@ -39,6 +48,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px 32px 48px; }
 nav { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
 nav button { border: 1px solid #cdd6de; background: #fff; border-radius: 6px; padding: 6px 14px; font-size: 14px; font-weight: 700; color: #415369; cursor: pointer; }
 nav button.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+nav.top button { font-size: 15px; padding: 7px 18px; }
 .eyebrow { margin-bottom: 10px; }
 .source { position: static; margin-top: 16px; padding-right: 0; }
 </style>
