@@ -4,8 +4,8 @@ GLM is a local model with no list price; its cost cells stay empty.
   python3 -I scripts/cost_metrics.py --runs-root .../experiments/<experiment>/runs --output public/<experiment>-cost.csv
 
 Every assistant message in the transcript is one API call, priced by its own model and usage.
-A Codex run's calls are its transcript's token_usage_record lines, one per response_id.
-A pi (GLM) run's calls are its session's assistant message entries, one per entry id.
+A Codex run's calls are its final attempt's token_usage_record lines, one per response_id.
+A pi (GLM) run's calls are its session's assistant message and compaction entries, one per entry id.
 result.json's total_cost_usd drops calls on some runs; this reads the transcript instead.
 
 OPENAI_PER_MTOK: Standard tier, short context (<=272K input tokens), from
@@ -18,6 +18,7 @@ Reads banked run data; writes only the requested CSV.
 import argparse
 import csv
 import json
+from datetime import datetime
 from pathlib import Path
 
 PER_MTOK = {
@@ -96,25 +97,84 @@ def pi_usage(usage: dict) -> dict:
     }
 
 
+def jsonl(path: Path):
+    """Records split on "\n" alone: str.splitlines also splits on U+2028 inside a JSON string and drops the record."""
+    for line in path.read_text().split("\n"):
+        try:
+            record = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(record, dict):
+            yield record
+
+
+def timestamp(stamp: str) -> datetime:
+    return datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+
+
+def codex_rollouts(run_dir: Path) -> list[Path]:
+    """Rollouts the final invocation started; a resumed run keeps its failed attempt's rollout beside the new one."""
+    run = json.loads((run_dir / "run.json").read_text())
+    started = timestamp((run.get("invocations") or [{"started": run["created"]}])[-1]["started"])
+    rollouts = [path for path in sorted(run_dir.glob("transcript/.codex/**/rollout-*.jsonl")) if timestamp(next(jsonl(path))["payload"]["timestamp"]) >= started]
+    if not rollouts:
+        raise ValueError(f"no rollout from the final attempt: {run_dir.name}")
+    return rollouts
+
+
+def transcript_paths(run_dir: Path) -> list[Path]:
+    if (run_dir / "transcript" / ".codex").is_dir():
+        return codex_rollouts(run_dir)
+    return sorted(run_dir.glob("transcript/**/*.jsonl"))
+
+
 def transcript_calls(run_dir: Path) -> dict:
+    """Claude Code rewrites a message's usage as it streams; the last record for an id holds the final count."""
     calls = {}
-    for path in sorted(run_dir.glob("transcript/**/*.jsonl")):
-        for line in path.read_text().splitlines():
-            try:
-                record = json.loads(line)
-            except ValueError:
-                continue
-            if isinstance(record, dict) and record.get("type") == "token_usage_record":
+    for path in transcript_paths(run_dir):
+        for record in jsonl(path):
+            if record.get("type") == "token_usage_record":
                 payload = record["payload"]
                 calls.setdefault(payload["response_id"], ("", codex_usage(payload["usage"])))
-            if isinstance(record, dict) and record.get("type") == "message" and record["message"].get("role") == "assistant":
+            if record.get("type") == "message" and record["message"].get("role") == "assistant":
                 calls.setdefault(record["id"], ("", pi_usage(record["message"]["usage"])))
-            if isinstance(record, dict) and record.get("type") == "assistant":
+            if record.get("type") == "compaction":
+                calls.setdefault(record["id"], ("", pi_usage(record["usage"])))
+            if record.get("type") == "assistant":
                 message = record["message"]
                 if message.get("model") == "<synthetic>":
                     continue
-                calls.setdefault(message["id"], (message.get("model", ""), message["usage"]))
+                calls[message["id"]] = (message.get("model", ""), message["usage"])
     return calls
+
+
+def output_tokens(run_dir: Path) -> int:
+    """Output tokens of every model call in the run's final attempt: main loop, subagents, compaction.
+    Claude Code: result.json modelUsage. Codex and pi: the transcript's calls."""
+    transcript = run_dir / "transcript"
+    if (transcript / ".codex").is_dir() or (transcript / ".pi").is_dir():
+        calls = transcript_calls(run_dir)
+        if not calls:
+            raise ValueError(f"no model calls in transcript: {run_dir.name}")
+        total = sum(usage["output_tokens"] for _, usage in calls.values())
+        if (transcript / ".codex").is_dir():
+            reported = sum(codex_reported_output(path) for path in codex_rollouts(run_dir))
+            if total != reported:
+                raise ValueError(f"{run_dir.name}: per-response output {total} != rollout total {reported}")
+        return total
+    model_usage = claude_result(run_dir).get("modelUsage")
+    if not model_usage:
+        raise ValueError(f"no modelUsage in result.json: {run_dir.name}")
+    return sum(usage["outputTokens"] for usage in model_usage.values())
+
+
+def codex_reported_output(rollout: Path) -> int:
+    last = 0
+    for record in jsonl(rollout):
+        payload = record.get("payload") or {}
+        if record.get("type") == "event_msg" and payload.get("type") == "token_count" and payload.get("info"):
+            last = payload["info"]["total_token_usage"]["output_tokens"]
+    return last
 
 
 def claude_result(run_dir: Path) -> dict:
