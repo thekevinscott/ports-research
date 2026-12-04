@@ -109,7 +109,7 @@ def main() -> None:
         except (FileNotFoundError, RuntimeError) as error:
             print(f"skipped {run_dir.name}: {error}", file=sys.stderr, flush=True)
             continue
-        if params["model"] in OPENAI_PER_MTOK:
+        if params["model"] in OPENAI_PER_MTOK or params["model"] in UNPRICED:
             usage = {"total_tokens": sum(sum(u.values()) for _, u in transcript_calls(run_dir).values())}
         else:
             try:

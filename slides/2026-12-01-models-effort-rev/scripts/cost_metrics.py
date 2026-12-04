@@ -5,6 +5,7 @@ GLM is a local model with no list price; its cost cells stay empty.
 
 Every assistant message in the transcript is one API call, priced by its own model and usage.
 A Codex run's calls are its transcript's token_usage_record lines, one per response_id.
+A pi (GLM) run's calls are its session's assistant message entries, one per entry id.
 result.json's total_cost_usd drops calls on some runs; this reads the transcript instead.
 
 OPENAI_PER_MTOK: Standard tier, short context (<=272K input tokens), from
@@ -83,6 +84,16 @@ def codex_usage(usage: dict) -> dict:
     }
 
 
+def pi_usage(usage: dict) -> dict:
+    """pi reports input net of cache reads and folds reasoning into output, as Claude does."""
+    return {
+        "input_tokens": usage["input"],
+        "cache_creation_input_tokens": usage["cacheWrite"],
+        "cache_read_input_tokens": usage["cacheRead"],
+        "output_tokens": usage["output"],
+    }
+
+
 def transcript_calls(run_dir: Path) -> dict:
     calls = {}
     for path in sorted(run_dir.glob("transcript/**/*.jsonl")):
@@ -94,6 +105,8 @@ def transcript_calls(run_dir: Path) -> dict:
             if isinstance(record, dict) and record.get("type") == "token_usage_record":
                 payload = record["payload"]
                 calls.setdefault(payload["response_id"], ("", codex_usage(payload["usage"])))
+            if isinstance(record, dict) and record.get("type") == "message" and record["message"].get("role") == "assistant":
+                calls.setdefault(record["id"], ("", pi_usage(record["message"]["usage"])))
             if isinstance(record, dict) and record.get("type") == "assistant":
                 message = record["message"]
                 if message.get("model") == "<synthetic>":
