@@ -1,0 +1,44 @@
+<script setup>
+import { ref } from 'vue'
+import RunStrips from '../components/RunStrips.vue'
+
+const labels = ['Overall statistics', 'Speed', 'Similarity', 'Held-out tests']
+const tab = ref(Number(location.hash.slice(1)) || 0)
+const pick = (index) => { tab.value = index; location.hash = index }
+</script>
+
+<template>
+  <main>
+    <nav><button v-for="(label, index) in labels" :key="label" :class="{ active: tab === index }" @click="pick(index)">{{ label }}</button></nav>
+    <section v-if="tab === 0">
+      <div class="eyebrow">RESULTS · OVERALL STATISTICS</div>
+      <RunStrips compact :sources="{ 'models-effort': '/models-effort-runs.csv', tests: '/tests-configuration-runs.csv' }" :measures="['wall_minutes', 'total_tokens', 'cost_usd', 'file_count', 'loc']" reference="/reference.json" />
+      <div class="source">models × effort: 4 models × 4 efforts · tests: 8 test conditions, Opus medium · n=12 per cell and direction · cost = transcript API calls at list rates, <code>scripts/cost_metrics.py</code><span class="date">2026-10-29</span></div>
+    </section>
+    <section v-if="tab === 1">
+      <div class="eyebrow">RESULTS · SPEED OF THE PORTED LIBRARY</div>
+      <RunStrips compact :sources="{ 'models-effort': '/models-effort-ladder.csv', tests: '/tests-configuration-ladder.csv' }" initial-measure="ladder_ref_ratio" :measures="['ladder_ref_ratio']" :reference-line="1" />
+      <div class="source">tests experiment: 137 of 192 ports timed (89 py→ts, 48 ts→py; the rest would not load) · models × effort: 111 of 383 ports timed so far (65 py→ts, 46 ts→py; 174 would not load, the rest still running) · ladder = 22 cases, <code>analysis/exercise-api/cases/ladder.jsonl</code> · <code>scripts/ladder_metrics.py</code><span class="date">2026-10-29</span></div>
+    </section>
+    <section v-if="tab === 2">
+      <div class="eyebrow">RESULTS · SIMILARITY TO THE HANDWRITTEN REFERENCE</div>
+      <RunStrips :sources="{ 'models-effort': '/models-effort-runs.csv', tests: '/tests-configuration-runs.csv' }" initial-measure="embedding_distance" :measures="['embedding_distance', 'reference_diff_similarity_pct', 'diff_lines_changed']" one-direction />
+      <div class="source">models × effort: 4 models × 4 efforts · tests: 8 test conditions, Opus medium · n=12 per cell and direction · <code>measure-code-distance git-diff</code> · <code>measure-embedding</code><span class="date">2026-10-29</span></div>
+    </section>
+    <section v-if="tab === 3">
+      <div class="eyebrow">RESULTS · HELD-OUT TESTS · HOW OFTEN THE PORT AGREES WITH THE REFERENCE</div>
+      <RunStrips compact :sources="{ 'models-effort': '/models-effort-runs.csv', tests: '/tests-configuration-runs.csv' }" initial-measure="behavior_agreement_pct" :measures="['behavior_agreement_pct', 'api_agreement_pct']" />
+      <div class="source">models × effort: 4 models × 4 efforts · tests: 8 test conditions, Opus medium · n=12 per cell and direction · drivers in <code>analysis/measure-behavior/drivers/</code><span class="date">2026-10-29</span></div>
+    </section>
+  </main>
+</template>
+
+<style>
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: ui-sans-serif, system-ui, sans-serif; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px 32px 48px; }
+nav { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+nav button { border: 1px solid #cdd6de; background: #fff; border-radius: 6px; padding: 6px 14px; font-size: 14px; font-weight: 700; color: #415369; cursor: pointer; }
+nav button.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.eyebrow { margin-bottom: 10px; }
+.source { position: static; margin-top: 16px; padding-right: 0; }
+</style>
