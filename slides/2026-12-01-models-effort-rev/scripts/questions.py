@@ -125,31 +125,29 @@ def rung_ratios(run_id: str) -> list[tuple]:
     return rows
 
 
-def shared_rung_ratio(run_id: str) -> float:
-    """The ladder ratio over only the rungs the reference also finished."""
+def old_ratio(run_id: str) -> float:
+    """The earlier formula: port median over every rung it finished, over reference median over the rungs it finished."""
     result = pickle.loads((LADDER / f"{run_id}.pkl").read_bytes())
-    reference = {(t["rung"], t["input_len"]): t["add_ns"]["median"] for t in result["reference_timings"]}
-    target = {(t["rung"], t["input_len"]): t["add_ns"]["median"] for t in result["timings"]}
-    shared = reference.keys() & target.keys()
-    return statistics.median(target[k] for k in shared) / statistics.median(reference[k] for k in shared)
+    median = lambda timings: statistics.median(t["add_ns"]["median"] for t in timings)
+    return median(result["timings"]) / median(result["reference_timings"])
 
 
 def slow_python(ladder: list[dict]) -> dict:
     timed = [r for r in ladder if r["direction"].endswith("python") and r["ladder_ref_ratio"]]
-    slow = sorted((r for r in timed if float(r["ladder_ref_ratio"]) > SLOW_THRESHOLD), key=lambda r: -float(r["ladder_ref_ratio"]))
-    shared = {r["run_id"]: shared_rung_ratio(r["run_id"]) for r in timed}
-    rung_counts = {r["run_id"]: (len(rung_ratios(r["run_id"])), sum(1 for row in rung_ratios(r["run_id"]) if row[3] is not None)) for r in slow}
+    old = {r["run_id"]: old_ratio(r["run_id"]) for r in timed}
+    now = {r["run_id"]: float(r["ladder_ref_ratio"]) for r in timed}
+    slow = sorted((r for r in timed if old[r["run_id"]] > SLOW_THRESHOLD), key=lambda r: -old[r["run_id"]])
     fmt = lambda v: "" if v is None else f"{v:.1f}"
     tables = [
         {
-            "title": f"Python ports over {SLOW_THRESHOLD}x the reference",
-            "columns": ["run", "model", "effort", "ladder ratio (charted)", "rungs the port finished", "of those, rungs the reference finished", "ratio on shared rungs only"],
-            "rows": [[r["run_id"], r["model"], r["effort"], r["ladder_ref_ratio"], *rung_counts[r["run_id"]], f"{shared[r['run_id']]:.2f}"] for r in slow],
+            "title": f"Python ports over {SLOW_THRESHOLD}x under the earlier formula",
+            "columns": ["run", "model", "effort", "earlier ratio", "rungs the port finished", "rungs the reference finished", "ratio now"],
+            "rows": [[r["run_id"], r["model"], r["effort"], f"{old[r['run_id']]:.2f}", len(rung_ratios(r["run_id"])), sum(1 for row in rung_ratios(r["run_id"]) if row[3] is not None), f"{now[r['run_id']]:.2f}"] for r in slow],
         },
         {
-            "title": "All timed Python ports: how many clear each threshold",
-            "columns": ["ratio", "charted", "shared rungs only"],
-            "rows": [[f"over {t}x", sum(1 for r in timed if float(r["ladder_ref_ratio"]) > t), sum(1 for v in shared.values() if v > t)] for t in (1.5, 2, 3, SLOW_THRESHOLD)],
+            "title": "Timed Python ports over each threshold",
+            "columns": ["ratio", "earlier formula", "now"],
+            "rows": [[f"over {t}x", sum(1 for v in old.values() if v > t), sum(1 for v in now.values() if v > t)] for t in (1.5, 2, 3, SLOW_THRESHOLD)],
         },
     ]
     for r in slow:
@@ -160,16 +158,14 @@ def slow_python(ladder: list[dict]) -> dict:
         })
     return {
         "id": "slow-python",
-        "answer": f"The reference fails the longest rungs, so the charted ratio compares the port's median over more and slower rungs. On rungs both finished, the five are {min(shared[r['run_id']] for r in slow):.1f}-{max(shared[r['run_id']] for r in slow):.1f}x, and no Python port is over {SLOW_THRESHOLD}x.",
         "question": "The python ports that are more than 3.8x as slow - what's going on with those?",
         "asked": "2026-12-04",
+        "answer": f"The earlier ratio timed ports on rungs the reference crashes on. Those rungs are now out of the speed ratio. The {len(slow)} ports over {SLOW_THRESHOLD}x are now {min(now[r['run_id']] for r in slow):.1f}-{max(now[r['run_id']] for r in slow):.1f}x, and no Python port is over {SLOW_THRESHOLD}x.",
         "findings": [
-            f"{len(slow)} of {len(timed)} timed TypeScript → Python ports have a charted ratio over {SLOW_THRESHOLD}x.",
-            "By model and effort: " + ", ".join(f"{m} {e} {n}" for (m, e), n in Counter((r["model"], r["effort"]) for r in slow).most_common()) + ".",
-            "The charted ratio is the port's median add time across the rungs it finished, over the reference's median across the rungs the reference finished. Add is feeding the grammar input; construct is building it.",
-            "The reference raises RecursionError on the longest rungs (rule references at 515 chars, JSON at 16,384 and 65,536, JSON depth at 16,390). Those rungs drop out of the reference's median but stay in the port's, and they are the slowest rungs.",
-            f"On the rungs both finished, {sum(1 for v in shared.values() if v > SLOW_THRESHOLD)} of {len(timed)} Python ports are over {SLOW_THRESHOLD}x. The five range {min(shared[r['run_id']] for r in slow):.2f}x to {max(shared[r['run_id']] for r in slow):.2f}x.",
-            "The speed chart uses the charted ratio, the formula copied from notebook-v1. Not changed here.",
+            f"Under the earlier formula, {len(slow)} of {len(timed)} timed TypeScript → Python ports were over {SLOW_THRESHOLD}x: " + ", ".join(f"{m} {e} {n}" for (m, e), n in Counter((r["model"], r["effort"]) for r in slow).most_common()) + ".",
+            "The earlier formula (from notebook-v1) was the port's median add time over every rung it finished, over the reference's median over the rungs the reference finished. Add is feeding the grammar input; construct is building it.",
+            "The reference crashes on the longest rungs (rule references at 515 chars, repetition and JSON at 16,384 and 65,536, JSON depth at 16,390). Those rungs dropped out of the reference's median but stayed in the port's, and they are the slowest.",
+            "The ratio now uses only the rungs the reference finishes in every timing result for that direction: 16 of 20 for Python, 19 of 20 for TypeScript. Ports finishing rungs the reference crashes on is recorded on the Notes tab.",
         ],
         "tables": tables,
     }
@@ -192,16 +188,18 @@ def zero_shared(runs: list[dict], dirs: dict[str, Path]) -> dict:
     zero = [r for r in gpt if float(r["reference_diff_similarity_pct"]) == 0]
     layout = {r["run_id"]: source_layout(dirs[r["run_id"]] / "ported_implementation", r["direction"]) for r in gpt}
     counts = Counter(layout[r["run_id"]] for r in zero)
+    diff_findings, diff_tables = diff_lines(runs)
     return {
         "id": "zero-shared",
-        "answer": f"{len(zero)} of {len(gpt)} GPT ports score 0%. No port file lines up with a reference file: {counts[LAYOUT_ORDER[0]]} put the library in 3 files or fewer, {counts[LAYOUT_ORDER[1]]} keep Python's snake_case folders in TypeScript. Renaming one such port's folders moves it from 0% to 21.7%.",
-        "question": 'For the GPTs that have 0 "lines shared with reference %" - what is going on with those ports? Why are they so different?',
+        "answer": f"Both diff measures score file layout before code. {len(zero)} of {len(gpt)} GPT ports share 0% because no port file sits at a reference file's path or matches half of one: {counts[LAYOUT_ORDER[0]]} put the library in 3 files or fewer, {counts[LAYOUT_ORDER[1]]} keep Python's snake_case folders in TypeScript. At 0%, diff lines is the reference's size plus the port's, so it ranks those ports by size. Neither says whether the port works.",
+        "question": 'For the GPTs that have 0 "lines shared with reference %" - what is going on with those ports? Why are they so different? And if I do "diff lines with reference" then they look totally different.',
         "asked": "2026-12-04",
         "findings": [
             f"{len(zero)} of {len(gpt)} GPT ports share 0% of lines with the reference. Across all models: {sum(1 for r in runs if float(r['reference_diff_similarity_pct']) == 0)} of {len(runs)}.",
             "How the measure works: both trees are stripped of comments and blank lines and formatted, then compared with git diff -M. A port file is compared with a reference file only when it sits at the same path, or when git pairs it as a rename, which needs 50% of the content to match. 0% means no port file was paired with any reference file.",
             "Two layouts account for the zeros: the whole library written into 1 to 3 files, and Python's snake_case folder names (grammar_graph/) kept in TypeScript, where the reference uses kebab-case (grammar-graph/).",
             "Check on one port: crimson-lab (gpt-6-luna max, Python → TypeScript) scores 0%. The same files with folders and file names renamed to kebab-case score 21.7%. Diff lines go from 3,023 to 2,367.",
+            *diff_findings,
             "The original deck had a backup slide with layout-corrected similarity for the earlier models (scripts/layout_corrected in the 2026-10-29 deck). It went with the appendix.",
         ],
         "tables": [
@@ -224,6 +222,7 @@ def zero_shared(runs: list[dict], dirs: dict[str, Path]) -> dict:
                 "columns": ["run", "model", "effort", "direction", "lines of code", "layout"],
                 "rows": [[r["run_id"], r["model"], r["effort"], r["direction"], r["loc"], layout[r["run_id"]]] for r in sorted(zero, key=lambda r: float(r["loc"]))[:10]],
             },
+            *diff_tables,
         ],
     }
 
@@ -232,7 +231,7 @@ def correlation(xs: list[float], ys: list[float]) -> float:
     return statistics.correlation(xs, ys)
 
 
-def diff_lines(runs: list[dict]) -> dict:
+def diff_lines(runs: list[dict]) -> tuple[list, list]:
     rows = []
     for d in ("python→javascript", "javascript→python"):
         zero = [r for r in runs if r["direction"] == d and float(r["reference_diff_similarity_pct"]) == 0]
@@ -240,30 +239,25 @@ def diff_lines(runs: list[dict]) -> dict:
         rows.append([d, len(zero), f"{correlation([float(r['loc']) for r in zero], [float(r['diff_lines_changed']) for r in zero]):.2f}",
                      len(some), f"{correlation([float(r['reference_diff_similarity_pct']) for r in some], [float(r['diff_lines_changed']) for r in some]):.2f}"])
     zero = [r for r in runs if float(r["reference_diff_similarity_pct"]) == 0]
-    return {
-        "id": "diff-lines",
-        "answer": "When a port shares nothing, diff lines is the reference's size plus the port's size, so it measures port size, not likeness. Among 0% ports it tracks lines of code at r = " + " and ".join(row[2] for row in rows) + ".",
-        "question": 'And if I do "diff lines with reference" then they look totally different. What\'s going on there?',
-        "asked": "2026-12-04",
-        "findings": [
-            "Diff lines is lines added plus lines deleted in the same git diff that gives lines shared. Lines shared is the reference's lines minus deletions, as a share of both sides' lines.",
-            "When a port shares nothing, every reference line counts as deleted and every port line as added. Diff lines is then the reference's size plus the port's size, so among those ports it ranks them by size alone.",
-            "So among 0% ports, the smallest port has the fewest diff lines, though it shares nothing.",
-            "Some of the small ones pack the library into a few files with long lines: throbbing-darkness (gpt-6-luna medium) is one 19-line index.ts of 6,347 characters, longest line 1,366. The measure reformats both sides first, so its own line counts differ from lines of code.",
-        ],
-        "tables": [
-            {
-                "title": "Correlations (Pearson), all models",
-                "columns": ["direction", "ports at 0%", "lines of code vs diff lines, at 0%", "ports above 0%", "lines shared vs diff lines, above 0%"],
-                "rows": rows,
-            },
-            {
-                "title": "Ports at 0% with the fewest diff lines",
-                "columns": ["run", "model", "effort", "direction", "lines of code", "diff lines"],
-                "rows": [[r["run_id"], r["model"], r["effort"], r["direction"], r["loc"], r["diff_lines_changed"]] for r in sorted(zero, key=lambda r: float(r["diff_lines_changed"]))[:10]],
-            },
-        ],
-    }
+    findings = [
+        "Diff lines is lines added plus lines deleted, from the same git diff as lines shared. Lines shared is the reference's lines minus deletions, as a share of both sides' lines.",
+        "When a port shares nothing, every reference line counts as deleted and every port line as added. Diff lines is then the reference's size plus the port's size.",
+        "So among 0% ports, the smallest port has the fewest diff lines, though it shares nothing.",
+        "Some of the small ones pack the library into a few files with long lines: throbbing-darkness (gpt-6-luna medium) is one 19-line index.ts of 6,347 characters, longest line 1,366. The measure reformats both sides first, so its own line counts differ from lines of code.",
+    ]
+    tables = [
+        {
+            "title": "Correlations (Pearson), all models",
+            "columns": ["direction", "ports at 0%", "lines of code vs diff lines, at 0%", "ports above 0%", "lines shared vs diff lines, above 0%"],
+            "rows": rows,
+        },
+        {
+            "title": "Ports at 0% with the fewest diff lines",
+            "columns": ["run", "model", "effort", "direction", "lines of code", "diff lines"],
+            "rows": [[r["run_id"], r["model"], r["effort"], r["direction"], r["loc"], r["diff_lines_changed"]] for r in sorted(zero, key=lambda r: float(r["diff_lines_changed"]))[:10]],
+        },
+    ]
+    return findings, tables
 
 
 def main() -> None:
@@ -276,7 +270,7 @@ def main() -> None:
     ladder = list(csv.DictReader((public / "models-effort-ladder.csv").open()))
     reference = json.loads((public / "reference.json").read_text())
     dirs = run_dirs(args.experiments)
-    questions = [big_ports(runs, dirs, reference), slow_python(ladder), zero_shared(runs, dirs), diff_lines(runs)]
+    questions = [big_ports(runs, dirs, reference), slow_python(ladder), zero_shared(runs, dirs)]
     args.output.write_text(json.dumps(questions, indent=1, ensure_ascii=False))
     print(f"wrote {len(questions)} questions to {args.output}")
 

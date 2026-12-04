@@ -1,10 +1,10 @@
 <script setup>
 import { computed, ref } from 'vue'
 
-const props = defineProps({ open: { type: String, default: '' } })
+const props = defineProps({ src: { type: String, required: true }, open: { type: String, default: '' }, all: { type: String, required: true } })
 const emit = defineEmits(['open'])
 const questions = ref([])
-fetch('/questions.json').then(response => response.json()).then(data => { questions.value = data })
+fetch(props.src).then(response => response.json()).then(data => { questions.value = data.map(q => ({ ...q, heading: q.question ?? q.title, when: q.asked ?? q.date, lead: q.answer ?? q.summary })) })
 const current = computed(() => questions.value.find(q => q.id === props.open))
 </script>
 
@@ -12,16 +12,16 @@ const current = computed(() => questions.value.find(q => q.id === props.open))
   <section v-if="!current" class="index">
     <ol>
       <li v-for="q in questions" :key="q.id">
-        <a :href="`#q/${q.id}`" @click.prevent="emit('open', q.id)">{{ q.question }}</a>
-        <span class="asked">{{ q.asked }}</span>
-        <p>{{ q.answer }}</p>
+        <a href="#" @click.prevent="emit('open', q.id)">{{ q.heading }}</a>
+        <span class="asked">{{ q.when }}</span>
+        <p>{{ q.lead }}</p>
       </li>
     </ol>
   </section>
   <section v-else class="drilldown">
-    <a href="#q" class="back" @click.prevent="emit('open', '')">← All questions</a>
-    <h2>{{ current.question }}</h2>
-    <p class="answer">{{ current.answer }}</p>
+    <a href="#" class="back" @click.prevent="emit('open', '')">← {{ all }}</a>
+    <h2>{{ current.heading }}</h2>
+    <p class="answer">{{ current.lead }}</p>
     <ul class="findings"><li v-for="finding in current.findings" :key="finding">{{ finding }}</li></ul>
     <div v-for="table in current.tables" :key="table.title" class="table">
       <h3>{{ table.title }}</h3>

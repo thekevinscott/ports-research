@@ -1,21 +1,22 @@
 <script setup>
 import { computed, ref } from 'vue'
 import RunStrips from '../components/RunStrips.vue'
-import Questions from './Questions.vue'
+import Entries from './Entries.vue'
 
 const labels = ['Overall statistics', 'Speed', 'Similarity', 'Held-out tests']
 const hash = ref(location.hash.slice(1))
 window.addEventListener('hashchange', () => { hash.value = location.hash.slice(1) })
-const onQuestions = computed(() => hash.value === 'q' || hash.value.startsWith('q/'))
-const question = computed(() => hash.value.startsWith('q/') ? hash.value.slice(2) : '')
+const page = computed(() => ['q', 'n'].find(p => hash.value === p || hash.value.startsWith(`${p}/`)) ?? '')
+const entry = computed(() => hash.value.split('/')[1] ?? '')
 const tab = computed(() => Number(hash.value) || 0)
 const go = (target) => { location.hash = target }
 </script>
 
 <template>
   <main>
-    <nav class="top"><button :class="{ active: !onQuestions }" @click="go(tab)">Graphs</button><button :class="{ active: onQuestions }" @click="go('q')">Questions</button></nav>
-    <Questions v-if="onQuestions" :open="question" @open="id => go(id ? `q/${id}` : 'q')" />
+    <nav class="top"><button :class="{ active: !page }" @click="go(tab)">Graphs</button><button :class="{ active: page === 'q' }" @click="go('q')">Questions</button><button :class="{ active: page === 'n' }" @click="go('n')">Notes</button></nav>
+    <Entries v-if="page === 'q'" :key="'q'" src="/questions.json" all="All questions" :open="entry" @open="id => go(id ? `q/${id}` : 'q')" />
+    <Entries v-else-if="page === 'n'" :key="'n'" src="/notes.json" all="All notes" :open="entry" @open="id => go(id ? `n/${id}` : 'n')" />
     <template v-else>
     <nav><button v-for="(label, index) in labels" :key="label" :class="{ active: tab === index }" @click="go(index)">{{ label }}</button></nav>
     <section v-if="tab === 0">
