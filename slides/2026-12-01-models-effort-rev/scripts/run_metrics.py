@@ -23,7 +23,7 @@ from src.Codebase import Codebase, pinned_reference  # noqa: E402
 from src.corpus import EXCLUDE_BY_LANGUAGE, REFERENCE  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).parent))
-from cost_metrics import MODELS, OPENAI_PER_MTOK, PI_MODELS, price, transcript_calls  # noqa: E402
+from cost_metrics import MODELS, OPENAI_PER_MTOK, PI_MODELS, output_tokens, price, transcript_calls  # noqa: E402
 
 FLAGS = ("include-unit-tests", "include-source-integration-tests", "include-target-integration-tests")
 FLAG_NAMES = ("unit", "source", "target")
@@ -35,6 +35,7 @@ COLUMNS = (
     "direction",
     "wall_minutes",
     "total_tokens",
+    "output_tokens",
     "cost_usd",
     "file_count",
     "loc",
@@ -126,6 +127,7 @@ def main() -> None:
                 "direction": f"{params['source-language']}→{target}",
                 "wall_minutes": minutes(run),
                 "total_tokens": usage.get("total_tokens", ""),
+                "output_tokens": output_tokens(run_dir),
                 "cost_usd": cost_usd(run_dir, params["model"]),
                 "file_count": codebase.file_count,
                 "loc": codebase.loc,
