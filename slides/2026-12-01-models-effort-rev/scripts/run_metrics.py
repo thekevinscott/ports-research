@@ -23,7 +23,7 @@ from src.Codebase import Codebase, pinned_reference  # noqa: E402
 from src.corpus import EXCLUDE_BY_LANGUAGE, REFERENCE  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).parent))
-from cost_metrics import MODELS, OPENAI_PER_MTOK, price, transcript_calls  # noqa: E402
+from cost_metrics import MODELS, OPENAI_PER_MTOK, UNPRICED, price, transcript_calls  # noqa: E402
 
 FLAGS = ("include-unit-tests", "include-source-integration-tests", "include-target-integration-tests")
 FLAG_NAMES = ("unit", "source", "target")
@@ -64,6 +64,8 @@ def condition(params: dict) -> str:
 def cost_usd(run_dir: Path, model: str) -> float | str:
     """Claude Code's own list-price figure from result.json; empty when the run left none.
     Codex reports no cost, so its runs are priced from the transcript at OpenAI list rates."""
+    if model in UNPRICED:
+        return ""
     if model in OPENAI_PER_MTOK:
         return round(sum(price(model, usage) for _, usage in transcript_calls(run_dir).values()), 4)
     result = run_dir / "result.json"

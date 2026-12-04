@@ -1,4 +1,5 @@
 """Price each banked run from its transcript at Claude or OpenAI API list rates.
+GLM is a local model with no list price; its cost cells stay empty.
 
   python3 -I scripts/cost_metrics.py --runs-root .../experiments/<experiment>/runs --output public/<experiment>-cost.csv
 
@@ -19,6 +20,7 @@ import json
 from pathlib import Path
 
 PER_MTOK = {
+    "claude-fable-5-2": {"input": 8.0, "output": 40.0, "cache_read": 0.20, "cache_5m": 10.0, "cache_1h": 16.0},
     "claude-fable-5-1": {"input": 10.0, "output": 50.0, "cache_read": 0.25, "cache_5m": 12.5, "cache_1h": 20.0},
     "claude-opus-5-5": {"input": 4.0, "output": 20.0, "cache_read": 0.20, "cache_5m": 5.0, "cache_1h": 8.0},
     "claude-sonnet-5-5": {"input": 2.0, "output": 10.0, "cache_read": 0.10, "cache_5m": 2.5, "cache_1h": 4.0},
@@ -31,7 +33,8 @@ OPENAI_PER_MTOK = {
     "gpt-6-luna": {"input": 0.10, "cached_input": 0.01, "output": 0.50},
 }
 OPENAI_LONG_PROMPT = 272_000
-MODELS = (*PER_MTOK, *OPENAI_PER_MTOK)
+UNPRICED = ("glm-5.3-flash",)
+MODELS = (*PER_MTOK, *OPENAI_PER_MTOK, *UNPRICED)
 HAIKU_LONG = {"input": 0.50, "output": 2.50, "cache_read": 0.05, "cache_5m": 0.625, "cache_1h": 1.0}
 LONG_PROMPT = 100_000
 
@@ -128,7 +131,8 @@ def main() -> None:
         totals = {"input_tokens": 0, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "output_tokens": 0}
         cost = 0.0
         for model, usage in calls.values():
-            cost += price(model or params["model"], usage)
+            if params["model"] not in UNPRICED:
+                cost += price(model or params["model"], usage)
             for key in totals:
                 totals[key] += usage.get(key, 0)
         result = claude_result(run_dir)
@@ -145,7 +149,7 @@ def main() -> None:
                 "cache_write_tokens": totals["cache_creation_input_tokens"],
                 "cache_read_tokens": totals["cache_read_input_tokens"],
                 "output_tokens": totals["output_tokens"],
-                "transcript_cost_usd": round(cost, 4),
+                "transcript_cost_usd": "" if params["model"] in UNPRICED else round(cost, 4),
                 "result_cost_usd": "" if result.get("total_cost_usd") is None else round(result["total_cost_usd"], 4),
                 "result_total_tokens": sum(result_usage.get(k, 0) for k in totals) if result_usage else "",
                 "transcript_total_tokens": sum(totals.values()),
