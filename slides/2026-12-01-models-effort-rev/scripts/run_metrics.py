@@ -46,10 +46,11 @@ COLUMNS = (
 )
 
 
-def minutes(start: str, end: str) -> float:
-    created = datetime.fromisoformat(start.replace("Z", "+00:00"))
-    ended = datetime.fromisoformat(end.replace("Z", "+00:00"))
-    return round((ended - created).total_seconds() / 60, 3)
+def minutes(run: dict) -> float:
+    """Time spent running: a killed-and-resumed run's idle gap between invocations is not counted."""
+    spans = [(i["started"], i["ended"]) for i in run.get("invocations") or []] or [(run["created"], run["ended"])]
+    parse = lambda stamp: datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+    return round(sum((parse(end) - parse(start)).total_seconds() for start, end in spans) / 60, 3)
 
 
 def condition(params: dict) -> str:
@@ -125,7 +126,7 @@ def main() -> None:
                 "effort": params.get("effort", ""),
                 "condition": condition(params),
                 "direction": f"{params['source-language']}→{target}",
-                "wall_minutes": minutes(run["created"], run["ended"]),
+                "wall_minutes": minutes(run),
                 "total_tokens": usage.get("total_tokens", ""),
                 "cost_usd": cost_usd(run_dir, params["model"]),
                 "file_count": codebase.file_count,
