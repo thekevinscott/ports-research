@@ -37,7 +37,8 @@ const LAYOUTS = {
   'model-effort': {
     headers: ['model', 'effort'],
     groups: [
-      ['claude-fable-5-1', 'Fable'],
+      ['claude-fable-5-2', 'Fable 5.2'],
+      ['claude-fable-5-1', 'Fable 5.1'],
       ['claude-opus-5-5', 'Opus'],
       ['claude-sonnet-5-5', 'Sonnet'],
       ['claude-haiku-5-5', 'Haiku'],
@@ -45,9 +46,12 @@ const LAYOUTS = {
       ['gpt-6.1-sol', 'GPT-6.1 Sol'],
       ['gpt-6.1-terra', 'GPT-6.1 Terra'],
       ['gpt-6-luna', 'GPT-6 Luna'],
-    ].map(([model, label]) => ({
+      ['glm-5.3-flash', 'GLM-5.3 Flash', ['low', 'high', 'max']],
+    ].map(([model, label, efforts]) => ({
       label,
-      rows: [['low', 'low'], ['medium', 'medium'], ['high', 'high'], ['xhigh', 'very high'], ['max', 'max']].map(([effort, label]) => ({ key: `${model}-${effort}`, label, match: row => row.model === model && row.effort === effort })),
+      rows: [['low', 'low'], ['medium', 'medium'], ['high', 'high'], ['xhigh', 'very high'], ['max', 'max']]
+        .filter(([effort]) => !efforts || efforts.includes(effort))
+        .map(([effort, label]) => ({ key: `${model}-${effort}`, label, match: row => row.model === model && row.effort === effort })),
     })),
   },
   pooled: {
