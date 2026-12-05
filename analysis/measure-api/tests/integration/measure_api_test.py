@@ -77,6 +77,14 @@ def describe_run():
         assert record["steps"] is None
         assert "timed out" in record["crash"]
 
+    def it_calls_a_case_past_the_memory_cap_a_failure_and_moves_on(run_cli, make_corpus, implementations, tmp_path, language):
+        corpus = make_corpus("ok", ["allocate", "a"])
+        result = run_cli("run", "--corpus", corpus, "--implementation", implementations[language], "--language", language, "--out", tmp_path / "o.jsonl")
+        assert result.returncode == 0, result.stderr
+        written = records(tmp_path / "o.jsonl")
+        assert written[1]["crash"] is None
+        assert "memory" in (written[0]["crash"] or json.dumps(written[0]["steps"])).lower()
+
     def it_leaves_no_process_behind_after_a_hang(run_cli, make_corpus, implementations, tmp_path, language):
         implementation = shutil.copytree(implementations[language], tmp_path / "hanging")
         run_cli("run", "--corpus", make_corpus("hang", ["a"]), "--implementation", implementation, "--language", language, "--out", tmp_path / "o.jsonl")
