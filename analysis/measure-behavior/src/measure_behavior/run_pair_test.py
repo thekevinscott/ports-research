@@ -1,4 +1,6 @@
 import json
+import os
+import resource
 import signal
 import subprocess
 import sys
@@ -7,7 +9,7 @@ from unittest.mock import patch
 
 import pytest
 
-from measure_behavior.run_pair import DRIVERS, TIMEOUT_SECONDS, run_pair
+from measure_behavior.run_pair import DRIVERS, MEMORY_LIMIT_GIB, TIMEOUT_SECONDS, run_pair
 
 IMPLEMENTATION = Path("/impl")
 
@@ -52,11 +54,26 @@ def describe_run_pair():
         run_pair("python", IMPLEMENTATION, "g", "i")
         assert popen.call_args.args[0] == [sys.executable, "-B", str(DRIVERS / "driver.py"), str(IMPLEMENTATION)]
 
-    def it_runs_the_driver_in_the_inherited_environment(popen):
+    def it_runs_the_python_driver_in_the_inherited_environment(popen):
         accepted(popen)
         run_pair("python", IMPLEMENTATION, "g", "i")
+        assert "env" not in popen.call_args.kwargs
+
+    def it_caps_the_python_drivers_address_space(popen):
+        accepted(popen)
+        run_pair("python", IMPLEMENTATION, "g", "i")
+        with patch("measure_behavior.run_pair.resource.setrlimit", autospec=True) as setrlimit:
+            popen.call_args.kwargs["preexec_fn"]()
+        limit = MEMORY_LIMIT_GIB * 2**30
+        setrlimit.assert_called_once_with(resource.RLIMIT_AS, (limit, limit))
+
+    def it_caps_the_node_heap_keeping_existing_node_options(popen, monkeypatch):
+        monkeypatch.setenv("NODE_OPTIONS", "--enable-source-maps")
+        accepted(popen)
         run_pair("typescript", IMPLEMENTATION, "g", "i")
-        assert all("env" not in call.kwargs for call in popen.call_args_list)
+        env = popen.call_args.kwargs["env"]
+        assert env["NODE_OPTIONS"] == f"--enable-source-maps --max-old-space-size={MEMORY_LIMIT_GIB * 1024}"
+        assert env["PATH"] == os.environ["PATH"]
 
     def it_hands_the_typescript_entry_to_the_driver(popen):
         accepted(popen)
@@ -82,6 +99,14 @@ def describe_run_pair():
         assert run_pair("python", IMPLEMENTATION, "g", "i") == {
             "outcome": "crash",
             "error": "Traceback\nModuleNotFoundError: gbnf",
+        }
+
+    @pytest.mark.parametrize("stderr", ["Traceback\nMemoryError\n", "FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory\n"])
+    def it_calls_an_out_of_memory_exit_a_crash_at_the_memory_limit(popen, stderr):
+        answer(popen, returncode=134, stderr=stderr)
+        assert run_pair("python", IMPLEMENTATION, "g", "i") == {
+            "outcome": "crash",
+            "error": f"exceeded {MEMORY_LIMIT_GIB} GiB memory limit",
         }
 
     def it_calls_an_exit_without_an_outcome_a_crash(popen):

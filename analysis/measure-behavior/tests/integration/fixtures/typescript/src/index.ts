@@ -8,5 +8,9 @@ export default function GBNF(grammar: string, initialString = ""): Iterable<{ ty
   if (initialString === "reject") throw new InputParseError("rejected at 0");
   if (initialString === "error") throw new TypeError("bad grammar");
   if (initialString === "hang") for (;;) {}
+  if (initialString === "allocate") {
+    const hoard: number[][] = [];
+    for (;;) hoard.push(new Array(2 ** 20).fill(1));
+  }
   process.exit(3);
 }

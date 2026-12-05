@@ -23,4 +23,8 @@ def GBNF(grammar, initial_string=""):
     if initial_string == "hang":
         while True:
             pass
+    if initial_string == "allocate":
+        hoard = []
+        while True:
+            hoard.append(bytearray(2**28))
     os._exit(3)
