@@ -26,7 +26,7 @@ qr: false
   <div class="toc-section"><i>03</i> Results</div>
 </div>
 
-<div class="source">V1 pilot 42 ports · v2-models-effort 383 ports (4 models × 4 efforts × 2 directions × 12) · v2-tests-configuration 192 ports (8 conditions × 2 directions × 12)</div>
+<div class="source">V1 pilot 42 ports · models × effort 1,010 ports (v2-models-effort, v2-fable-5-2, glm-efforts) · v2-tests-configuration 192 ports (8 conditions × 2 directions × 12)</div>
 
 ---
 src: ./overview.md

@@ -799,7 +799,7 @@ run_id,model,effort,condition,direction,ladder_ref_ratio,ladder_rungs_completed,
 20261130-123816-hidden-shadow,gpt-6.1-terra,medium,none,python→javascript,0.0525,13,33.9
 20261130-123816-holy-cake,gpt-6.1-sol,low,none,javascript→python,2.0391,16,579.2
 20261130-123816-holy-dream,gpt-6.1-terra,medium,none,python→javascript,,,
-20261130-123816-holy-sea,gpt-6.1-sol,high,none,python→javascript,,19,15404.9
+20261130-123816-holy-sea,gpt-6.1-sol,high,none,python→javascript,0.8162,19,11057.0
 20261130-123816-icy-moon,gpt-6-astra,medium,none,python→javascript,0.8118,19,16089.5
 20261130-123816-icy-salad,gpt-6-luna,high,none,javascript→python,1.1182,13,245.1
 20261130-123816-jolly-frost,gpt-6-luna,max,none,javascript→python,0.8279,16,430.5

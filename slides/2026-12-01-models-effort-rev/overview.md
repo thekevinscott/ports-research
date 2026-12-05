@@ -13,7 +13,7 @@
   <div><strong>Experiment</strong>
     <ul>
       <li>3 experiments</li>
-      <li>617 ports of the same library, both directions</li>
+      <li>1,244 ports of the same library, both directions</li>
       <li>Compare against hand-written implementations</li>
     </ul>
   </div>

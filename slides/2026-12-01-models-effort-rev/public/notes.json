@@ -3,7 +3,7 @@
   "id": "beyond-reference",
   "title": "Some ports finish inputs the reference crashes on",
   "date": "2026-12-04",
-  "summary": "Python → TypeScript: 22 of 288 ports. TypeScript → Python: 87 of 205. These rungs are left out of the speed ratio.",
+  "summary": "Python → TypeScript: 22 of 304 ports. TypeScript → Python: 88 of 221. These rungs are left out of the speed ratio.",
   "findings": [
    "The speed ladder feeds each grammar inputs of growing length. The handwritten reference crashes on the longest ones: Python with RecursionError or MemoryError, TypeScript with RangeError (call stack exceeded).",
    "A port that finishes such a rung has a timing the reference has none to compare with. The speed ratio uses only the rungs the reference finishes in every timing result, so these do not count toward speed.",
@@ -26,8 +26,8 @@
       "3-repetition",
       16384,
       "RecursionError",
-      46,
-      205
+      47,
+      221
      ],
      [
       "TypeScript → Python",
@@ -35,31 +35,31 @@
       65536,
       "RecursionError",
       41,
-      205
+      221
      ],
      [
       "TypeScript → Python",
       "5-rule-references",
       515,
       "RecursionError",
-      84,
-      205
+      85,
+      221
      ],
      [
       "TypeScript → Python",
       "7-json",
       16384,
       "RecursionError",
-      65,
-      205
+      66,
+      221
      ],
      [
       "TypeScript → Python",
       "7-json",
       65536,
       "RecursionError",
-      61,
-      205
+      62,
+      221
      ],
      [
       "TypeScript → Python",
@@ -67,7 +67,7 @@
       16390,
       "MemoryError",
       45,
-      205
+      221
      ],
      [
       "Python → TypeScript",
@@ -75,7 +75,7 @@
       16384,
       "RangeError",
       22,
-      288
+      304
      ],
      [
       "Python → TypeScript",
@@ -83,7 +83,7 @@
       65536,
       "RangeError",
       22,
-      288
+      304
      ],
      [
       "Python → TypeScript",
@@ -91,7 +91,7 @@
       65536,
       "RangeError",
       20,
-      288
+      304
      ]
     ]
    },
@@ -112,6 +112,12 @@
      ],
      [
       "TypeScript → Python",
+      "claude-fable-5-2",
+      1,
+      2
+     ],
+     [
+      "TypeScript → Python",
       "claude-haiku-5-5",
       2,
       10
@@ -127,6 +133,12 @@
       "claude-sonnet-5-5",
       11,
       36
+     ],
+     [
+      "TypeScript → Python",
+      "glm-5.3-flash",
+      0,
+      14
      ],
      [
       "TypeScript → Python",
@@ -160,6 +172,12 @@
      ],
      [
       "Python → TypeScript",
+      "claude-fable-5-2",
+      0,
+      2
+     ],
+     [
+      "Python → TypeScript",
       "claude-haiku-5-5",
       0,
       26
@@ -178,6 +196,12 @@
      ],
      [
       "Python → TypeScript",
+      "glm-5.3-flash",
+      0,
+      13
+     ],
+     [
+      "Python → TypeScript",
       "gpt-6-astra",
       1,
       42
@@ -192,7 +216,7 @@
       "Python → TypeScript",
       "gpt-6.1-sol",
       0,
-      41
+      42
      ],
      [
       "Python → TypeScript",
