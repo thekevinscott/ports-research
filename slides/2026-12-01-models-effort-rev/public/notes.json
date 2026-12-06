@@ -1,0 +1,231 @@
+[
+ {
+  "id": "beyond-reference",
+  "title": "Some ports finish inputs the reference crashes on",
+  "date": "2026-12-04",
+  "summary": "Python → TypeScript: 22 of 304 ports. TypeScript → Python: 88 of 221. These rungs are left out of the speed ratio.",
+  "findings": [
+   "The speed ladder feeds each grammar inputs of growing length. The handwritten reference crashes on the longest ones: Python with RecursionError or MemoryError, TypeScript with RangeError (call stack exceeded).",
+   "A port that finishes such a rung has a timing the reference has none to compare with. The speed ratio uses only the rungs the reference finishes in every timing result, so these do not count toward speed.",
+   "Finishing means the port returned a result in time. This note does not check that result against anything."
+  ],
+  "tables": [
+   {
+    "title": "Rungs the reference crashes on: ports that finish each",
+    "columns": [
+     "direction",
+     "rung",
+     "input length",
+     "reference error",
+     "ports that finish",
+     "timed ports"
+    ],
+    "rows": [
+     [
+      "TypeScript → Python",
+      "3-repetition",
+      16384,
+      "RecursionError",
+      47,
+      221
+     ],
+     [
+      "TypeScript → Python",
+      "3-repetition",
+      65536,
+      "RecursionError",
+      41,
+      221
+     ],
+     [
+      "TypeScript → Python",
+      "5-rule-references",
+      515,
+      "RecursionError",
+      85,
+      221
+     ],
+     [
+      "TypeScript → Python",
+      "7-json",
+      16384,
+      "RecursionError",
+      66,
+      221
+     ],
+     [
+      "TypeScript → Python",
+      "7-json",
+      65536,
+      "RecursionError",
+      62,
+      221
+     ],
+     [
+      "TypeScript → Python",
+      "8-json-depth",
+      16390,
+      "MemoryError",
+      45,
+      221
+     ],
+     [
+      "Python → TypeScript",
+      "3-repetition",
+      16384,
+      "RangeError",
+      22,
+      304
+     ],
+     [
+      "Python → TypeScript",
+      "3-repetition",
+      65536,
+      "RangeError",
+      22,
+      304
+     ],
+     [
+      "Python → TypeScript",
+      "7-json",
+      65536,
+      "RangeError",
+      20,
+      304
+     ]
+    ]
+   },
+   {
+    "title": "Ports that finish at least one such rung, by model",
+    "columns": [
+     "direction",
+     "model",
+     "ports",
+     "timed ports"
+    ],
+    "rows": [
+     [
+      "TypeScript → Python",
+      "claude-fable-5-1",
+      1,
+      40
+     ],
+     [
+      "TypeScript → Python",
+      "claude-fable-5-2",
+      1,
+      2
+     ],
+     [
+      "TypeScript → Python",
+      "claude-haiku-5-5",
+      2,
+      10
+     ],
+     [
+      "TypeScript → Python",
+      "claude-opus-5-5",
+      10,
+      24
+     ],
+     [
+      "TypeScript → Python",
+      "claude-sonnet-5-5",
+      11,
+      36
+     ],
+     [
+      "TypeScript → Python",
+      "glm-5.3-flash",
+      0,
+      14
+     ],
+     [
+      "TypeScript → Python",
+      "gpt-6-astra",
+      10,
+      14
+     ],
+     [
+      "TypeScript → Python",
+      "gpt-6-luna",
+      8,
+      32
+     ],
+     [
+      "TypeScript → Python",
+      "gpt-6.1-sol",
+      8,
+      12
+     ],
+     [
+      "TypeScript → Python",
+      "gpt-6.1-terra",
+      37,
+      37
+     ],
+     [
+      "Python → TypeScript",
+      "claude-fable-5-1",
+      0,
+      60
+     ],
+     [
+      "Python → TypeScript",
+      "claude-fable-5-2",
+      0,
+      2
+     ],
+     [
+      "Python → TypeScript",
+      "claude-haiku-5-5",
+      0,
+      26
+     ],
+     [
+      "Python → TypeScript",
+      "claude-opus-5-5",
+      1,
+      33
+     ],
+     [
+      "Python → TypeScript",
+      "claude-sonnet-5-5",
+      1,
+      22
+     ],
+     [
+      "Python → TypeScript",
+      "glm-5.3-flash",
+      0,
+      13
+     ],
+     [
+      "Python → TypeScript",
+      "gpt-6-astra",
+      1,
+      42
+     ],
+     [
+      "Python → TypeScript",
+      "gpt-6-luna",
+      2,
+      14
+     ],
+     [
+      "Python → TypeScript",
+      "gpt-6.1-sol",
+      0,
+      42
+     ],
+     [
+      "Python → TypeScript",
+      "gpt-6.1-terra",
+      17,
+      50
+     ]
+    ]
+   }
+  ]
+ }
+]

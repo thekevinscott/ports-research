@@ -1,0 +1,958 @@
+{
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300
+    },
+    "axis": {
+      "labelAngle": -45
+    },
+    "axisX": {
+      "labelAngle": -37.5
+    }
+  },
+  "concat": [
+    {
+      "layer": [
+        {
+          "mark": {
+            "type": "tick",
+            "color": "#0b0b0b",
+            "opacity": 0.7,
+            "size": 30,
+            "thickness": 2
+          },
+          "encoding": {
+            "x": {
+              "axis": {
+                "labelFontSize": 10.0
+              },
+              "field": "condition",
+              "scale": {
+                "paddingInner": 0.25,
+                "paddingOuter": 0.125
+              },
+              "sort": [
+                "neither",
+                "unit tests",
+                "target integration tests",
+                "both"
+              ],
+              "title": null,
+              "type": "nominal"
+            },
+            "y": {
+              "aggregate": "median",
+              "field": "value",
+              "scale": {
+                "domain": [
+                  -2.9976198571914314,
+                  40.46786807208432
+                ],
+                "nice": false
+              },
+              "title": null,
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "fillOpacity": 0.5,
+            "filled": true,
+            "size": 96,
+            "stroke": "#4c78a8",
+            "strokeOpacity": 1,
+            "strokeWidth": 2
+          },
+          "encoding": {
+            "shape": {
+              "field": "layout",
+              "legend": {
+                "labelLimit": 220,
+                "title": [
+                  "file layout",
+                  "rebuilt: under 10 files kept at their reference path"
+                ],
+                "titleLimit": 260
+              },
+              "scale": {
+                "domain": [
+                  "kept the file layout",
+                  "rebuilt the file layout"
+                ],
+                "range": [
+                  "circle",
+                  "triangle-up"
+                ]
+              },
+              "type": "nominal"
+            },
+            "x": {
+              "axis": {
+                "labelFontSize": 10.0
+              },
+              "field": "condition",
+              "scale": {
+                "paddingInner": 0.25,
+                "paddingOuter": 0.125
+              },
+              "sort": [
+                "neither",
+                "unit tests",
+                "target integration tests",
+                "both"
+              ],
+              "title": null,
+              "type": "nominal"
+            },
+            "xOffset": {
+              "field": "nudge",
+              "scale": {
+                "domain": [
+                  -2.5,
+                  2.5
+                ],
+                "range": [
+                  3.0,
+                  27.0
+                ]
+              },
+              "title": null,
+              "type": "quantitative"
+            },
+            "y": {
+              "axis": {
+                "labelFontSize": 10.0,
+                "titleFontSize": 11.0
+              },
+              "field": "value",
+              "scale": {
+                "domain": [
+                  -2.9976198571914314,
+                  40.46786807208432
+                ],
+                "nice": false
+              },
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "rule",
+            "color": "#6e6e6e"
+          },
+          "encoding": {
+            "y": {
+              "aggregate": "median",
+              "field": "reference",
+              "scale": {
+                "domain": [
+                  -2.9976198571914314,
+                  40.46786807208432
+                ],
+                "nice": false
+              },
+              "type": "quantitative"
+            }
+          },
+          "transform": [
+            {
+              "filter": {
+                "field": "reference",
+                "valid": true
+              }
+            }
+          ]
+        }
+      ],
+      "height": 140,
+      "title": {
+        "text": "Similarity to reference (%)",
+        "anchor": "start",
+        "color": "#0b0b0b",
+        "fontSize": 11.0
+      },
+      "width": 160
+    }
+  ],
+  "columns": 4,
+  "data": {
+    "name": "data-edad482d8ab1180f4b2a04e17b0baa28"
+  },
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "datasets": {
+    "data-edad482d8ab1180f4b2a04e17b0baa28": [
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 0.0,
+        "reference": null,
+        "nudge": -2.5
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 0.0,
+        "reference": null,
+        "nudge": -1.5
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 0.0,
+        "reference": null,
+        "nudge": -0.5
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 0.0,
+        "reference": null,
+        "nudge": 0.5
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 0.0,
+        "reference": null,
+        "nudge": 1.5
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 0.0,
+        "reference": null,
+        "nudge": 2.5
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 31.602564102564102,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 0.6574141709276844,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 31.70894526034713,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 30.514096185737976,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 31.645993965806234,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 31.131458469587965,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 30.987821380243574,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 32.7027027027027,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 1.4555077737347006,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 30.738655183835707,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 30.51432516396272,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 28.407557354925775,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 34.4640434192673,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 0.6151742993848257,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 29.966101694915253,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 29.007138221933808,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 31.25,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 32.18616846935431,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 31.3237639553429,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 34.75524475524475,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 35.77829405907733,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 0.0,
+        "reference": null,
+        "nudge": -1.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 0.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 0.0,
+        "reference": null,
+        "nudge": 1.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 34.34473854099419,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 33.89945652173913,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 34.065155807365436,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 33.17140874392783,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 31.83872088981578,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 0.1988071570576541,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 31.63611676849966,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 33.736559139784944,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 36.10084033613445,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 35.16483516483517,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 31.483957219251337,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 35.4566902595214,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 33.66747321119945,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 32.80055594162613,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 32.571227576503695,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 33.72937293729373,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 32.11107155571378,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 31.792273590880303,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 27.79009608277901,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 36.4467668190725,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 32.33830845771144,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 33.8353765323993,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 34.78550049883605,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 36.138944555778224,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 31.485284052019164,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 31.60839160839161,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 27.10907165548888,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 33.92202599133622,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 35.0707628581291,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 31.245698554714384,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 35.929731521378855,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 0.21164021164021163,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 33.79215416379903,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 36.250409701737134,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 17.608217168011738,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 35.88736083824492,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 30.801248699271593,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 36.48825065274151,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 30.46078086528315,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 35.89059372915277,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 32.794612794612796,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 36.7182246133154,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 35.38067818298145,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 35.54970375246873,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 35.49032688458973,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 36.236702127659576,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 34.67872134323539,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 35.138620245003224,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 35.233160621761655,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 35.40245566166439,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 33.178500331785,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 35.77446532728451,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 36.550580431177444,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 36.756049705689996,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 37.47024821489289,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 36.714333222480874,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 33.130796290374164,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 34.03846153846154,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 35.714285714285715,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 36.25843780135005,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 36.01456471367097,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 35.76547231270359,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 36.57180242067386,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 34.276315789473685,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 36.76277850589777,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "reference_diff_similarity_pct",
+        "value": 36.48380700594845,
+        "reference": null,
+        "nudge": 0.0
+      }
+    ]
+  }
+}

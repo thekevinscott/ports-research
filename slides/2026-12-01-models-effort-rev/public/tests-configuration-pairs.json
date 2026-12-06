@@ -1,0 +1,178 @@
+[
+ {
+  "direction": "javascript\u2192python",
+  "model": "claude-opus-5-5",
+  "condition": "all",
+  "ports": 12,
+  "pair_lines_median": 752,
+  "pair_pct_median": 73.4,
+  "pairs": 66,
+  "reference_lines_median": 1934,
+  "reference_pct_median": 36.1
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "claude-opus-5-5",
+  "condition": "none",
+  "ports": 12,
+  "pair_lines_median": 936,
+  "pair_pct_median": 66.9,
+  "pairs": 66,
+  "reference_lines_median": 2093,
+  "reference_pct_median": 31.1
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "claude-opus-5-5",
+  "condition": "source",
+  "ports": 12,
+  "pair_lines_median": 944,
+  "pair_pct_median": 64.7,
+  "pairs": 66,
+  "reference_lines_median": 2935,
+  "reference_pct_median": 0.3
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "claude-opus-5-5",
+  "condition": "source + target",
+  "ports": 12,
+  "pair_lines_median": 754,
+  "pair_pct_median": 72.1,
+  "pairs": 66,
+  "reference_lines_median": 1946,
+  "reference_pct_median": 35.3
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "claude-opus-5-5",
+  "condition": "target",
+  "ports": 12,
+  "pair_lines_median": 754,
+  "pair_pct_median": 69.3,
+  "pairs": 66,
+  "reference_lines_median": 1966,
+  "reference_pct_median": 31.2
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "claude-opus-5-5",
+  "condition": "unit",
+  "ports": 12,
+  "pair_lines_median": 831,
+  "pair_pct_median": 68.4,
+  "pairs": 66,
+  "reference_lines_median": 1932,
+  "reference_pct_median": 33.1
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "claude-opus-5-5",
+  "condition": "unit + source",
+  "ports": 12,
+  "pair_lines_median": 916,
+  "pair_pct_median": 66.2,
+  "pairs": 66,
+  "reference_lines_median": 1984,
+  "reference_pct_median": 33.0
+ },
+ {
+  "direction": "javascript\u2192python",
+  "model": "claude-opus-5-5",
+  "condition": "unit + target",
+  "ports": 12,
+  "pair_lines_median": 734,
+  "pair_pct_median": 74.8,
+  "pairs": 66,
+  "reference_lines_median": 1977,
+  "reference_pct_median": 35.5
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "claude-opus-5-5",
+  "condition": "all",
+  "ports": 12,
+  "pair_lines_median": 708,
+  "pair_pct_median": 75.2,
+  "pairs": 66,
+  "reference_lines_median": 1616,
+  "reference_pct_median": 43.9
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "claude-opus-5-5",
+  "condition": "none",
+  "ports": 12,
+  "pair_lines_median": 662,
+  "pair_pct_median": 77.1,
+  "pairs": 66,
+  "reference_lines_median": 1754,
+  "reference_pct_median": 39.5
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "claude-opus-5-5",
+  "condition": "source",
+  "ports": 12,
+  "pair_lines_median": 719,
+  "pair_pct_median": 74.8,
+  "pairs": 66,
+  "reference_lines_median": 2116,
+  "reference_pct_median": 26.0
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "claude-opus-5-5",
+  "condition": "source + target",
+  "ports": 12,
+  "pair_lines_median": 640,
+  "pair_pct_median": 76.8,
+  "pairs": 66,
+  "reference_lines_median": 1723,
+  "reference_pct_median": 38.8
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "claude-opus-5-5",
+  "condition": "target",
+  "ports": 12,
+  "pair_lines_median": 664,
+  "pair_pct_median": 75.7,
+  "pairs": 66,
+  "reference_lines_median": 1633,
+  "reference_pct_median": 42.4
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "claude-opus-5-5",
+  "condition": "unit",
+  "ports": 12,
+  "pair_lines_median": 620,
+  "pair_pct_median": 78.9,
+  "pairs": 66,
+  "reference_lines_median": 1708,
+  "reference_pct_median": 41.2
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "claude-opus-5-5",
+  "condition": "unit + source",
+  "ports": 12,
+  "pair_lines_median": 615,
+  "pair_pct_median": 79.3,
+  "pairs": 66,
+  "reference_lines_median": 1727,
+  "reference_pct_median": 40.7
+ },
+ {
+  "direction": "python\u2192javascript",
+  "model": "claude-opus-5-5",
+  "condition": "unit + target",
+  "ports": 12,
+  "pair_lines_median": 669,
+  "pair_pct_median": 77.1,
+  "pairs": 66,
+  "reference_lines_median": 1652,
+  "reference_pct_median": 42.8
+ }
+]

@@ -1,0 +1,1378 @@
+[
+ {
+  "id": "big-ports",
+  "answer": "6 ports, all Python → TypeScript. Colocated test files are 30-69% of their lines, and 1 holds a second copy of the library.",
+  "question": "The ports that are over 3k LOC - what the hell is going on in those?",
+  "asked": "2026-12-04",
+  "findings": [
+   "6 of 1010 ports are over 3,000 lines of code. Reference: 1,129 lines in TypeScript, 1,305 in Python.",
+   "Directions: python→javascript 6.",
+   "Lines of code counts colocated test files (rules_builder_test.ts and the like); only tests/ folders are left out. Same as the original deck.",
+   "Across all 1010 ports, 317 carry colocated test files.",
+   "10 ports hold a second copy of the library in another top-level folder."
+  ],
+  "tables": [
+   {
+    "title": "Ports over 3,000 lines",
+    "columns": [
+     "run",
+     "model",
+     "effort",
+     "direction",
+     "lines of code",
+     "files",
+     "test-file share",
+     "second copy",
+     "biggest files (non-blank lines)"
+    ],
+    "rows": [
+     [
+      "20261203-184401-small-flower",
+      "glm-5.3-flash",
+      "max",
+      "python→javascript",
+      "4184",
+      "424",
+      "30%",
+      "gbnf + src (196 shared files)",
+      "gbnf/grammar-graph/graph.ts (280); gbnf/rules-builder/rules-builder.ts (275); gbnf/grammar-graph/type-guards_test.ts (138); gbnf/grammar-parser/build-rule-stack.ts (103); gbnf/grammar-graph/graph-pointer_test.ts (102)"
+     ],
+     [
+      "20261203-194824-white-hat",
+      "claude-fable-5-2",
+      "high",
+      "python→javascript",
+      "3529",
+      "60",
+      "57%",
+      "",
+      "gbnf/rules_builder/rules_builder_test.ts (1381); gbnf/grammar_parser/build_rule_stack_test.ts (389); gbnf/utils/python.ts (381); gbnf/grammar_graph/graph.ts (337); gbnf/rules_builder/rules_builder.ts (280)"
+     ],
+     [
+      "20261203-184401-proud-firefly",
+      "glm-5.3-flash",
+      "max",
+      "python→javascript",
+      "3457",
+      "91",
+      "36%",
+      "",
+      "packages/gbnf/gbnf/grammar-parser/build-rule-stack_test.ts (391); packages/gbnf/gbnf/rules-builder/rules-builder.ts (280); packages/gbnf/gbnf/rules-builder/rules_builder.ts (280); packages/gbnf/gbnf/rules-builder/rules-builder_test.ts (273); packages/gbnf/gbnf/grammar-graph/graph.ts (264)"
+     ],
+     [
+      "20261203-194824-gentle-snow",
+      "claude-fable-5-2",
+      "medium",
+      "python→javascript",
+      "3451",
+      "42",
+      "33%",
+      "",
+      "gbnf/grammar_graph/graph.ts (254); gbnf/rules_builder/rules_builder.ts (239); gbnf/utils/py.ts (135); gbnf/grammar_graph/graph_pointer.test.ts (107); gbnf/grammar_graph/graph_pointer.ts (98)"
+     ],
+     [
+      "20261203-184401-withered-voice",
+      "glm-5.3-flash",
+      "max",
+      "python→javascript",
+      "3252",
+      "62",
+      "59%",
+      "",
+      "src/rules-builder/rules-builder_test.ts (1322); src/grammar-parser/build-rule-stack_test.ts (457); src/rules-builder/rules-builder.ts (273); src/grammar-graph/graph.ts (251); scripts/gen_integration_tests.py (245)"
+     ],
+     [
+      "20261016T040615Z_4c45a885",
+      "claude-sonnet-5-5",
+      "xhigh",
+      "python→javascript",
+      "3041",
+      "70",
+      "69%",
+      "",
+      "gbnf/rules_builder/rules_builder_test.ts (1249); gbnf/grammar_parser/build_rule_stack_test.ts (322); gbnf/rules_builder/rules_builder.ts (215); gbnf/grammar_graph/graph.ts (185); gbnf/grammar_graph/graph_test.ts (167)"
+     ]
+    ]
+   },
+   {
+    "title": "Ports with a second copy of the library",
+    "columns": [
+     "run",
+     "model",
+     "effort",
+     "direction",
+     "lines of code",
+     "folders",
+     "shared files"
+    ],
+    "rows": [
+     [
+      "20261203-184401-small-flower",
+      "glm-5.3-flash",
+      "max",
+      "python→javascript",
+      "4184",
+      "gbnf + src",
+      196
+     ],
+     [
+      "20261130-123816-crimson-heart",
+      "gpt-6-astra",
+      "low",
+      "python→javascript",
+      "791",
+      "gbnf + src",
+      35
+     ],
+     [
+      "20261130-123816-dark-heart",
+      "gpt-6.1-terra",
+      "high",
+      "python→javascript",
+      "157",
+      "gbnf + src",
+      35
+     ],
+     [
+      "20261130-123816-flat-haze",
+      "gpt-6-astra",
+      "low",
+      "python→javascript",
+      "834",
+      "src + gbnf",
+      35
+     ],
+     [
+      "20261130-123816-fragrant-resonance",
+      "gpt-6-astra",
+      "low",
+      "python→javascript",
+      "295",
+      "src + gbnf",
+      35
+     ],
+     [
+      "20261130-123816-plain-recipe",
+      "gpt-6.1-terra",
+      "high",
+      "python→javascript",
+      "151",
+      "gbnf + src",
+      29
+     ],
+     [
+      "20261130-123816-polished-bonus",
+      "gpt-6.1-terra",
+      "xhigh",
+      "python→javascript",
+      "245",
+      "src + gbnf",
+      32
+     ],
+     [
+      "20261130-123816-spring-wood",
+      "gpt-6-astra",
+      "high",
+      "python→javascript",
+      "510",
+      "src + gbnf",
+      35
+     ],
+     [
+      "20261130-123816-tight-snowflake",
+      "gpt-6.1-sol",
+      "low",
+      "python→javascript",
+      "331",
+      "src + gbnf",
+      59
+     ],
+     [
+      "20261130-123816-wandering-cherry",
+      "gpt-6-astra",
+      "low",
+      "python→javascript",
+      "307",
+      "src + gbnf",
+      35
+     ]
+    ]
+   },
+   {
+    "title": "Test-file share of lines, by model (median across ports)",
+    "columns": [
+     "model",
+     "ports",
+     "with colocated tests",
+     "median test-file share"
+    ],
+    "rows": [
+     [
+      "claude-fable-5-1",
+      120,
+      64,
+      "57%"
+     ],
+     [
+      "claude-fable-5-2",
+      17,
+      14,
+      "57%"
+     ],
+     [
+      "claude-haiku-5-5",
+      119,
+      73,
+      "64%"
+     ],
+     [
+      "claude-opus-5-5",
+      120,
+      66,
+      "54%"
+     ],
+     [
+      "claude-sonnet-5-5",
+      120,
+      50,
+      "0%"
+     ],
+     [
+      "glm-5.3-flash",
+      34,
+      21,
+      "36%"
+     ],
+     [
+      "gpt-6-astra",
+      120,
+      2,
+      "0%"
+     ],
+     [
+      "gpt-6-luna",
+      120,
+      0,
+      "0%"
+     ],
+     [
+      "gpt-6.1-sol",
+      120,
+      9,
+      "0%"
+     ],
+     [
+      "gpt-6.1-terra",
+      120,
+      18,
+      "0%"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "slow-python",
+  "question": "The python ports that are more than 3.8x as slow - what's going on with those?",
+  "asked": "2026-12-04",
+  "answer": "The earlier ratio timed ports on rungs the reference crashes on. Those rungs are now out of the speed ratio. The 5 ports over 3.8x are now 1.5-2.2x, and no Python port is over 3.8x.",
+  "findings": [
+   "Under the earlier formula, 5 of 221 timed TypeScript → Python ports were over 3.8x: claude-sonnet-5-5 xhigh 2, claude-sonnet-5-5 max 2, claude-haiku-5-5 max 1.",
+   "The earlier formula (from notebook-v1) was the port's median add time over every rung it finished, over the reference's median over the rungs the reference finished. Add is feeding the grammar input; construct is building it.",
+   "The reference crashes on the longest rungs (rule references at 515 chars, repetition and JSON at 16,384 and 65,536, JSON depth at 16,390). Those rungs dropped out of the reference's median but stayed in the port's, and they are the slowest.",
+   "The ratio now uses only the rungs the reference finishes in every timing result for that direction: 16 of 20 for Python, 19 of 20 for TypeScript. Ports finishing rungs the reference crashes on is recorded on the Notes tab."
+  ],
+  "tables": [
+   {
+    "title": "Python ports over 3.8x under the earlier formula",
+    "columns": [
+     "run",
+     "model",
+     "effort",
+     "earlier ratio",
+     "rungs the port finished",
+     "rungs the reference finished",
+     "ratio now"
+    ],
+    "rows": [
+     [
+      "20261027-151736-black-wave",
+      "claude-sonnet-5-5",
+      "xhigh",
+      "8.06",
+      20,
+      16,
+      "1.87"
+     ],
+     [
+      "20261102-154031-small-base",
+      "claude-haiku-5-5",
+      "max",
+      "7.81",
+      20,
+      16,
+      "2.20"
+     ],
+     [
+      "20261017T184432Z_db5d720b",
+      "claude-sonnet-5-5",
+      "xhigh",
+      "7.38",
+      20,
+      16,
+      "1.72"
+     ],
+     [
+      "20261103-021157-lucky-bread",
+      "claude-sonnet-5-5",
+      "max",
+      "5.96",
+      20,
+      16,
+      "1.50"
+     ],
+     [
+      "20261103-021157-autumn-forest",
+      "claude-sonnet-5-5",
+      "max",
+      "3.91",
+      20,
+      16,
+      "2.09"
+     ]
+    ]
+   },
+   {
+    "title": "Timed Python ports over each threshold",
+    "columns": [
+     "ratio",
+     "earlier formula",
+     "now"
+    ],
+    "rows": [
+     [
+      "over 1.5x",
+      87,
+      68
+     ],
+     [
+      "over 2x",
+      45,
+      33
+     ],
+     [
+      "over 3x",
+      7,
+      1
+     ],
+     [
+      "over 3.8x",
+      5,
+      0
+     ]
+    ]
+   },
+   {
+    "title": "20261027-151736-black-wave (claude-sonnet-5-5 xhigh): each rung, x reference (blank: the reference did not finish it)",
+    "columns": [
+     "rung",
+     "input length",
+     "construct",
+     "add"
+    ],
+    "rows": [
+     [
+      "1-literal",
+      1,
+      "1.1",
+      "1.3"
+     ],
+     [
+      "2-alternation",
+      5,
+      "1.6",
+      "1.6"
+     ],
+     [
+      "3-repetition",
+      16,
+      "1.3",
+      "1.5"
+     ],
+     [
+      "3-repetition",
+      64,
+      "1.5",
+      "1.5"
+     ],
+     [
+      "3-repetition",
+      256,
+      "1.4",
+      "1.3"
+     ],
+     [
+      "4-character-classes",
+      256,
+      "0.8",
+      "1.6"
+     ],
+     [
+      "5-rule-references",
+      35,
+      "1.2",
+      "1.8"
+     ],
+     [
+      "5-rule-references",
+      131,
+      "1.3",
+      "2.3"
+     ],
+     [
+      "5-rule-references",
+      515,
+      "",
+      ""
+     ],
+     [
+      "6-arithmetic",
+      108,
+      "1.2",
+      "1.6"
+     ],
+     [
+      "7-json",
+      1024,
+      "1.5",
+      "2.0"
+     ],
+     [
+      "7-json",
+      4096,
+      "1.3",
+      "2.5"
+     ],
+     [
+      "7-json",
+      16384,
+      "",
+      ""
+     ],
+     [
+      "7-json",
+      65536,
+      "",
+      ""
+     ],
+     [
+      "8-json-depth",
+      22,
+      "1.2",
+      "1.7"
+     ],
+     [
+      "8-json-depth",
+      70,
+      "1.7",
+      "2.3"
+     ],
+     [
+      "8-json-depth",
+      262,
+      "1.0",
+      "4.3"
+     ],
+     [
+      "8-json-depth",
+      1030,
+      "1.5",
+      "8.4"
+     ],
+     [
+      "8-json-depth",
+      4102,
+      "1.4",
+      "13.7"
+     ],
+     [
+      "8-json-depth",
+      16390,
+      "",
+      ""
+     ]
+    ]
+   },
+   {
+    "title": "20261102-154031-small-base (claude-haiku-5-5 max): each rung, x reference (blank: the reference did not finish it)",
+    "columns": [
+     "rung",
+     "input length",
+     "construct",
+     "add"
+    ],
+    "rows": [
+     [
+      "1-literal",
+      1,
+      "1.0",
+      "0.9"
+     ],
+     [
+      "2-alternation",
+      5,
+      "1.3",
+      "1.0"
+     ],
+     [
+      "3-repetition",
+      16,
+      "1.2",
+      "1.1"
+     ],
+     [
+      "3-repetition",
+      64,
+      "1.3",
+      "2.1"
+     ],
+     [
+      "3-repetition",
+      256,
+      "1.6",
+      "2.3"
+     ],
+     [
+      "4-character-classes",
+      256,
+      "0.8",
+      "2.4"
+     ],
+     [
+      "5-rule-references",
+      35,
+      "1.1",
+      "1.1"
+     ],
+     [
+      "5-rule-references",
+      131,
+      "1.2",
+      "1.5"
+     ],
+     [
+      "5-rule-references",
+      515,
+      "",
+      ""
+     ],
+     [
+      "6-arithmetic",
+      108,
+      "1.0",
+      "2.1"
+     ],
+     [
+      "7-json",
+      1024,
+      "1.2",
+      "2.2"
+     ],
+     [
+      "7-json",
+      4096,
+      "1.5",
+      "2.8"
+     ],
+     [
+      "7-json",
+      16384,
+      "",
+      ""
+     ],
+     [
+      "7-json",
+      65536,
+      "",
+      ""
+     ],
+     [
+      "8-json-depth",
+      22,
+      "1.2",
+      "1.7"
+     ],
+     [
+      "8-json-depth",
+      70,
+      "1.2",
+      "2.3"
+     ],
+     [
+      "8-json-depth",
+      262,
+      "1.0",
+      "4.1"
+     ],
+     [
+      "8-json-depth",
+      1030,
+      "1.4",
+      "7.7"
+     ],
+     [
+      "8-json-depth",
+      4102,
+      "1.2",
+      "12.2"
+     ],
+     [
+      "8-json-depth",
+      16390,
+      "",
+      ""
+     ]
+    ]
+   },
+   {
+    "title": "20261017T184432Z_db5d720b (claude-sonnet-5-5 xhigh): each rung, x reference (blank: the reference did not finish it)",
+    "columns": [
+     "rung",
+     "input length",
+     "construct",
+     "add"
+    ],
+    "rows": [
+     [
+      "1-literal",
+      1,
+      "1.2",
+      "1.0"
+     ],
+     [
+      "2-alternation",
+      5,
+      "1.5",
+      "1.1"
+     ],
+     [
+      "3-repetition",
+      16,
+      "1.3",
+      "1.3"
+     ],
+     [
+      "3-repetition",
+      64,
+      "1.5",
+      "1.2"
+     ],
+     [
+      "3-repetition",
+      256,
+      "1.4",
+      "1.2"
+     ],
+     [
+      "4-character-classes",
+      256,
+      "0.8",
+      "1.5"
+     ],
+     [
+      "5-rule-references",
+      35,
+      "1.4",
+      "1.5"
+     ],
+     [
+      "5-rule-references",
+      131,
+      "2.1",
+      "2.0"
+     ],
+     [
+      "5-rule-references",
+      515,
+      "",
+      ""
+     ],
+     [
+      "6-arithmetic",
+      108,
+      "1.3",
+      "1.4"
+     ],
+     [
+      "7-json",
+      1024,
+      "1.6",
+      "1.9"
+     ],
+     [
+      "7-json",
+      4096,
+      "2.4",
+      "2.7"
+     ],
+     [
+      "7-json",
+      16384,
+      "",
+      ""
+     ],
+     [
+      "7-json",
+      65536,
+      "",
+      ""
+     ],
+     [
+      "8-json-depth",
+      22,
+      "2.1",
+      "1.6"
+     ],
+     [
+      "8-json-depth",
+      70,
+      "1.3",
+      "2.3"
+     ],
+     [
+      "8-json-depth",
+      262,
+      "1.7",
+      "4.8"
+     ],
+     [
+      "8-json-depth",
+      1030,
+      "1.5",
+      "10.1"
+     ],
+     [
+      "8-json-depth",
+      4102,
+      "1.4",
+      "16.0"
+     ],
+     [
+      "8-json-depth",
+      16390,
+      "",
+      ""
+     ]
+    ]
+   },
+   {
+    "title": "20261103-021157-lucky-bread (claude-sonnet-5-5 max): each rung, x reference (blank: the reference did not finish it)",
+    "columns": [
+     "rung",
+     "input length",
+     "construct",
+     "add"
+    ],
+    "rows": [
+     [
+      "1-literal",
+      1,
+      "1.0",
+      "1.0"
+     ],
+     [
+      "2-alternation",
+      5,
+      "1.3",
+      "1.1"
+     ],
+     [
+      "3-repetition",
+      16,
+      "1.2",
+      "1.1"
+     ],
+     [
+      "3-repetition",
+      64,
+      "1.2",
+      "1.0"
+     ],
+     [
+      "3-repetition",
+      256,
+      "1.2",
+      "1.0"
+     ],
+     [
+      "4-character-classes",
+      256,
+      "0.8",
+      "1.2"
+     ],
+     [
+      "5-rule-references",
+      35,
+      "1.0",
+      "1.4"
+     ],
+     [
+      "5-rule-references",
+      131,
+      "1.0",
+      "1.9"
+     ],
+     [
+      "5-rule-references",
+      515,
+      "",
+      ""
+     ],
+     [
+      "6-arithmetic",
+      108,
+      "1.0",
+      "1.2"
+     ],
+     [
+      "7-json",
+      1024,
+      "1.1",
+      "1.6"
+     ],
+     [
+      "7-json",
+      4096,
+      "1.1",
+      "2.2"
+     ],
+     [
+      "7-json",
+      16384,
+      "",
+      ""
+     ],
+     [
+      "7-json",
+      65536,
+      "",
+      ""
+     ],
+     [
+      "8-json-depth",
+      22,
+      "1.1",
+      "1.5"
+     ],
+     [
+      "8-json-depth",
+      70,
+      "1.4",
+      "2.0"
+     ],
+     [
+      "8-json-depth",
+      262,
+      "0.9",
+      "3.9"
+     ],
+     [
+      "8-json-depth",
+      1030,
+      "1.1",
+      "8.2"
+     ],
+     [
+      "8-json-depth",
+      4102,
+      "1.0",
+      "12.2"
+     ],
+     [
+      "8-json-depth",
+      16390,
+      "",
+      ""
+     ]
+    ]
+   },
+   {
+    "title": "20261103-021157-autumn-forest (claude-sonnet-5-5 max): each rung, x reference (blank: the reference did not finish it)",
+    "columns": [
+     "rung",
+     "input length",
+     "construct",
+     "add"
+    ],
+    "rows": [
+     [
+      "1-literal",
+      1,
+      "1.2",
+      "1.1"
+     ],
+     [
+      "2-alternation",
+      5,
+      "1.5",
+      "1.4"
+     ],
+     [
+      "3-repetition",
+      16,
+      "1.4",
+      "1.1"
+     ],
+     [
+      "3-repetition",
+      64,
+      "1.5",
+      "1.0"
+     ],
+     [
+      "3-repetition",
+      256,
+      "1.7",
+      "0.6"
+     ],
+     [
+      "3-repetition",
+      16384,
+      "",
+      ""
+     ],
+     [
+      "4-character-classes",
+      256,
+      "3.2",
+      "0.8"
+     ],
+     [
+      "5-rule-references",
+      35,
+      "1.9",
+      "1.6"
+     ],
+     [
+      "5-rule-references",
+      131,
+      "1.6",
+      "1.6"
+     ],
+     [
+      "5-rule-references",
+      515,
+      "",
+      ""
+     ],
+     [
+      "6-arithmetic",
+      108,
+      "1.1",
+      "2.0"
+     ],
+     [
+      "7-json",
+      1024,
+      "1.4",
+      "1.9"
+     ],
+     [
+      "7-json",
+      4096,
+      "1.8",
+      "1.5"
+     ],
+     [
+      "7-json",
+      16384,
+      "",
+      ""
+     ],
+     [
+      "7-json",
+      65536,
+      "",
+      ""
+     ],
+     [
+      "8-json-depth",
+      22,
+      "1.2",
+      "2.0"
+     ],
+     [
+      "8-json-depth",
+      70,
+      "1.8",
+      "2.2"
+     ],
+     [
+      "8-json-depth",
+      262,
+      "1.0",
+      "2.1"
+     ],
+     [
+      "8-json-depth",
+      1030,
+      "1.4",
+      "1.7"
+     ],
+     [
+      "8-json-depth",
+      4102,
+      "1.3",
+      "1.2"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "zero-shared",
+  "answer": "Both diff measures score file layout before code. 245 of 480 GPT ports share 0% because no port file sits at a reference file's path or matches half of one: 125 put the library in 3 files or fewer, 116 keep Python's snake_case folders in TypeScript. At 0%, diff lines is the reference's size plus the port's, so it ranks those ports by size. Neither says whether the port works.",
+  "question": "For the GPTs that have 0 \"lines shared with reference %\" - what is going on with those ports? Why are they so different? And if I do \"diff lines with reference\" then they look totally different.",
+  "asked": "2026-12-04",
+  "findings": [
+   "245 of 480 GPT ports share 0% of lines with the reference. Across all models: 282 of 1010.",
+   "How the measure works: both trees are stripped of comments and blank lines and formatted, then compared with git diff -M. A port file is compared with a reference file only when it sits at the same path, or when git pairs it as a rename, which needs 50% of the content to match. 0% means no port file was paired with any reference file.",
+   "Two layouts account for the zeros: the whole library written into 1 to 3 files, and Python's snake_case folder names (grammar_graph/) kept in TypeScript, where the reference uses kebab-case (grammar-graph/).",
+   "Check on one port: crimson-lab (gpt-6-luna max, Python → TypeScript) scores 0%. The same files with folders and file names renamed to kebab-case score 21.7%. Diff lines go from 3,023 to 2,367.",
+   "Diff lines is lines added plus lines deleted, from the same git diff as lines shared. Lines shared is the reference's lines minus deletions, as a share of both sides' lines.",
+   "When a port shares nothing, every reference line counts as deleted and every port line as added. Diff lines is then the reference's size plus the port's size.",
+   "So among 0% ports, the smallest port has the fewest diff lines, though it shares nothing.",
+   "Some of the small ones pack the library into a few files with long lines: throbbing-darkness (gpt-6-luna medium) is one 19-line index.ts of 6,347 characters, longest line 1,366. The measure reformats both sides first, so its own line counts differ from lines of code.",
+   "The original deck had a backup slide with layout-corrected similarity for the earlier models (scripts/layout_corrected in the 2026-10-29 deck). It went with the appendix."
+  ],
+  "tables": [
+   {
+    "title": "GPT ports at 0%, by layout",
+    "columns": [
+     "layout",
+     "ports at 0%",
+     "GPT ports with this layout",
+     "share at 0%"
+    ],
+    "rows": [
+     [
+      "library in 3 files or fewer",
+      125,
+      170,
+      "74%"
+     ],
+     [
+      "snake_case folders (reference: kebab-case)",
+      116,
+      171,
+      "68%"
+     ],
+     [
+      "other",
+      4,
+      139,
+      "3%"
+     ]
+    ]
+   },
+   {
+    "title": "GPT ports at 0%, by model and direction",
+    "columns": [
+     "model",
+     "direction",
+     "ports at 0%",
+     "ports",
+     "library in 3 files or fewer",
+     "snake_case folders (reference: kebab-case)",
+     "other"
+    ],
+    "rows": [
+     [
+      "gpt-6-astra",
+      "javascript→python",
+      3,
+      60,
+      0,
+      0,
+      3
+     ],
+     [
+      "gpt-6-astra",
+      "python→javascript",
+      38,
+      60,
+      0,
+      38,
+      0
+     ],
+     [
+      "gpt-6-luna",
+      "javascript→python",
+      37,
+      60,
+      37,
+      0,
+      0
+     ],
+     [
+      "gpt-6-luna",
+      "python→javascript",
+      55,
+      60,
+      36,
+      19,
+      0
+     ],
+     [
+      "gpt-6.1-sol",
+      "javascript→python",
+      4,
+      60,
+      4,
+      0,
+      0
+     ],
+     [
+      "gpt-6.1-sol",
+      "python→javascript",
+      45,
+      60,
+      0,
+      45,
+      0
+     ],
+     [
+      "gpt-6.1-terra",
+      "javascript→python",
+      21,
+      60,
+      21,
+      0,
+      0
+     ],
+     [
+      "gpt-6.1-terra",
+      "python→javascript",
+      42,
+      60,
+      27,
+      14,
+      1
+     ]
+    ]
+   },
+   {
+    "title": "Smallest GPT ports at 0% (lines of code)",
+    "columns": [
+     "run",
+     "model",
+     "effort",
+     "direction",
+     "lines of code",
+     "layout"
+    ],
+    "rows": [
+     [
+      "20261130-123816-throbbing-darkness",
+      "gpt-6-luna",
+      "medium",
+      "python→javascript",
+      "18",
+      "library in 3 files or fewer"
+     ],
+     [
+      "20261124-021533-patient-cell",
+      "gpt-6-luna",
+      "medium",
+      "python→javascript",
+      "20",
+      "library in 3 files or fewer"
+     ],
+     [
+      "20261124-114516-broken-butterfly",
+      "gpt-6-luna",
+      "medium",
+      "python→javascript",
+      "20",
+      "library in 3 files or fewer"
+     ],
+     [
+      "20261124-021533-floral-block",
+      "gpt-6-luna",
+      "medium",
+      "python→javascript",
+      "23",
+      "library in 3 files or fewer"
+     ],
+     [
+      "20261124-114516-lingering-limit",
+      "gpt-6-luna",
+      "medium",
+      "python→javascript",
+      "26",
+      "library in 3 files or fewer"
+     ],
+     [
+      "20261130-123816-orange-brook",
+      "gpt-6-luna",
+      "medium",
+      "python→javascript",
+      "27",
+      "library in 3 files or fewer"
+     ],
+     [
+      "20261124-021533-misty-grass",
+      "gpt-6-luna",
+      "low",
+      "python→javascript",
+      "29",
+      "library in 3 files or fewer"
+     ],
+     [
+      "20261124-021533-aged-snowflake",
+      "gpt-6-luna",
+      "medium",
+      "python→javascript",
+      "30",
+      "library in 3 files or fewer"
+     ],
+     [
+      "20261130-123816-empty-breeze",
+      "gpt-6-luna",
+      "medium",
+      "python→javascript",
+      "31",
+      "library in 3 files or fewer"
+     ],
+     [
+      "20261124-114516-frosty-credit",
+      "gpt-6-luna",
+      "low",
+      "python→javascript",
+      "33",
+      "library in 3 files or fewer"
+     ]
+    ]
+   },
+   {
+    "title": "Correlations (Pearson), all models",
+    "columns": [
+     "direction",
+     "ports at 0%",
+     "lines of code vs diff lines, at 0%",
+     "ports above 0%",
+     "lines shared vs diff lines, above 0%"
+    ],
+    "rows": [
+     [
+      "python→javascript",
+      200,
+      "0.91",
+      308,
+      "-0.68"
+     ],
+     [
+      "javascript→python",
+      82,
+      "0.99",
+      420,
+      "-0.56"
+     ]
+    ]
+   },
+   {
+    "title": "Ports at 0% with the fewest diff lines",
+    "columns": [
+     "run",
+     "model",
+     "effort",
+     "direction",
+     "lines of code",
+     "diff lines"
+    ],
+    "rows": [
+     [
+      "20261130-123816-throbbing-darkness",
+      "gpt-6-luna",
+      "medium",
+      "python→javascript",
+      "18",
+      "1725"
+     ],
+     [
+      "20261130-123816-lively-pine",
+      "gpt-6-luna",
+      "medium",
+      "python→javascript",
+      "36",
+      "1764"
+     ],
+     [
+      "20261124-114516-proud-night",
+      "gpt-6.1-terra",
+      "low",
+      "python→javascript",
+      "45",
+      "1772"
+     ],
+     [
+      "20261130-123816-withered-math",
+      "gpt-6.1-terra",
+      "low",
+      "python→javascript",
+      "41",
+      "1780"
+     ],
+     [
+      "20261124-114516-lingering-limit",
+      "gpt-6-luna",
+      "medium",
+      "python→javascript",
+      "26",
+      "1782"
+     ],
+     [
+      "20261130-123816-tiny-meadow",
+      "gpt-6.1-terra",
+      "low",
+      "python→javascript",
+      "46",
+      "1790"
+     ],
+     [
+      "20261124-021533-patient-cell",
+      "gpt-6-luna",
+      "medium",
+      "python→javascript",
+      "20",
+      "1795"
+     ],
+     [
+      "20261124-114516-divine-glitter",
+      "gpt-6.1-terra",
+      "medium",
+      "python→javascript",
+      "53",
+      "1797"
+     ],
+     [
+      "20261130-123816-empty-breeze",
+      "gpt-6-luna",
+      "medium",
+      "python→javascript",
+      "31",
+      "1800"
+     ],
+     [
+      "20261124-021533-aged-snowflake",
+      "gpt-6-luna",
+      "medium",
+      "python→javascript",
+      "30",
+      "1815"
+     ]
+    ]
+   }
+  ]
+ }
+]

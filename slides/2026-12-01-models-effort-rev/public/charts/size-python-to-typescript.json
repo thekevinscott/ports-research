@@ -1,0 +1,1814 @@
+{
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300
+    },
+    "axis": {
+      "labelAngle": -45
+    },
+    "axisX": {
+      "labelAngle": -37.5
+    }
+  },
+  "concat": [
+    {
+      "layer": [
+        {
+          "mark": {
+            "type": "tick",
+            "color": "#0b0b0b",
+            "opacity": 0.7,
+            "size": 30,
+            "thickness": 2
+          },
+          "encoding": {
+            "x": {
+              "axis": {
+                "labelAngle": -32.5,
+                "labelExpr": "{'no tests': 'none', 'source tests': 'source', 'target tests': 'target', 'both tests': 'both'}[datum.label]",
+                "labelFontSize": 17.32,
+                "titleFontSize": 12.375
+              },
+              "field": "condition",
+              "scale": {
+                "paddingInner": 0.25,
+                "paddingOuter": 0.125
+              },
+              "sort": [
+                "neither",
+                "unit tests",
+                "target integration tests",
+                "both"
+              ],
+              "title": "test inclusion",
+              "type": "nominal"
+            },
+            "y": {
+              "aggregate": "median",
+              "field": "value",
+              "scale": {
+                "domain": [
+                  7.4399999999999995,
+                  44.56
+                ],
+                "nice": false
+              },
+              "title": null,
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "fillOpacity": 0.5,
+            "filled": true,
+            "size": 96,
+            "stroke": "#4c78a8",
+            "strokeOpacity": 1,
+            "strokeWidth": 2
+          },
+          "encoding": {
+            "x": {
+              "axis": {
+                "labelAngle": -32.5,
+                "labelExpr": "{'no tests': 'none', 'source tests': 'source', 'target tests': 'target', 'both tests': 'both'}[datum.label]",
+                "labelFontSize": 17.32,
+                "titleFontSize": 12.375
+              },
+              "field": "condition",
+              "scale": {
+                "paddingInner": 0.25,
+                "paddingOuter": 0.125
+              },
+              "sort": [
+                "neither",
+                "unit tests",
+                "target integration tests",
+                "both"
+              ],
+              "title": "test inclusion",
+              "type": "nominal"
+            },
+            "xOffset": {
+              "field": "nudge",
+              "scale": {
+                "domain": [
+                  -4.5,
+                  4.5
+                ],
+                "range": [
+                  2.4164062499999996,
+                  21.74765625
+                ]
+              },
+              "title": null,
+              "type": "quantitative"
+            },
+            "y": {
+              "axis": {
+                "labelFontSize": 17.32,
+                "titleFontSize": 16.5
+              },
+              "field": "value",
+              "scale": {
+                "domain": [
+                  7.4399999999999995,
+                  44.56
+                ],
+                "nice": false
+              },
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "rule",
+            "color": "#6e6e6e"
+          },
+          "encoding": {
+            "y": {
+              "aggregate": "median",
+              "field": "reference",
+              "scale": {
+                "domain": [
+                  7.4399999999999995,
+                  44.56
+                ],
+                "nice": false
+              },
+              "type": "quantitative"
+            }
+          },
+          "transform": [
+            {
+              "filter": {
+                "field": "reference",
+                "valid": true
+              }
+            }
+          ]
+        }
+      ],
+      "data": {
+        "name": "data-89336e254e0a44d8adbe542f2fead68d"
+      },
+      "height": 140,
+      "title": {
+        "text": "Files",
+        "anchor": "start",
+        "color": "#0b0b0b",
+        "fontSize": 12.375,
+        "dx": 26.265117645263672
+      },
+      "width": 133.0
+    },
+    {
+      "layer": [
+        {
+          "mark": {
+            "type": "tick",
+            "color": "#0b0b0b",
+            "opacity": 0.7,
+            "size": 30,
+            "thickness": 2
+          },
+          "encoding": {
+            "x": {
+              "axis": {
+                "labelAngle": -32.5,
+                "labelExpr": "{'no tests': 'none', 'source tests': 'source', 'target tests': 'target', 'both tests': 'both'}[datum.label]",
+                "labelFontSize": 17.32,
+                "titleFontSize": 12.375
+              },
+              "field": "condition",
+              "scale": {
+                "paddingInner": 0.25,
+                "paddingOuter": 0.125
+              },
+              "sort": [
+                "neither",
+                "unit tests",
+                "target integration tests",
+                "both"
+              ],
+              "title": "test inclusion",
+              "type": "nominal"
+            },
+            "y": {
+              "aggregate": "median",
+              "field": "value",
+              "scale": {
+                "domain": [
+                  735.84,
+                  1347.16
+                ],
+                "nice": false
+              },
+              "title": null,
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "fillOpacity": 0.5,
+            "filled": true,
+            "size": 96,
+            "stroke": "#4c78a8",
+            "strokeOpacity": 1,
+            "strokeWidth": 2
+          },
+          "encoding": {
+            "x": {
+              "axis": {
+                "labelAngle": -32.5,
+                "labelExpr": "{'no tests': 'none', 'source tests': 'source', 'target tests': 'target', 'both tests': 'both'}[datum.label]",
+                "labelFontSize": 17.32,
+                "titleFontSize": 12.375
+              },
+              "field": "condition",
+              "scale": {
+                "paddingInner": 0.25,
+                "paddingOuter": 0.125
+              },
+              "sort": [
+                "neither",
+                "unit tests",
+                "target integration tests",
+                "both"
+              ],
+              "title": "test inclusion",
+              "type": "nominal"
+            },
+            "xOffset": {
+              "field": "nudge",
+              "scale": {
+                "domain": [
+                  -0.5,
+                  0.5
+                ],
+                "range": [
+                  9.08203125,
+                  15.08203125
+                ]
+              },
+              "title": null,
+              "type": "quantitative"
+            },
+            "y": {
+              "axis": {
+                "format": "~s",
+                "labelFontSize": 17.32,
+                "titleFontSize": 16.5
+              },
+              "field": "value",
+              "scale": {
+                "domain": [
+                  735.84,
+                  1347.16
+                ],
+                "nice": false
+              },
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "rule",
+            "color": "#6e6e6e"
+          },
+          "encoding": {
+            "y": {
+              "aggregate": "median",
+              "field": "reference",
+              "scale": {
+                "domain": [
+                  735.84,
+                  1347.16
+                ],
+                "nice": false
+              },
+              "type": "quantitative"
+            }
+          },
+          "transform": [
+            {
+              "filter": {
+                "field": "reference",
+                "valid": true
+              }
+            }
+          ]
+        }
+      ],
+      "data": {
+        "name": "data-c5b9bc9da84284f9228669631c089fad"
+      },
+      "height": 140,
+      "title": {
+        "text": "LOC",
+        "anchor": "start",
+        "color": "#0b0b0b",
+        "fontSize": 12.375,
+        "dx": 39.73716735839844
+      },
+      "width": 133.0
+    }
+  ],
+  "columns": 4,
+  "title": {
+    "text": "python \u2192 javascript*",
+    "anchor": "start",
+    "fontSize": 19.5
+  },
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "datasets": {
+    "data-89336e254e0a44d8adbe542f2fead68d": [
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 37.0,
+        "reference": 42.0,
+        "nudge": -1.5
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 37.0,
+        "reference": 42.0,
+        "nudge": -0.5
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "file_count",
+        "value": 37.0,
+        "reference": 42.0,
+        "nudge": 0.5
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 37.0,
+        "reference": 42.0,
+        "nudge": 1.5
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 35.0,
+        "reference": 42.0,
+        "nudge": -3.5
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "file_count",
+        "value": 35.0,
+        "reference": 42.0,
+        "nudge": -2.5
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "file_count",
+        "value": 35.0,
+        "reference": 42.0,
+        "nudge": -1.5
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "file_count",
+        "value": 35.0,
+        "reference": 42.0,
+        "nudge": -0.5
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 35.0,
+        "reference": 42.0,
+        "nudge": 0.5
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "file_count",
+        "value": 35.0,
+        "reference": 42.0,
+        "nudge": 1.5
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 35.0,
+        "reference": 42.0,
+        "nudge": 2.5
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 35.0,
+        "reference": 42.0,
+        "nudge": 3.5
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 34.0,
+        "reference": 42.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "file_count",
+        "value": 36.0,
+        "reference": 42.0,
+        "nudge": -2.5
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 36.0,
+        "reference": 42.0,
+        "nudge": -1.5
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "file_count",
+        "value": 36.0,
+        "reference": 42.0,
+        "nudge": -0.5
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "file_count",
+        "value": 36.0,
+        "reference": 42.0,
+        "nudge": 0.5
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 36.0,
+        "reference": 42.0,
+        "nudge": 1.5
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "file_count",
+        "value": 36.0,
+        "reference": 42.0,
+        "nudge": 2.5
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 38.0,
+        "reference": 42.0,
+        "nudge": -1.5
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 38.0,
+        "reference": 42.0,
+        "nudge": -0.5
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 38.0,
+        "reference": 42.0,
+        "nudge": 0.5
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 38.0,
+        "reference": 42.0,
+        "nudge": 1.5
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 39.0,
+        "reference": 42.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 37.0,
+        "reference": 42.0,
+        "nudge": -3.5
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "file_count",
+        "value": 37.0,
+        "reference": 42.0,
+        "nudge": -2.5
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 37.0,
+        "reference": 42.0,
+        "nudge": -1.5
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 37.0,
+        "reference": 42.0,
+        "nudge": -0.5
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 37.0,
+        "reference": 42.0,
+        "nudge": 0.5
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 37.0,
+        "reference": 42.0,
+        "nudge": 1.5
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 37.0,
+        "reference": 42.0,
+        "nudge": 2.5
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 37.0,
+        "reference": 42.0,
+        "nudge": 3.5
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 42.0,
+        "reference": 42.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 36.0,
+        "reference": 42.0,
+        "nudge": -4.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 36.0,
+        "reference": 42.0,
+        "nudge": -3.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 36.0,
+        "reference": 42.0,
+        "nudge": -2.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 36.0,
+        "reference": 42.0,
+        "nudge": -1.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 36.0,
+        "reference": 42.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 36.0,
+        "reference": 42.0,
+        "nudge": 1.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 36.0,
+        "reference": 42.0,
+        "nudge": 2.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 36.0,
+        "reference": 42.0,
+        "nudge": 3.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 36.0,
+        "reference": 42.0,
+        "nudge": 4.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "file_count",
+        "value": 38.0,
+        "reference": 42.0,
+        "nudge": -0.5
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "file_count",
+        "value": 38.0,
+        "reference": 42.0,
+        "nudge": 0.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 35.0,
+        "reference": 42.0,
+        "nudge": -3.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 35.0,
+        "reference": 42.0,
+        "nudge": -2.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 35.0,
+        "reference": 42.0,
+        "nudge": -1.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 35.0,
+        "reference": 42.0,
+        "nudge": -0.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "file_count",
+        "value": 35.0,
+        "reference": 42.0,
+        "nudge": 0.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 35.0,
+        "reference": 42.0,
+        "nudge": 1.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 35.0,
+        "reference": 42.0,
+        "nudge": 2.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 35.0,
+        "reference": 42.0,
+        "nudge": 3.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 32.0,
+        "reference": 42.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "file_count",
+        "value": 34.0,
+        "reference": 42.0,
+        "nudge": -2.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 34.0,
+        "reference": 42.0,
+        "nudge": -1.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "file_count",
+        "value": 34.0,
+        "reference": 42.0,
+        "nudge": -0.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "file_count",
+        "value": 34.0,
+        "reference": 42.0,
+        "nudge": 0.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 34.0,
+        "reference": 42.0,
+        "nudge": 1.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 34.0,
+        "reference": 42.0,
+        "nudge": 2.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "file_count",
+        "value": 33.0,
+        "reference": 42.0,
+        "nudge": -1.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "file_count",
+        "value": 33.0,
+        "reference": 42.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 33.0,
+        "reference": 42.0,
+        "nudge": 1.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 37.0,
+        "reference": 42.0,
+        "nudge": -1.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 37.0,
+        "reference": 42.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 37.0,
+        "reference": 42.0,
+        "nudge": 1.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "file_count",
+        "value": 36.0,
+        "reference": 42.0,
+        "nudge": -0.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 36.0,
+        "reference": 42.0,
+        "nudge": 0.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 23.0,
+        "reference": 42.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 38.0,
+        "reference": 42.0,
+        "nudge": -4.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 38.0,
+        "reference": 42.0,
+        "nudge": -3.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 38.0,
+        "reference": 42.0,
+        "nudge": -2.5
+      },
+      {
+        "condition": "both",
+        "layout": "rebuilt the file layout",
+        "metric": "file_count",
+        "value": 38.0,
+        "reference": 42.0,
+        "nudge": -1.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 38.0,
+        "reference": 42.0,
+        "nudge": -0.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 38.0,
+        "reference": 42.0,
+        "nudge": 0.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 38.0,
+        "reference": 42.0,
+        "nudge": 1.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 38.0,
+        "reference": 42.0,
+        "nudge": 2.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 38.0,
+        "reference": 42.0,
+        "nudge": 3.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 38.0,
+        "reference": 42.0,
+        "nudge": 4.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 39.0,
+        "reference": 42.0,
+        "nudge": -2.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 39.0,
+        "reference": 42.0,
+        "nudge": -1.5
+      },
+      {
+        "condition": "both",
+        "layout": "rebuilt the file layout",
+        "metric": "file_count",
+        "value": 39.0,
+        "reference": 42.0,
+        "nudge": -0.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 39.0,
+        "reference": 42.0,
+        "nudge": 0.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 39.0,
+        "reference": 42.0,
+        "nudge": 1.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 39.0,
+        "reference": 42.0,
+        "nudge": 2.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 37.0,
+        "reference": 42.0,
+        "nudge": -2.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 37.0,
+        "reference": 42.0,
+        "nudge": -1.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 37.0,
+        "reference": 42.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 37.0,
+        "reference": 42.0,
+        "nudge": 1.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 37.0,
+        "reference": 42.0,
+        "nudge": 2.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 36.0,
+        "reference": 42.0,
+        "nudge": -1.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 36.0,
+        "reference": 42.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "file_count",
+        "value": 36.0,
+        "reference": 42.0,
+        "nudge": 1.0
+      }
+    ],
+    "data-c5b9bc9da84284f9228669631c089fad": [
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1000.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 964.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 972.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 982.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "loc",
+        "value": 904.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1039.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "loc",
+        "value": 945.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "loc",
+        "value": 971.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "loc",
+        "value": 925.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1046.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 915.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1002.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "loc",
+        "value": 936.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "loc",
+        "value": 911.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 984.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 976.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 914.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "loc",
+        "value": 912.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "loc",
+        "value": 995.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 978.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "loc",
+        "value": 1048.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 998.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1001.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 981.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 961.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "loc",
+        "value": 977.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1142.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 937.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "loc",
+        "value": 1300.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 987.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "loc",
+        "value": 995.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 985.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 971.0,
+        "reference": 1129.0,
+        "nudge": -0.5
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 971.0,
+        "reference": 1129.0,
+        "nudge": 0.5
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 998.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 973.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1032.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 925.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 979.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1088.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 921.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 957.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1026.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 887.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 919.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 972.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 866.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 949.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "loc",
+        "value": 945.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1070.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 937.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "loc",
+        "value": 893.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "loc",
+        "value": 871.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 892.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "loc",
+        "value": 983.0,
+        "reference": 1129.0,
+        "nudge": -0.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 983.0,
+        "reference": 1129.0,
+        "nudge": 0.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 994.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 950.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 942.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "loc",
+        "value": 955.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 846.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "loc",
+        "value": 879.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 991.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "loc",
+        "value": 958.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1092.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 985.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 962.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1054.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1006.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1019.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1028.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1095.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "rebuilt the file layout",
+        "metric": "loc",
+        "value": 993.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 987.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1002.0,
+        "reference": 1129.0,
+        "nudge": -0.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1002.0,
+        "reference": 1129.0,
+        "nudge": 0.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1071.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 984.0,
+        "reference": 1129.0,
+        "nudge": -0.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 984.0,
+        "reference": 1129.0,
+        "nudge": 0.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1056.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "rebuilt the file layout",
+        "metric": "loc",
+        "value": 1033.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1024.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 961.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 914.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 909.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 975.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1027.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1045.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1029.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1112.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 983.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "loc",
+        "value": 1031.0,
+        "reference": 1129.0,
+        "nudge": 0.0
+      }
+    ]
+  },
+  "padding": {
+    "left": 5,
+    "top": 5,
+    "right": 6.5,
+    "bottom": 5
+  }
+}

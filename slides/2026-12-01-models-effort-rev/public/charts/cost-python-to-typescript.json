@@ -1,0 +1,2768 @@
+{
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300
+    },
+    "axis": {
+      "labelAngle": -45
+    },
+    "axisX": {
+      "labelAngle": -37.5
+    }
+  },
+  "concat": [
+    {
+      "layer": [
+        {
+          "mark": {
+            "type": "tick",
+            "color": "#0b0b0b",
+            "opacity": 0.7,
+            "size": 30,
+            "thickness": 2
+          },
+          "encoding": {
+            "x": {
+              "axis": {
+                "labelFontSize": 10.0
+              },
+              "field": "condition",
+              "scale": {
+                "paddingInner": 0.25,
+                "paddingOuter": 0.125
+              },
+              "sort": [
+                "neither",
+                "unit tests",
+                "target integration tests",
+                "both"
+              ],
+              "title": null,
+              "type": "nominal"
+            },
+            "y": {
+              "aggregate": "median",
+              "field": "value",
+              "scale": {
+                "domain": [
+                  452952.32,
+                  4083544.68
+                ],
+                "nice": false
+              },
+              "title": null,
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "fillOpacity": 0.5,
+            "filled": true,
+            "size": 96,
+            "stroke": "#4c78a8",
+            "strokeOpacity": 1,
+            "strokeWidth": 2
+          },
+          "encoding": {
+            "x": {
+              "axis": {
+                "labelFontSize": 10.0
+              },
+              "field": "condition",
+              "scale": {
+                "paddingInner": 0.25,
+                "paddingOuter": 0.125
+              },
+              "sort": [
+                "neither",
+                "unit tests",
+                "target integration tests",
+                "both"
+              ],
+              "title": null,
+              "type": "nominal"
+            },
+            "xOffset": {
+              "field": "nudge",
+              "scale": {
+                "domain": [
+                  -1.0,
+                  1.0
+                ],
+                "range": [
+                  9.0,
+                  21.0
+                ]
+              },
+              "title": null,
+              "type": "quantitative"
+            },
+            "y": {
+              "axis": {
+                "labelFontSize": 10.0,
+                "titleFontSize": 11.0
+              },
+              "field": "value",
+              "scale": {
+                "domain": [
+                  452952.32,
+                  4083544.68
+                ],
+                "nice": false
+              },
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "rule",
+            "color": "#6e6e6e"
+          },
+          "encoding": {
+            "y": {
+              "aggregate": "median",
+              "field": "reference",
+              "scale": {
+                "domain": [
+                  452952.32,
+                  4083544.68
+                ],
+                "nice": false
+              },
+              "type": "quantitative"
+            }
+          },
+          "transform": [
+            {
+              "filter": {
+                "field": "reference",
+                "valid": true
+              }
+            }
+          ]
+        }
+      ],
+      "data": {
+        "name": "data-a4f02075f917d0f0d0c1209ec3979c48"
+      },
+      "height": 140,
+      "title": {
+        "text": "Total tokens",
+        "anchor": "start",
+        "color": "#0b0b0b",
+        "fontSize": 11.0
+      },
+      "width": 160
+    },
+    {
+      "layer": [
+        {
+          "mark": {
+            "type": "tick",
+            "color": "#0b0b0b",
+            "opacity": 0.7,
+            "size": 30,
+            "thickness": 2
+          },
+          "encoding": {
+            "x": {
+              "axis": {
+                "labelFontSize": 10.0
+              },
+              "field": "condition",
+              "scale": {
+                "paddingInner": 0.25,
+                "paddingOuter": 0.125
+              },
+              "sort": [
+                "neither",
+                "unit tests",
+                "target integration tests",
+                "both"
+              ],
+              "title": null,
+              "type": "nominal"
+            },
+            "y": {
+              "aggregate": "median",
+              "field": "value",
+              "scale": {
+                "domain": [
+                  10.56,
+                  60.44
+                ],
+                "nice": false
+              },
+              "title": null,
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "fillOpacity": 0.5,
+            "filled": true,
+            "size": 96,
+            "stroke": "#4c78a8",
+            "strokeOpacity": 1,
+            "strokeWidth": 2
+          },
+          "encoding": {
+            "x": {
+              "axis": {
+                "labelFontSize": 10.0
+              },
+              "field": "condition",
+              "scale": {
+                "paddingInner": 0.25,
+                "paddingOuter": 0.125
+              },
+              "sort": [
+                "neither",
+                "unit tests",
+                "target integration tests",
+                "both"
+              ],
+              "title": null,
+              "type": "nominal"
+            },
+            "xOffset": {
+              "field": "nudge",
+              "scale": {
+                "domain": [
+                  -2.5,
+                  2.5
+                ],
+                "range": [
+                  3.0,
+                  27.0
+                ]
+              },
+              "title": null,
+              "type": "quantitative"
+            },
+            "y": {
+              "axis": {
+                "labelFontSize": 10.0,
+                "titleFontSize": 11.0
+              },
+              "field": "value",
+              "scale": {
+                "domain": [
+                  10.56,
+                  60.44
+                ],
+                "nice": false
+              },
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "rule",
+            "color": "#6e6e6e"
+          },
+          "encoding": {
+            "y": {
+              "aggregate": "median",
+              "field": "reference",
+              "scale": {
+                "domain": [
+                  10.56,
+                  60.44
+                ],
+                "nice": false
+              },
+              "type": "quantitative"
+            }
+          },
+          "transform": [
+            {
+              "filter": {
+                "field": "reference",
+                "valid": true
+              }
+            }
+          ]
+        }
+      ],
+      "data": {
+        "name": "data-84c084683b93065160a4b98104a4c66a"
+      },
+      "height": 140,
+      "title": {
+        "text": "API calls",
+        "anchor": "start",
+        "color": "#0b0b0b",
+        "fontSize": 11.0
+      },
+      "width": 160
+    },
+    {
+      "layer": [
+        {
+          "mark": {
+            "type": "tick",
+            "color": "#0b0b0b",
+            "opacity": 0.7,
+            "size": 30,
+            "thickness": 2
+          },
+          "encoding": {
+            "x": {
+              "axis": {
+                "labelFontSize": 10.0
+              },
+              "field": "condition",
+              "scale": {
+                "paddingInner": 0.25,
+                "paddingOuter": 0.125
+              },
+              "sort": [
+                "neither",
+                "unit tests",
+                "target integration tests",
+                "both"
+              ],
+              "title": null,
+              "type": "nominal"
+            },
+            "y": {
+              "aggregate": "median",
+              "field": "value",
+              "scale": {
+                "domain": [
+                  -1.2141906666666669,
+                  18.741057333333334
+                ],
+                "nice": false
+              },
+              "title": null,
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "fillOpacity": 0.5,
+            "filled": true,
+            "size": 96,
+            "stroke": "#4c78a8",
+            "strokeOpacity": 1,
+            "strokeWidth": 2
+          },
+          "encoding": {
+            "x": {
+              "axis": {
+                "labelFontSize": 10.0
+              },
+              "field": "condition",
+              "scale": {
+                "paddingInner": 0.25,
+                "paddingOuter": 0.125
+              },
+              "sort": [
+                "neither",
+                "unit tests",
+                "target integration tests",
+                "both"
+              ],
+              "title": null,
+              "type": "nominal"
+            },
+            "xOffset": {
+              "field": "nudge",
+              "scale": {
+                "domain": [
+                  -1.0,
+                  1.0
+                ],
+                "range": [
+                  9.0,
+                  21.0
+                ]
+              },
+              "title": null,
+              "type": "quantitative"
+            },
+            "y": {
+              "axis": {
+                "labelFontSize": 10.0,
+                "titleFontSize": 11.0
+              },
+              "field": "value",
+              "scale": {
+                "domain": [
+                  -1.2141906666666669,
+                  18.741057333333334
+                ],
+                "nice": false
+              },
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "rule",
+            "color": "#6e6e6e"
+          },
+          "encoding": {
+            "y": {
+              "aggregate": "median",
+              "field": "reference",
+              "scale": {
+                "domain": [
+                  -1.2141906666666669,
+                  18.741057333333334
+                ],
+                "nice": false
+              },
+              "type": "quantitative"
+            }
+          },
+          "transform": [
+            {
+              "filter": {
+                "field": "reference",
+                "valid": true
+              }
+            }
+          ]
+        }
+      ],
+      "data": {
+        "name": "data-5748cdbae82a455417e1344e445f9274"
+      },
+      "height": 140,
+      "title": {
+        "text": "Duration (minutes)",
+        "anchor": "start",
+        "color": "#0b0b0b",
+        "fontSize": 11.0
+      },
+      "width": 160
+    }
+  ],
+  "columns": 4,
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "datasets": {
+    "data-a4f02075f917d0f0d0c1209ec3979c48": [
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1792937.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1073902.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 865931.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1066381.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "total_tokens",
+        "value": 1084306.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1266395.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "total_tokens",
+        "value": 1307373.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "total_tokens",
+        "value": 1112857.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "total_tokens",
+        "value": 1284022.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1590755.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1301256.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1111196.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "total_tokens",
+        "value": 1485574.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "total_tokens",
+        "value": 809701.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1380668.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1055003.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1485941.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "total_tokens",
+        "value": 996582.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "total_tokens",
+        "value": 1573703.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1342074.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "total_tokens",
+        "value": 1340363.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1350468.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1121370.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1529444.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 3115422.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "total_tokens",
+        "value": 3793339.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2930363.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2948700.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "total_tokens",
+        "value": 3325418.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 3833159.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2312781.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "total_tokens",
+        "value": 3553988.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2693412.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2850682.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 3181480.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 3617022.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 3131082.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 3680133.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2128487.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2626572.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 3043259.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 3225702.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 3459642.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 3142781.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2849712.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2885723.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 3247373.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2387871.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 956588.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 703338.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1040571.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1453332.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "total_tokens",
+        "value": 1273842.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1008611.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1106876.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "total_tokens",
+        "value": 1174104.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "total_tokens",
+        "value": 1239169.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1146336.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "total_tokens",
+        "value": 1154622.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1130267.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1133057.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 924153.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1025999.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "total_tokens",
+        "value": 1531723.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 962657.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "total_tokens",
+        "value": 909714.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 970975.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "total_tokens",
+        "value": 952738.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1012694.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1309508.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 981338.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 1277988.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 3517512.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2939473.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2855477.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2542718.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "rebuilt the file layout",
+        "metric": "total_tokens",
+        "value": 2883812.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2829591.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2962005.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2948394.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2572536.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2756537.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "rebuilt the file layout",
+        "metric": "total_tokens",
+        "value": 2803980.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2732813.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2545070.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2998402.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2586816.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2189829.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 3273395.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2821150.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2701014.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2987775.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2468066.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2537728.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 3290548.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "total_tokens",
+        "value": 2855386.0,
+        "reference": null,
+        "nudge": 0.0
+      }
+    ],
+    "data-84c084683b93065160a4b98104a4c66a": [
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 26.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 19.0,
+        "reference": null,
+        "nudge": -1.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "api_calls",
+        "value": 19.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 19.0,
+        "reference": null,
+        "nudge": 1.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 16.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 18.0,
+        "reference": null,
+        "nudge": -1.5
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "api_calls",
+        "value": 18.0,
+        "reference": null,
+        "nudge": -0.5
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 18.0,
+        "reference": null,
+        "nudge": 0.5
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 18.0,
+        "reference": null,
+        "nudge": 1.5
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 20.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "api_calls",
+        "value": 22.0,
+        "reference": null,
+        "nudge": -2.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "api_calls",
+        "value": 22.0,
+        "reference": null,
+        "nudge": -1.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 22.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 22.0,
+        "reference": null,
+        "nudge": 1.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 22.0,
+        "reference": null,
+        "nudge": 2.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "api_calls",
+        "value": 21.0,
+        "reference": null,
+        "nudge": -1.5
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 21.0,
+        "reference": null,
+        "nudge": -0.5
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 21.0,
+        "reference": null,
+        "nudge": 0.5
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "api_calls",
+        "value": 21.0,
+        "reference": null,
+        "nudge": 1.5
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 24.0,
+        "reference": null,
+        "nudge": -1.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "api_calls",
+        "value": 24.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 24.0,
+        "reference": null,
+        "nudge": 1.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "api_calls",
+        "value": 15.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "api_calls",
+        "value": 17.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 31.0,
+        "reference": null,
+        "nudge": -1.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 31.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 31.0,
+        "reference": null,
+        "nudge": 1.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "api_calls",
+        "value": 45.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 33.0,
+        "reference": null,
+        "nudge": -0.5
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 33.0,
+        "reference": null,
+        "nudge": 0.5
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "api_calls",
+        "value": 36.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 38.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 26.0,
+        "reference": null,
+        "nudge": -0.5
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 26.0,
+        "reference": null,
+        "nudge": 0.5
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "api_calls",
+        "value": 42.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 29.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 30.0,
+        "reference": null,
+        "nudge": -1.5
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 30.0,
+        "reference": null,
+        "nudge": -0.5
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 30.0,
+        "reference": null,
+        "nudge": 0.5
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 30.0,
+        "reference": null,
+        "nudge": 1.5
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 34.0,
+        "reference": null,
+        "nudge": -0.5
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 34.0,
+        "reference": null,
+        "nudge": 0.5
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 39.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 41.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 51.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 50.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 35.0,
+        "reference": null,
+        "nudge": -0.5
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 35.0,
+        "reference": null,
+        "nudge": 0.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 15.0,
+        "reference": null,
+        "nudge": -1.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 15.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "api_calls",
+        "value": 15.0,
+        "reference": null,
+        "nudge": 1.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 14.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 18.0,
+        "reference": null,
+        "nudge": -1.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "api_calls",
+        "value": 18.0,
+        "reference": null,
+        "nudge": -0.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 18.0,
+        "reference": null,
+        "nudge": 0.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 18.0,
+        "reference": null,
+        "nudge": 1.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 22.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 16.0,
+        "reference": null,
+        "nudge": -1.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 16.0,
+        "reference": null,
+        "nudge": -0.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "api_calls",
+        "value": 16.0,
+        "reference": null,
+        "nudge": 0.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 16.0,
+        "reference": null,
+        "nudge": 1.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "api_calls",
+        "value": 19.0,
+        "reference": null,
+        "nudge": -2.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "api_calls",
+        "value": 19.0,
+        "reference": null,
+        "nudge": -1.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 19.0,
+        "reference": null,
+        "nudge": -0.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "api_calls",
+        "value": 19.0,
+        "reference": null,
+        "nudge": 0.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 19.0,
+        "reference": null,
+        "nudge": 1.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 19.0,
+        "reference": null,
+        "nudge": 2.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 17.0,
+        "reference": null,
+        "nudge": -1.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 17.0,
+        "reference": null,
+        "nudge": -0.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 17.0,
+        "reference": null,
+        "nudge": 0.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 17.0,
+        "reference": null,
+        "nudge": 1.5
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "api_calls",
+        "value": 21.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 50.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 51.0,
+        "reference": null,
+        "nudge": -2.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 51.0,
+        "reference": null,
+        "nudge": -1.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 51.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 51.0,
+        "reference": null,
+        "nudge": 1.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 51.0,
+        "reference": null,
+        "nudge": 2.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 49.0,
+        "reference": null,
+        "nudge": -0.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 49.0,
+        "reference": null,
+        "nudge": 0.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 47.0,
+        "reference": null,
+        "nudge": -0.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 47.0,
+        "reference": null,
+        "nudge": 0.5
+      },
+      {
+        "condition": "both",
+        "layout": "rebuilt the file layout",
+        "metric": "api_calls",
+        "value": 53.0,
+        "reference": null,
+        "nudge": -0.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 53.0,
+        "reference": null,
+        "nudge": 0.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 41.0,
+        "reference": null,
+        "nudge": -0.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 41.0,
+        "reference": null,
+        "nudge": 0.5
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 48.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 45.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 42.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "rebuilt the file layout",
+        "metric": "api_calls",
+        "value": 43.0,
+        "reference": null,
+        "nudge": -1.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 43.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 43.0,
+        "reference": null,
+        "nudge": 1.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 46.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 35.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 40.0,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "api_calls",
+        "value": 57.0,
+        "reference": null,
+        "nudge": 0.0
+      }
+    ],
+    "data-5748cdbae82a455417e1344e445f9274": [
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 5.751483333333334,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 7.637016666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 4.215483333333333,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 4.991516666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "duration_min",
+        "value": 4.341633333333333,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 5.2271,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "duration_min",
+        "value": 4.69935,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "duration_min",
+        "value": 4.677083333333334,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "duration_min",
+        "value": 4.5358833333333335,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 5.936450000000001,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 4.978516666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 4.981516666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "duration_min",
+        "value": 4.9020166666666665,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "duration_min",
+        "value": 4.583516666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 4.900183333333334,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 4.967616666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 4.579083333333333,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "duration_min",
+        "value": 4.321083333333333,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "duration_min",
+        "value": 4.350983333333334,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 4.400083333333334,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "duration_min",
+        "value": 4.431816666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 5.221316666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 4.691566666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 5.52435,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 8.749166666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "duration_min",
+        "value": 7.242516666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 8.734333333333334,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 8.18985,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "duration_min",
+        "value": 8.19525,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 9.215316666666666,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 7.814566666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "duration_min",
+        "value": 0.27238333333333337,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 8.028816666666668,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 8.357166666666666,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 8.430116666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 9.158766666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 8.47095,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 9.070633333333333,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 7.313750000000001,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 17.364833333333333,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 0.17366666666666666,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 7.309633333333334,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 0.21045,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 6.79105,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 8.6696,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 7.676266666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 7.572566666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 6.99965,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 3.920516666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 7.0815,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 3.804266666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 4.17975,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "duration_min",
+        "value": 4.414466666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 4.3011,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 4.10145,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "duration_min",
+        "value": 4.08595,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "duration_min",
+        "value": 3.7698666666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 3.865616666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "duration_min",
+        "value": 3.8885500000000004,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 4.007883333333334,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 4.0053833333333335,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 3.819316666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 4.291766666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "duration_min",
+        "value": 4.18215,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 6.3959,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "duration_min",
+        "value": 3.3351333333333333,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 3.807516666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "duration_min",
+        "value": 7.504700000000001,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 3.5755500000000002,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 4.53455,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 3.6555166666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 3.9166833333333337,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 0.25043333333333334,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 0.16203333333333333,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 0.26038333333333336,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 0.20568333333333336,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "rebuilt the file layout",
+        "metric": "duration_min",
+        "value": 0.21173333333333336,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 0.3225166666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 0.2426,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 0.2884666666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 0.2607333333333334,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 8.51135,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "rebuilt the file layout",
+        "metric": "duration_min",
+        "value": 0.18091666666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 0.20395000000000002,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 7.993033333333334,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 0.16665000000000002,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 0.3028,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 0.1955,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 8.505966666666668,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 0.16671666666666668,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 0.23820000000000002,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 0.19983333333333334,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 0.19235000000000002,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 7.455766666666667,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 0.27965,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "duration_min",
+        "value": 0.22690000000000002,
+        "reference": null,
+        "nudge": 0.0
+      }
+    ]
+  }
+}

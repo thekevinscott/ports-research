@@ -1,0 +1,193 @@
+run_id,model,effort,condition,direction,ladder_ref_ratio,ladder_rungs_completed,ladder_total_ms
+20261012T021310Z_595388f6,,,source,python→javascript,0.7722,19,22871.4
+20261012T021310Z_60f23495,,,target,javascript→python,,,
+20261012T021310Z_9120afc3,,,unit,python→javascript,0.8264,19,28289.2
+20261012T021310Z_c8963f69,,,all,javascript→python,2.5760,16,2027.7
+20261012T021646Z_ee1dc6ae,,,all,python→javascript,0.7665,19,26068.8
+20261012T021912Z_9cb08d12,,,target,python→javascript,0.7758,19,27566.0
+20261012T022222Z_634a769e,,,unit + target,javascript→python,,,
+20261012T022322Z_00a61d52,,,unit + target,python→javascript,0.8169,19,33626.9
+20261012T022416Z_52b1ee46,,,unit + source,python→javascript,0.7610,19,27956.4
+20261012T022546Z_d9114fb6,,,unit + source,javascript→python,1.0302,16,840.6
+20261012T023005Z_b79f7a2b,,,source,javascript→python,,,
+20261012T023131Z_2a5519f3,,,source + target,python→javascript,0.7295,19,26633.2
+20261012T023142Z_2488306a,,,none,python→javascript,0.7752,19,25701.8
+20261012T023759Z_9fdcf91d,,,source + target,javascript→python,0.7316,16,776.2
+20261012T023847Z_df0e91f6,,,unit,javascript→python,2.3471,16,1886.2
+20261012T023933Z_a11d7453,,,target,python→javascript,0.7189,19,25408.4
+20261012T024226Z_e8d23728,,,none,python→javascript,0.7736,19,27756.8
+20261012T024333Z_ec2ff6f4,,,unit + target,python→javascript,0.7606,19,26370.5
+20261012T024516Z_54facc64,,,unit + source,python→javascript,0.7285,19,26308.3
+20261012T024651Z_544f4129,,,source + target,javascript→python,0.6629,16,702.6
+20261012T025025Z_fba622b9,,,unit + source,javascript→python,1.0036,16,791.9
+20261012T025027Z_e5785cf1,,,unit + target,javascript→python,0.7865,16,751.5
+20261012T025411Z_18127316,,,all,javascript→python,0.8943,16,877.3
+20261012T025656Z_f0d9ab3a,,,unit,python→javascript,0.8195,19,17281.3
+20261012T025730Z_897ed0c2,,,source + target,python→javascript,0.7766,19,17182.2
+20261012T030049Z_fd28248f,,,source,javascript→python,,,
+20261012T030155Z_512320b9,,,none,javascript→python,,,
+20261012T030522Z_6cef68dd,,,target,javascript→python,0.6361,16,714.1
+20261012T030622Z_8c0dd826,,,unit,javascript→python,,,
+20261012T030715Z_d71cb9e5,,,all,python→javascript,0.8300,19,17265.2
+20261012T030728Z_68036713,,,source,python→javascript,0.7130,19,16044.2
+20261012T030901Z_0554af94,,,unit,python→javascript,0.8288,19,15360.0
+20261012T031239Z_1d8a20b8,,,unit + source,python→javascript,0.7704,19,18566.5
+20261012T031457Z_1fefa33f,,,unit + source,javascript→python,0.9116,16,527.0
+20261012T032028Z_4251d9d2,,,source + target,javascript→python,,,
+20261012T032204Z_e5ac4a68,,,all,python→javascript,0.8063,19,19616.5
+20261012T032239Z_00639aeb,,,source,python→javascript,0.7812,19,16585.9
+20261012T032311Z_977dadbb,,,target,python→javascript,0.7393,19,19204.8
+20261012T032616Z_89ce2f9c,,,source + target,python→javascript,0.7347,19,15939.6
+20261012T032711Z_8551ba50,,,unit + target,python→javascript,0.7646,19,16720.3
+20261012T032749Z_8f9dbaec,,,none,python→javascript,0.7775,19,15741.9
+20261012T033004Z_20576ca0,,,target,javascript→python,0.7532,16,480.7
+20261012T033045Z_c03f0b2c,,,source,javascript→python,,,
+20261012T033314Z_97759c57,,,unit,javascript→python,0.9427,16,541.9
+20261012T033405Z_1303cc0a,,,unit + target,javascript→python,,,
+20261012T033523Z_1a1be0c3,,,all,python→javascript,0.8116,19,16306.2
+20261012T033544Z_7ccd1cb1,,,target,python→javascript,0.7813,19,16508.9
+20261012T034003Z_8bb53e3a,,,source,python→javascript,0.8384,19,17744.1
+20261012T034028Z_b1f93fbd,,,none,python→javascript,0.7735,19,15122.9
+20261012T034203Z_984b91d3,,,source + target,python→javascript,,,
+20261012T034329Z_6b1358e2,,,unit,javascript→python,0.9313,16,536.6
+20261012T034521Z_d7fba395,,,unit + target,javascript→python,0.9549,16,519.6
+20261012T034620Z_bace1ea5,,,source + target,javascript→python,,,
+20261012T034932Z_13dc0113,,,unit + source,javascript→python,2.6143,16,1264.8
+20261012T035029Z_93e7e518,,,unit,python→javascript,0.7646,19,17165.8
+20261012T035218Z_c5e13153,,,none,javascript→python,,,
+20261012T035221Z_69800922,,,unit + source,python→javascript,0.7887,19,13475.6
+20261012T035627Z_6d495db0,,,all,javascript→python,,,
+20261012T035751Z_3b4dc777,,,unit + target,python→javascript,0.7807,19,16743.3
+20261012T035831Z_5c928b50,,,target,javascript→python,0.6462,16,476.9
+20261012T040130Z_12e68cf7,,,unit + source,python→javascript,0.7907,19,15532.3
+20261012T040157Z_19b8be6f,,,source + target,python→javascript,,,
+20261012T040441Z_3e4d2ab9,,,unit + source,javascript→python,,,
+20261012T040558Z_be4f4abe,,,target,javascript→python,0.6793,16,511.6
+20261012T040616Z_061cfb5b,,,all,javascript→python,0.9090,16,525.3
+20261012T040919Z_fb3edf39,,,unit + target,javascript→python,0.7218,16,503.6
+20261012T040944Z_b7fa4392,,,source,python→javascript,0.7626,19,15394.9
+20261012T041236Z_2c4a9397,,,none,python→javascript,0.7917,19,16421.5
+20261012T041427Z_5b8d8065,,,target,python→javascript,0.7237,19,16186.4
+20261012T041510Z_014257f6,,,source,javascript→python,,,
+20261012T041622Z_fb4c5bf8,,,all,python→javascript,0.7529,19,17167.7
+20261012T041830Z_dac77989,,,unit + target,python→javascript,0.7469,19,16850.0
+20261012T041844Z_51449bc3,,,unit,javascript→python,,,
+20261012T042055Z_1049831f,,,unit,python→javascript,0.7533,19,15868.3
+20261012T042251Z_7afe691e,,,source + target,javascript→python,,,
+20261012T042439Z_3ee315d2,,,none,javascript→python,0.7000,16,506.5
+20261012T042712Z_c2c8af53,,,source,javascript→python,,,
+20261012T042928Z_1a6d2ed4,,,none,javascript→python,0.7149,16,460.6
+20261012T043026Z_152828d9,,,unit + target,python→javascript,,,
+20261012T043259Z_beed3ad8,,,unit + source,python→javascript,0.7661,19,15484.8
+20261012T043431Z_cb8e0b93,,,unit + target,javascript→python,0.9482,16,514.2
+20261012T044016Z_2ee3722e,,,unit,python→javascript,0.8050,19,14330.4
+20261012T044137Z_47a81d7c,,,unit + source,javascript→python,,,
+20261012T044603Z_245bd429,,,unit,javascript→python,,,
+20261012T044936Z_3c23f166,,,source,python→javascript,0.7673,19,13130.2
+20261012T044937Z_7b472a37,,,all,python→javascript,0.7687,19,16599.1
+20261012T045410Z_a23fb9f6,,,none,python→javascript,0.7784,19,16562.3
+20261012T045447Z_d94619d2,,,source + target,python→javascript,,,
+20261012T045715Z_96a77204,,,target,python→javascript,0.7266,19,14998.1
+20261012T045851Z_820d0eb1,,,all,javascript→python,0.8369,16,523.2
+20261012T045921Z_d3c8852f,,,target,javascript→python,0.7188,16,489.0
+20261012T050248Z_be491708,,,all,javascript→python,,,
+20261012T050532Z_0c7a41ab,,,none,javascript→python,,,
+20261012T050555Z_cc2ac73b,,,source + target,javascript→python,,,
+20261012T050604Z_8f3ff0de,,,source,javascript→python,,,
+20261012T051020Z_5d463d1a,,,unit + target,python→javascript,0.7687,19,15668.8
+20261012T051057Z_06d6c6d8,,,target,javascript→python,0.7934,16,509.3
+20261012T051115Z_0ae383e1,,,unit,python→javascript,1.1169,19,21684.4
+20261012T051226Z_5322faa7,,,source,python→javascript,0.9095,19,21795.0
+20261012T051444Z_661f4276,,,unit + source,python→javascript,0.9688,19,20973.9
+20261012T051731Z_ff34758f,,,unit + target,javascript→python,2.4869,16,1368.9
+20261012T051832Z_c701fb73,,,source + target,python→javascript,0.7762,19,22496.0
+20261012T051954Z_7c2517ae,,,all,python→javascript,0.6716,19,21809.3
+20261012T052244Z_7e18e51c,,,unit,javascript→python,0.8609,16,497.4
+20261012T052359Z_67d4b6d6,,,target,python→javascript,0.7758,19,15036.5
+20261012T052524Z_8cfe51c7,,,none,python→javascript,0.7688,19,14364.7
+20261012T052650Z_d4ef0477,,,unit + source,javascript→python,1.0094,16,519.5
+20261012T052800Z_afdf7a50,,,all,javascript→python,0.9507,16,514.4
+20261012T053001Z_842adefc,,,target,python→javascript,0.8038,19,14818.8
+20261012T053010Z_be179a2b,,,all,python→javascript,0.7503,19,14682.6
+20261012T053431Z_ad0bbcd4,,,unit + source,javascript→python,,,
+20261012T053511Z_a16b90c7,,,source + target,python→javascript,,,
+20261012T053559Z_fb6e701c,,,source,python→javascript,0.8229,19,15096.2
+20261012T053933Z_6c1392b8,,,unit + target,javascript→python,,,
+20261012T054105Z_01dc1aa4,,,target,javascript→python,,,
+20261012T054152Z_377d16e4,,,none,python→javascript,0.8462,19,16660.3
+20261012T054253Z_d1f43f54,,,source + target,javascript→python,0.7569,16,465.2
+20261012T054648Z_874f6c46,,,unit,python→javascript,0.8867,19,14066.4
+20261012T054701Z_c1ae7003,,,unit,javascript→python,,,
+20261012T094953Z_370ab98a,,,source + target,python→javascript,0.8345,19,14432.7
+20261012T094953Z_78e0a680,,,source + target,javascript→python,,,
+20261012T094953Z_83a80635,,,all,python→javascript,0.7894,19,12608.8
+20261012T094953Z_a592ba7b,,,unit + source,python→javascript,0.7974,19,13885.6
+20261012T100920Z_314487a5,,,source,python→javascript,0.7848,19,14209.2
+20261012T100920Z_56356131,,,unit,python→javascript,0.7696,19,14191.0
+20261012T100920Z_e5ed8ce9,,,target,javascript→python,0.6092,16,426.9
+20261012T100920Z_ec48b156,,,source + target,python→javascript,,,
+20261012T101219Z_7db7876c,,,all,python→javascript,0.7841,19,15113.0
+20261012T101253Z_e2c919d6,,,target,python→javascript,0.7225,19,14230.2
+20261012T101419Z_c708c615,,,unit + target,python→javascript,0.6237,19,15558.7
+20261012T101549Z_4067a5f5,,,unit + target,javascript→python,0.9834,16,745.4
+20261012T101653Z_c3b7a195,,,unit,javascript→python,0.9644,16,593.2
+20261012T102101Z_2dea9a1b,,,unit + source,python→javascript,0.7899,19,20639.5
+20261012T102116Z_7b506133,,,none,javascript→python,0.9189,16,765.4
+20261012T102349Z_30d26ccf,,,none,python→javascript,0.8059,19,21712.0
+20261012T102820Z_1741a751,,,source + target,javascript→python,,,
+20261012T102831Z_2a87eb1c,,,all,javascript→python,0.9246,16,541.8
+20261012T102840Z_8d6c3288,,,unit + source,javascript→python,,,
+20261012T103251Z_d3f7ada9,,,source,javascript→python,,,
+20261012T103612Z_61c6fa48,,,unit,javascript→python,2.5523,16,1263.3
+20261012T103706Z_8a8266ac,,,unit + source,python→javascript,0.8419,19,13786.9
+20261012T104309Z_4dc9bbaf,,,all,python→javascript,0.7744,19,15295.3
+20261012T104516Z_184062a5,,,target,python→javascript,,,
+20261012T105206Z_7489a3dd,,,all,javascript→python,,,
+20261012T105238Z_f1442d79,,,unit,python→javascript,0.7931,19,15110.9
+20261012T105259Z_6e3889cd,,,target,javascript→python,0.6685,16,454.3
+20261012T105607Z_1c05f5ff,,,unit + target,python→javascript,0.7564,19,16214.3
+20261012T105617Z_e4d8255f,,,source + target,python→javascript,0.7204,19,15558.8
+20261012T110350Z_15ec7073,,,unit,python→javascript,0.7858,19,15686.4
+20261012T110350Z_2488e7b7,,,source + target,javascript→python,,,
+20261012T110350Z_299ac45a,,,target,python→javascript,0.8152,19,13439.3
+20261012T110350Z_92374ddb,,,source + target,python→javascript,0.7509,19,16371.3
+20261012T110350Z_bebc0d14,,,unit + target,python→javascript,0.7951,19,15670.7
+20261012T110350Z_e9ec9ffa,,,source,python→javascript,0.7276,19,14752.5
+20261012T110744Z_c5dfd8f9,,,source,javascript→python,,,
+20261012T110837Z_5a8ea3bb,,,all,javascript→python,,,
+20261012T110841Z_14e70a7f,,,unit + source,javascript→python,,,
+20261012T110849Z_59ba774d,,,none,python→javascript,0.8375,19,15332.0
+20261012T111058Z_9a35fea7,,,target,javascript→python,,,
+20261012T111300Z_9fa331bb,,,unit,javascript→python,,,
+20261012T111311Z_d1c78440,,,all,python→javascript,0.7705,19,16961.7
+20261012T111339Z_4aa2c161,,,none,javascript→python,,,
+20261012T111440Z_210c7c2a,,,unit + source,python→javascript,0.7500,19,16229.8
+20261012T111939Z_d22d5bfb,,,unit + target,javascript→python,0.9617,16,567.7
+20261012T112057Z_26ea3d72,,,unit + target,python→javascript,0.8040,19,15373.8
+20261012T112058Z_49d9fda2,,,unit + source,javascript→python,,,
+20261012T112201Z_2f4564b8,,,source,python→javascript,0.8290,19,15711.5
+20261012T112235Z_757cbe8f,,,unit + target,javascript→python,0.9679,16,526.9
+20261012T112639Z_13685e03,,,all,javascript→python,0.9306,16,514.9
+20261012T112729Z_75f2aeed,,,source,javascript→python,,,
+20261012T112832Z_78f4a250,,,unit + source,python→javascript,0.7591,19,16448.4
+20261012T113028Z_6ba3375b,,,unit,javascript→python,,,
+20261012T113057Z_dbb0d27f,,,none,python→javascript,0.8414,19,16040.0
+20261012T113102Z_ae3035c5,,,target,python→javascript,0.8357,19,16109.3
+20261012T113407Z_2804c92f,,,source + target,javascript→python,0.7004,16,486.5
+20261012T113429Z_60e14f48,,,unit,python→javascript,0.7981,19,15986.3
+20261012T113513Z_b22b5dc1,,,target,javascript→python,0.7178,16,486.5
+20261012T113618Z_8c978597,,,unit + target,javascript→python,0.7651,16,482.5
+20261012T113622Z_b65f5dfb,,,none,javascript→python,0.7223,16,471.5
+20261012T113715Z_56832291,,,all,javascript→python,0.8233,16,500.2
+20261012T113830Z_7e61bc5c,,,source + target,javascript→python,0.7843,16,489.1
+20261012T114044Z_5d8cf978,,,unit + target,python→javascript,0.7729,19,16001.9
+20261012T114116Z_07692de4,,,none,python→javascript,0.7801,19,16461.5
+20261012T114140Z_9cf49711,,,unit + source,javascript→python,1.2758,16,598.1
+20261012T114237Z_e24f108d,,,source,python→javascript,0.7790,19,15722.6
+20261012T114349Z_c40aad9b,,,source,javascript→python,,,
+20261012T114507Z_29d3b309,,,source,javascript→python,,,
+20261012T114608Z_3fe6a2fb,,,none,javascript→python,,,
+20261012T114820Z_779cd865,,,none,javascript→python,,,
+20261012T114823Z_0e4ea4f3,,,none,javascript→python,,,
+20261012T120814Z_e20b3154,,,none,javascript→python,0.6182,16,610.7
+20261012T120814Z_fff7a32a,,,source,javascript→python,,,

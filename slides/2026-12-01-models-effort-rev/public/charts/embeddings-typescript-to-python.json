@@ -1,0 +1,2888 @@
+{
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300
+    },
+    "axis": {
+      "labelAngle": -45
+    },
+    "axisX": {
+      "labelAngle": -37.5
+    }
+  },
+  "concat": [
+    {
+      "layer": [
+        {
+          "data": {
+            "name": "data-2c9fd99904f1b1005992cfb8746acd8b"
+          },
+          "mark": {
+            "type": "tick",
+            "color": "#0b0b0b",
+            "opacity": 0.7,
+            "size": 30,
+            "thickness": 2
+          },
+          "encoding": {
+            "x": {
+              "axis": {
+                "labelFontSize": 10.0
+              },
+              "field": "condition",
+              "scale": {
+                "paddingInner": 0.25,
+                "paddingOuter": 0.125
+              },
+              "sort": [
+                "neither",
+                "unit tests",
+                "target integration tests",
+                "both"
+              ],
+              "title": null,
+              "type": "nominal"
+            },
+            "y": {
+              "aggregate": "median",
+              "field": "value",
+              "scale": {
+                "domain": [
+                  -0.0004319103802457973,
+                  0.15083079013331827
+                ],
+                "nice": false
+              },
+              "title": null,
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "data": {
+            "name": "data-2c9fd99904f1b1005992cfb8746acd8b"
+          },
+          "mark": {
+            "type": "point",
+            "fillOpacity": 0.5,
+            "filled": true,
+            "size": 96,
+            "stroke": "#4c78a8",
+            "strokeOpacity": 1,
+            "strokeWidth": 2
+          },
+          "encoding": {
+            "x": {
+              "axis": {
+                "labelFontSize": 10.0
+              },
+              "field": "condition",
+              "scale": {
+                "paddingInner": 0.25,
+                "paddingOuter": 0.125
+              },
+              "sort": [
+                "neither",
+                "unit tests",
+                "target integration tests",
+                "both"
+              ],
+              "title": null,
+              "type": "nominal"
+            },
+            "xOffset": {
+              "field": "nudge",
+              "scale": {
+                "domain": [
+                  -1.0,
+                  1.0
+                ],
+                "range": [
+                  9.0,
+                  21.0
+                ]
+              },
+              "title": null,
+              "type": "quantitative"
+            },
+            "y": {
+              "axis": {
+                "labelFontSize": 10.0,
+                "titleFontSize": 11.0
+              },
+              "field": "value",
+              "scale": {
+                "domain": [
+                  -0.0004319103802457973,
+                  0.15083079013331827
+                ],
+                "nice": false
+              },
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "data": {
+            "name": "data-2c9fd99904f1b1005992cfb8746acd8b"
+          },
+          "mark": {
+            "type": "rule",
+            "color": "#6e6e6e"
+          },
+          "encoding": {
+            "y": {
+              "aggregate": "median",
+              "field": "reference",
+              "scale": {
+                "domain": [
+                  -0.0004319103802457973,
+                  0.15083079013331827
+                ],
+                "nice": false
+              },
+              "type": "quantitative"
+            }
+          },
+          "transform": [
+            {
+              "filter": {
+                "field": "reference",
+                "valid": true
+              }
+            }
+          ]
+        },
+        {
+          "data": {
+            "name": "data-3fe7fed6b55929babe2a09421447d04a"
+          },
+          "mark": {
+            "type": "rule",
+            "color": "firebrick",
+            "opacity": 0.5,
+            "strokeDash": [
+              4,
+              2
+            ]
+          },
+          "encoding": {
+            "y": {
+              "field": "level",
+              "scale": {
+                "domain": [
+                  -0.0004319103802457973,
+                  0.15083079013331827
+                ],
+                "nice": false
+              },
+              "title": null,
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "data": {
+            "name": "data-0b6e15c06b424f266eb613e1ba3400e3"
+          },
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "baseline": "bottom",
+            "color": "firebrick",
+            "dy": -1,
+            "fontSize": 8
+          },
+          "encoding": {
+            "text": {
+              "field": "label",
+              "type": "nominal"
+            },
+            "x": {
+              "value": 158
+            },
+            "y": {
+              "field": "level",
+              "scale": {
+                "domain": [
+                  -0.0004319103802457973,
+                  0.15083079013331827
+                ],
+                "nice": false
+              },
+              "title": null,
+              "type": "quantitative"
+            }
+          }
+        }
+      ],
+      "height": 260,
+      "title": {
+        "text": "Embedding distance (chamfer)",
+        "anchor": "start",
+        "color": "#0b0b0b",
+        "fontSize": 11.0
+      },
+      "width": 160
+    },
+    {
+      "layer": [
+        {
+          "mark": {
+            "type": "tick",
+            "color": "#0b0b0b",
+            "opacity": 0.7,
+            "size": 30,
+            "thickness": 2
+          },
+          "encoding": {
+            "x": {
+              "axis": {
+                "labelFontSize": 10.0
+              },
+              "field": "condition",
+              "scale": {
+                "paddingInner": 0.25,
+                "paddingOuter": 0.125
+              },
+              "sort": [
+                "neither",
+                "unit tests",
+                "target integration tests",
+                "both"
+              ],
+              "title": null,
+              "type": "nominal"
+            },
+            "y": {
+              "aggregate": "median",
+              "field": "value",
+              "scale": {
+                "domain": [
+                  0.049330466915511455,
+                  0.10749184410354379
+                ],
+                "nice": false
+              },
+              "title": null,
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "fillOpacity": 0.5,
+            "filled": true,
+            "size": 96,
+            "stroke": "#4c78a8",
+            "strokeOpacity": 1,
+            "strokeWidth": 2
+          },
+          "encoding": {
+            "x": {
+              "axis": {
+                "labelFontSize": 10.0
+              },
+              "field": "condition",
+              "scale": {
+                "paddingInner": 0.25,
+                "paddingOuter": 0.125
+              },
+              "sort": [
+                "neither",
+                "unit tests",
+                "target integration tests",
+                "both"
+              ],
+              "title": null,
+              "type": "nominal"
+            },
+            "xOffset": {
+              "field": "nudge",
+              "scale": {
+                "domain": [
+                  -1.0,
+                  1.0
+                ],
+                "range": [
+                  9.0,
+                  21.0
+                ]
+              },
+              "title": null,
+              "type": "quantitative"
+            },
+            "y": {
+              "axis": {
+                "labelFontSize": 10.0,
+                "titleFontSize": 11.0
+              },
+              "field": "value",
+              "scale": {
+                "domain": [
+                  0.049330466915511455,
+                  0.10749184410354379
+                ],
+                "nice": false
+              },
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "rule",
+            "color": "#6e6e6e"
+          },
+          "encoding": {
+            "y": {
+              "aggregate": "median",
+              "field": "reference",
+              "scale": {
+                "domain": [
+                  0.049330466915511455,
+                  0.10749184410354379
+                ],
+                "nice": false
+              },
+              "type": "quantitative"
+            }
+          },
+          "transform": [
+            {
+              "filter": {
+                "field": "reference",
+                "valid": true
+              }
+            }
+          ]
+        }
+      ],
+      "data": {
+        "name": "data-447d24e2a99f5b9712b015e1ed1b3dea"
+      },
+      "height": 140,
+      "title": {
+        "text": "Embedding, port to reference",
+        "anchor": "start",
+        "color": "#0b0b0b",
+        "fontSize": 11.0
+      },
+      "width": 160
+    },
+    {
+      "layer": [
+        {
+          "mark": {
+            "type": "tick",
+            "color": "#0b0b0b",
+            "opacity": 0.7,
+            "size": 30,
+            "thickness": 2
+          },
+          "encoding": {
+            "x": {
+              "axis": {
+                "labelFontSize": 10.0
+              },
+              "field": "condition",
+              "scale": {
+                "paddingInner": 0.25,
+                "paddingOuter": 0.125
+              },
+              "sort": [
+                "neither",
+                "unit tests",
+                "target integration tests",
+                "both"
+              ],
+              "title": null,
+              "type": "nominal"
+            },
+            "y": {
+              "aggregate": "median",
+              "field": "value",
+              "scale": {
+                "domain": [
+                  0.03358640990469385,
+                  0.1879637585645226
+                ],
+                "nice": false
+              },
+              "title": null,
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "fillOpacity": 0.5,
+            "filled": true,
+            "size": 96,
+            "stroke": "#4c78a8",
+            "strokeOpacity": 1,
+            "strokeWidth": 2
+          },
+          "encoding": {
+            "x": {
+              "axis": {
+                "labelFontSize": 10.0
+              },
+              "field": "condition",
+              "scale": {
+                "paddingInner": 0.25,
+                "paddingOuter": 0.125
+              },
+              "sort": [
+                "neither",
+                "unit tests",
+                "target integration tests",
+                "both"
+              ],
+              "title": null,
+              "type": "nominal"
+            },
+            "xOffset": {
+              "field": "nudge",
+              "scale": {
+                "domain": [
+                  -1.0,
+                  1.0
+                ],
+                "range": [
+                  9.0,
+                  21.0
+                ]
+              },
+              "title": null,
+              "type": "quantitative"
+            },
+            "y": {
+              "axis": {
+                "labelFontSize": 10.0,
+                "titleFontSize": 11.0
+              },
+              "field": "value",
+              "scale": {
+                "domain": [
+                  0.03358640990469385,
+                  0.1879637585645226
+                ],
+                "nice": false
+              },
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "rule",
+            "color": "#6e6e6e"
+          },
+          "encoding": {
+            "y": {
+              "aggregate": "median",
+              "field": "reference",
+              "scale": {
+                "domain": [
+                  0.03358640990469385,
+                  0.1879637585645226
+                ],
+                "nice": false
+              },
+              "type": "quantitative"
+            }
+          },
+          "transform": [
+            {
+              "filter": {
+                "field": "reference",
+                "valid": true
+              }
+            }
+          ]
+        }
+      ],
+      "data": {
+        "name": "data-a64dd28bc32976ea122ea5d94e341046"
+      },
+      "height": 140,
+      "title": {
+        "text": "Embedding, reference to port",
+        "anchor": "start",
+        "color": "#0b0b0b",
+        "fontSize": 11.0
+      },
+      "width": 160
+    }
+  ],
+  "columns": 4,
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "datasets": {
+    "data-2c9fd99904f1b1005992cfb8746acd8b": [
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05992797340677587,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06749042721852852,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06387970910317874,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.14039887975307247,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.0651030804190152,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05891713841441445,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06527523583523315,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.07337135103660163,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06682261436539592,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06350267973641788,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06182554227688651,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.07590669822643953,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06028708223555666,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05322140882071713,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06538626023192437,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06389125156282349,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06960122704831115,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05393772550757997,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05178527355381575,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06789138285440263,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06316536656056856,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.07790524473257981,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06289774297179622,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.058327435539251,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.07759988488588508,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06916945219083137,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.061029107544665374,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.058139618570307625,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05783527367600114,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.059363841973184034,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06577106382651747,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06147355523560314,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06412096031600245,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05364720165730784,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06372830998662155,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05952777626309044,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05739725703510738,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.055572549793450735,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.055910007089236824,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05952159895511251,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.061932845511962695,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06009688523026406,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.07033563806809015,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06739082927975124,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06612432106848334,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05622033782251458,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06257845226497141,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06772117270793608,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.0828640751799222,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05223311337191617,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.0711704375997668,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.054625401291807235,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05237004130149445,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05320249629375866,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.060458383805453014,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06664783486013312,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.07486510018605205,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.060801895107650786,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05305382408079555,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06242930665506504,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.051921008158093994,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.07230470417531024,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06568142124928175,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05387701017023994,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.10707923557857746,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05767073760788599,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.0640504239315691,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.04930108557422551,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06984069716600669,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05368606615903841,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06107594739582924,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.056825391508794676,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.054660585226794886,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.050180285918138424,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05260417089253561,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05198881321109153,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05452349097011868,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.057551403381747086,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.051808371021561536,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05784092592112347,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.06111177825697626,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05369345667198047,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.052841515301306125,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05320597403624436,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.054511571995362926,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.050387530140989574,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.053817859163848,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.050744962232558706,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05086973663700489,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.052720958857349925,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.04951389130704427,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05570641072724132,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05237113657330504,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05496460732749335,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.0490776226207201,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_distance",
+        "value": 0.05202219429048833,
+        "reference": null,
+        "nudge": 0.0
+      }
+    ],
+    "data-3fe7fed6b55929babe2a09421447d04a": [
+      {
+        "label": "reorder",
+        "level": 0.01
+      },
+      {
+        "label": "drop10%",
+        "level": 0.023
+      },
+      {
+        "label": "rename",
+        "level": 0.03
+      },
+      {
+        "label": "rename+reorder",
+        "level": 0.039
+      },
+      {
+        "label": "drop25%",
+        "level": 0.043
+      },
+      {
+        "label": "rename+reorder+drop10%",
+        "level": 0.063
+      }
+    ],
+    "data-0b6e15c06b424f266eb613e1ba3400e3": [
+      {
+        "label": "reorder",
+        "level": 0.01
+      },
+      {
+        "label": "drop10%",
+        "level": 0.023
+      },
+      {
+        "label": "rename",
+        "level": 0.03
+      },
+      {
+        "label": "rename+reorder",
+        "level": 0.039
+      },
+      {
+        "label": "drop25%",
+        "level": 0.04539957579095848
+      },
+      {
+        "label": "rename+reorder+drop10%",
+        "level": 0.063
+      }
+    ],
+    "data-447d24e2a99f5b9712b015e1ed1b3dea": [
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06210037755135401,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.07177474394725415,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.07076763681816832,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.10348071464230017,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.07158295811912868,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06132584711924484,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.0725534282776297,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.07381132767569476,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.0721363124015322,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.07033367189467332,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06442224414537243,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.08384388346651918,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.061790853519007725,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.058231917366206996,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.07106800714654979,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06563622224477209,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.07429279907455465,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.05754036346969085,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.05535248525950568,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.0744707362520682,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06905380723215954,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.09226257696976661,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.07051992512063723,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06102756245209617,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.08568496798297562,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.07114483812282821,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.07021986905842871,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06271928172734224,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06355939622010985,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06245053138646286,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06528202361528704,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06365523967645485,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06397296942621393,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.05943259583770821,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06801693309534054,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06159243851539564,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.05955778356440286,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.05878805546773344,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.060696222646686726,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06271228700093584,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.067540725296993,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06352828903773057,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.07753624163480809,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06932276097983558,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06664675073709031,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.05946332704955998,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06154201138929065,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.07466747066881155,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06870872962619075,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.05829254493537788,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.0682025472009345,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.055816875679630513,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.05733528432392992,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.058343151571435804,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06258857951421896,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06559381585546532,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.07133461933996231,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06633644252587641,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.05435952538762958,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06113772876938818,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.057227657141555206,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.07078849020979362,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06924153064368851,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.05980185045738112,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.07887063299936545,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06388205113987565,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.0657298555920289,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.05363414641174168,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06814162899133716,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.0588105463775352,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06406180356936057,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.05994084792182011,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.05930817160235817,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.05334159637675506,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.05780117867865889,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.05596537525402456,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.060034173131381714,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06337037413620977,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.05701970639472688,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.061753215590333276,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06662923116313882,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.06008525329902503,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.058164458023144315,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.05694350468138139,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.05711488352180516,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.054803595789115145,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.05857656152928187,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.056049867413026214,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.05601983256379245,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.05806290841474902,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.053345162754132584,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.0611863145885402,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.05708174514362172,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.05970712518442653,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.053922121636068514,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_a_to_b",
+        "value": 0.057453497890100194,
+        "reference": null,
+        "nudge": 0.0
+      }
+    ],
+    "data-a64dd28bc32976ea122ea5d94e341046": [
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05775556926219774,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.0632061104898029,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05699178138818915,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.17731704486384475,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.058623202718901736,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05650842970958406,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05799704339283658,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.07293137439750849,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.061508916329259644,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05667168757816245,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05922884040840059,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.06796951298635986,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.0587833109521056,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.04821090027522727,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05970451331729896,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.0621462808808749,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.06490965502206765,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05033508754546908,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.048218061848125826,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.06131202945673706,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.057276925888977585,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.063547912495393,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.055275560822955205,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "neither",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05562730862640583,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.06951480178879454,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.06719406625883453,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05183834603090204,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05355995541327301,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.052111151131892415,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05627715255990521,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.0662601040377479,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05929187079475143,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.06426895120579097,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.04786180747690747,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05943968687790255,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05746311401078524,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05523673050581191,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05235704411916802,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05112379153178693,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05633091090928919,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.056324965726932394,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05666548142279756,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.06313503450137221,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.0654588975796669,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.06560189139987636,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05297734859546919,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.06361489314065218,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "unit tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.06077487474706062,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.09701942073365366,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.04617368180845446,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.07413832799859908,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05343392690398395,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.04740479827905897,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.04806184101608151,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.058328188096687064,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.06770185386480092,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.07839558103214181,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05526734768942517,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05174812277396152,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.0637208845407419,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.04661435917463278,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.07382091814082685,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.062121311854874975,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.047952169883098764,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "rebuilt the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.13528783815778947,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05145942407589633,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.062370992271109295,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.04496802473670933,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.07153976534067623,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.04856158594054163,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05809009122229791,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "target integration tests",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05370993509576923,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.050012998851231595,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.047018975459521786,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.047407163106412326,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.0480122511681585,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.04901280880885565,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.0517324326272844,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.04659703564839619,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.053928636251913666,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.0555943253508137,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.04730166004493591,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.04751857257946793,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.04946844339110732,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.0519082604689207,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.045971464492864,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.04905915679841413,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.0454400570520912,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.04571964071021734,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.04737900929995082,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.04568261985995596,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05022650686594245,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.04766052800298837,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.05022208947056018,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.044233123605371696,
+        "reference": null,
+        "nudge": 0.0
+      },
+      {
+        "condition": "both",
+        "layout": "kept the file layout",
+        "metric": "chamfer_b_to_a",
+        "value": 0.04659089069087646,
+        "reference": null,
+        "nudge": 0.0
+      }
+    ]
+  }
+}
