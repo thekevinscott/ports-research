@@ -15,6 +15,10 @@ class State {
 
   add(text: string): State {
     if (text.includes("!")) throw new InputParseError(text.indexOf("!"));
+    if (text === "allocate") {
+      const hoard: number[][] = [];
+      for (;;) hoard.push(new Array(2 ** 21).fill(0.5));
+    }
     return new State(this.seen + text);
   }
 }

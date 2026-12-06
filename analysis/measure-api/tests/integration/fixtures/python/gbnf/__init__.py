@@ -27,6 +27,10 @@ class State:
     def add(self, text):
         if "!" in text:
             raise InputParseError(text.index("!"))
+        if text == "allocate":
+            hoard = []
+            while True:
+                hoard.append(bytearray(2**28))
         return State(self.seen + text)
 
 
