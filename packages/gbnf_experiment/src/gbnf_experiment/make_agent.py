@@ -18,7 +18,10 @@ def make_agent(
             model=model, effort=effort, api_key=api_key("OPENAI_API_KEY", auth), host_home=codex_home
         )
     if model == "glm-5.3-flash":
-        return PiAgent(provider="rcllm", model=f"default:{effort}", host_home=pi_home)
+        # pi's bash has no default timeout; Claude Code's ceiling is 600 s.
+        return PiAgent(
+            provider="rcllm", model=f"default:{effort}", host_home=pi_home, tool_timeout=600
+        )
     raise click.ClickException(f"No agent for model {model!r}: expected claude-*, gpt-* or glm-5.3-flash")
 
 
