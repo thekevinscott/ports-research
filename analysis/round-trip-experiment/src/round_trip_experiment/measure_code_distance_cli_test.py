@@ -40,6 +40,15 @@ GIT_DIFF_REPORT = {
     "formatter_failures": [],
 }
 
+PAIRED_LINES_REPORT = {
+    "language": "python",
+    "a": "/data/reference/python",
+    "b": "/data/run/ported_implementation",
+    "paired_shared_a_to_b": 0.5,
+    "pairs": [["m.py", "m.py", 1.0, 3]],
+    "formatter_failures": [],
+}
+
 
 @pytest.fixture
 def measure_function():
@@ -52,6 +61,13 @@ def measure_function():
 def git_diff_function():
     with patch("round_trip_experiment.measure_code_distance_cli.measure_git_diff", autospec=True) as m:
         m.return_value = GIT_DIFF_REPORT
+        yield m
+
+
+@pytest.fixture
+def paired_lines_function():
+    with patch("round_trip_experiment.measure_code_distance_cli.measure_paired_lines", autospec=True) as m:
+        m.return_value = PAIRED_LINES_REPORT
         yield m
 
 
@@ -170,3 +186,17 @@ def describe_git_diff():
     def it_does_not_run_the_levenshtein_measure(measure_function, git_diff_function, a, b):
         invoke("git-diff", a, b)
         measure_function.assert_not_called()
+
+
+def describe_paired_lines():
+    def it_forwards_language_both_directories_and_excludes(paired_lines_function, a, b):
+        invoke("paired-lines", a, b, "--exclude", "*_test.py")
+        kwargs = paired_lines_function.call_args.kwargs
+        assert (kwargs["language"], kwargs["a"], kwargs["b"], kwargs["exclude"]) == ("python", a, b, ["*_test.py"])
+
+    def it_echoes_the_report_as_json(paired_lines_function, a, b):
+        assert json.loads(invoke("paired-lines", a, b).output) == PAIRED_LINES_REPORT
+
+    def it_does_not_run_the_git_diff_measure(git_diff_function, paired_lines_function, a, b):
+        invoke("paired-lines", a, b)
+        git_diff_function.assert_not_called()

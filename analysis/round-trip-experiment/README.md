@@ -10,6 +10,7 @@ starts a model.
 ```
 measure-code-distance levenshtein --language python|typescript --a <dir> --b <dir> [--exclude PATTERN ...]
 measure-code-distance git-diff    --language python|typescript --a <dir> --b <dir> [--exclude PATTERN ...]
+measure-code-distance paired-lines --language python|typescript --a <dir> --b <dir> [--exclude PATTERN ...]
 ```
 
 Two ways of scoring the same pair, both printing one JSON object and both exiting
@@ -91,6 +92,20 @@ the port moved or renamed is one rename, not an add and a delete.
   `identical + modified` is the size of the shared path set.
 - `formatter_failures`: `{"side": "a"|"b", "path": ...}` for each file, once per file
   however many of the language's formatter commands rejected it.
+
+### paired-lines
+
+Lines shared file by file. Both trees are normalized exactly as `git-diff` does. Files with no lines left take no part and are counted in `empty_a_count`, `empty_b_count`.
+
+For every pair of an `--a` file and a `--b` file, `shared` is the `--a` file's lines minus the deletions `git diff --no-index --numstat` reports between the two, and the pair's score is `2 * shared / (a lines + b lines)`. Files are paired one to one to maximise the total score (`scipy.optimize.linear_sum_assignment`). Equal scores go to the closer relative path by difflib ratio, then to path order; the tie-break never enters a reported number. A file left without a partner shares 0. One git process runs per pair.
+
+- `paired_shared_a_to_b`: mean over `--a` files of `shared / file lines`. `paired_shared_b_to_a`: the same over `--b` files.
+- `paired_shared_a_to_b_weighted`, `paired_shared_b_to_a_weighted`: total `shared` over total lines on that side.
+- `paired_count`, `unpaired_a_count`, `unpaired_b_count`, `a_file_count`, `b_file_count`: file counts, empty files excluded.
+- `pairs`: `[a path, b path, score, shared]` in `--a` path order.
+- `formatter_failures`: as in `git-diff`.
+
+All values are fractions from 0 to 1.
 
 ## reverse-port
 
