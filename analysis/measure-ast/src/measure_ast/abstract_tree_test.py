@@ -1,3 +1,5 @@
+import pytest
+
 from measure_ast.abstract_tree import abstract
 from measure_ast.languages import PYTHON, TYPESCRIPT
 
@@ -27,3 +29,15 @@ def describe_abstract():
 
     def it_keeps_structural_differences():
         assert tree(PYTHON, ".py", b"x = a\n") != tree(PYTHON, ".py", b"x = a.b\n")
+
+
+@pytest.mark.parametrize("spec,suffix,template", [
+    (PYTHON, ".py", "def compare(a, b):\n    return {expression}\n"),
+    (TYPESCRIPT, ".ts", "function compare(a, b) {{ return {expression}; }}"),
+])
+@pytest.mark.parametrize("left,right", [("a < b", "a <= b"), ("a + b", "a - b"), ("a == b", "a != b"), ("-a", "+a")])
+def test_operator_changes_have_nonzero_tree_edit_distance(spec, suffix, template, left, right):
+    from measure_ast.tree_edit_distance import tree_edit_distance
+    a = tree(spec, suffix, template.format(expression=left).encode())
+    b = tree(spec, suffix, template.format(expression=right).encode())
+    assert tree_edit_distance(a, b) > 0

@@ -5,7 +5,11 @@ from measure_ast.tree_edit_distance import LabelTree
 
 
 def abstract(node: Node, spec: LanguageSpec) -> LabelTree:
-    """Named nodes labelled by type alone; a literal is one leaf; comments are dropped."""
+    """Named node types plus operator spellings; literals are type-only leaves; comments are dropped."""
     if node.type in spec.literals:
         return (node.type, ())
-    return (node.type, tuple(abstract(child, spec) for child in node.named_children if child.type != "comment"))
+    # Operators are unnamed tree-sitter children; named_children alone loses them.
+    operators = [child.type for index, child in enumerate(node.children)
+                 if node.field_name_for_child(index) in {"operator", "operators"}]
+    label = node.type + (":" + " ".join(operators) if operators else "")
+    return (label, tuple(abstract(child, spec) for child in node.named_children if child.type != "comment"))
