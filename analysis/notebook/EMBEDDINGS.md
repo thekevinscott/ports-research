@@ -16,7 +16,7 @@ TypeScript. Everything else is excluded before normalization:
   `*_test.py`, `test_*.py`, `*.test.ts`, `*.spec.ts`
 - TypeScript ports additionally exclude `builder/` and `dev/`
 
-(`EXCLUDE_BY_LANGUAGE` in `analysis/notebook/runs.py`; walk in
+(`EXCLUDE_BY_LANGUAGE` in `analysis/notebook/src/corpus.py`; walk in
 `collect_files.py`.)
 
 ## Normalization

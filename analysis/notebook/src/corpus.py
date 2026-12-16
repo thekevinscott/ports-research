@@ -1,5 +1,7 @@
 """Shared corpus selection for the notebook and embedding pair export."""
 
+import shutil
+from fnmatch import fnmatch
 from pathlib import Path
 
 from dirsql._dirsql import DirSQL
@@ -14,13 +16,15 @@ EXPERIMENT = "v2-tests-configuration"
 REVERSE = ROOT / "analysis" / "round-trip-experiment" / "reverse"
 # The pinned gbnf reference, one package per language.
 REFERENCE = REFERENCE_CHECKOUT / "packages" / "gbnf"
-EXCLUDE = [
+GENERATED = [
     "node_modules",
     "__pycache__",
     ".venv",
     ".pytest_cache",
     "dist",
     "dev-deps",
+]
+TESTS = [
     "tests",
     "test",
     "integration-tests",
@@ -30,12 +34,32 @@ EXCLUDE = [
     "*.test.ts",
     "*.spec.ts",
 ]
+EXCLUDE = [*GENERATED, *TESTS]
 EXCLUDE_BY_LANGUAGE = {
     "python": EXCLUDE,
     "typescript": [*EXCLUDE, "builder", "dev"],
     # V2 names its typescript target "javascript".
     "javascript": [*EXCLUDE, "builder", "dev"],
 }
+PACKAGE_EXCLUDE = GENERATED
+
+
+def matches(relative: Path, patterns: list[str]) -> bool:
+    return any(fnmatch(part, pattern) for pattern in patterns for part in [str(relative), *relative.parts])
+
+
+def tests_view(source: Path, destination: Path, *, language: str) -> Path:
+    """Copy the test files under source into destination, keeping their relative paths."""
+    if destination.exists():
+        shutil.rmtree(destination)
+    destination.mkdir(parents=True)
+    for path in source.rglob("*"):
+        relative = path.relative_to(source)
+        if path.is_file() and matches(relative, TESTS) and not matches(relative, GENERATED):
+            (destination / relative).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, destination / relative)
+    return destination
+
 
 def runs_under(root, table, experiment, *, include_nonzero_exit=False):
     """Completed runs under root: every V1 run, and the V2 runs filed under the experiment."""
