@@ -1,10 +1,13 @@
+import json
 from pathlib import Path
 
 import numpy as np
 
 from measure_embedding.chamfer_distance import chamfer_distance
 from measure_embedding.load_lengths import load_lengths
+from measure_embedding.load_line_counts import load_line_counts
 from measure_embedding.load_unit_rows import load_unit_rows
+from measure_embedding.paired_similarity import paired_similarity
 
 
 def cosine_distance(u: np.ndarray, v: np.ndarray) -> float:
@@ -20,4 +23,11 @@ def compare_embeddings(*, a: Path, b: Path) -> dict:
         "mean_cosine_distance": cosine_distance(rows_a.mean(axis=0), rows_b.mean(axis=0)),
         "mean_nearest_file_distance": float(np.mean(1 - similarities.max(axis=1))),
         **chamfer_distance(rows_a, rows_b, load_lengths(a), load_lengths(b)),
+        **paired_similarity(
+            similarities,
+            json.loads((a / "index.json").read_text())["files"],
+            json.loads((b / "index.json").read_text())["files"],
+            load_line_counts(a),
+            load_line_counts(b),
+        ),
     }

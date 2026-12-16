@@ -37,3 +37,13 @@ reason = "the arithmetic over real numpy arrays is the unit; a mocked array woul
 path = "measure_embedding/load_lengths_test.py"
 rules = ["unmocked-collaborator"]
 reason = "reading a real index.json from a tmp directory is the unit; numpy is only the type the lengths come back as"
+
+[[python.exempt]]
+path = "measure_embedding/paired_similarity_test.py"
+rules = ["unmocked-collaborator"]
+reason = "the assignment over real numpy arrays is the unit; a mocked scipy would only restate the expected pairs"
+
+[[python.exempt]]
+path = "measure_embedding/load_line_counts_test.py"
+rules = ["unmocked-collaborator"]
+reason = "reading real source and .stripped files from a tmp directory is the unit; numpy is only the type the counts come back as"
