@@ -38,5 +38,17 @@ every row, and prints JSON:
 - `chamfer_b_to_a`: the same from `b`'s side.
 - `chamfer_distance`: the mean of the two directions.
 - `file_count_a`, `file_count_b`.
+- `pairs`: `[a_path, b_path, similarity]` in `a`'s file order. Files are
+  paired one to one to maximise total cosine similarity (optimal assignment).
+  A similarity tie goes to the closer pair of relative paths (difflib ratio),
+  then to file order.
+- `paired_similarity_a_to_b`: each file in `a` scores its pair's cosine
+  similarity, or 0 when unpaired, averaged over `a`. Higher is closer.
+- `paired_similarity_b_to_a`: the same from `b`'s side.
+- `paired_similarity_a_to_b_weighted`, `paired_similarity_b_to_a_weighted`:
+  the same, weighted by each file's line count in the text that was embedded:
+  `<relative/path>.stripped` when present, else the source under the index
+  `target`, which must still exist.
+- `paired_count`, `unpaired_a_count`, `unpaired_b_count`.
 
 Exits non-zero when the two indexes have different `dims`.

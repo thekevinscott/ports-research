@@ -129,6 +129,14 @@ def describe_compare():
             "chamfer_b_to_a",
             "file_count_a",
             "file_count_b",
+            "paired_similarity_a_to_b",
+            "paired_similarity_b_to_a",
+            "paired_similarity_a_to_b_weighted",
+            "paired_similarity_b_to_a_weighted",
+            "paired_count",
+            "unpaired_a_count",
+            "unpaired_b_count",
+            "pairs",
         }
         assert report["mean_cosine_distance"] == pytest.approx(1 - 2**-0.5)
         assert report["mean_nearest_file_distance"] == pytest.approx(0.5)
@@ -136,6 +144,11 @@ def describe_compare():
         assert report["chamfer_b_to_a"] == pytest.approx(0.0)
         assert report["chamfer_distance"] == pytest.approx(0.25)
         assert (report["file_count_a"], report["file_count_b"]) == (2, 1)
+        assert report["pairs"] == [["pkg/a.py", "c.py", pytest.approx(1.0)]]
+        assert report["paired_similarity_a_to_b"] == pytest.approx(0.5)
+        assert report["paired_similarity_b_to_a"] == pytest.approx(1.0)
+        assert report["paired_similarity_a_to_b_weighted"] == pytest.approx(0.5)
+        assert (report["paired_count"], report["unpaired_a_count"], report["unpaired_b_count"]) == (1, 1, 0)
 
     def it_reports_zero_distances_for_the_same_directory(run_cli, python_tree, tmp_path):
         run_cli(*embed_args(python_tree, tmp_path / "a"))

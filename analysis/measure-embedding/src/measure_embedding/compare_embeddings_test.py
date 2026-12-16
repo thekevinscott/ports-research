@@ -12,6 +12,7 @@ def write_embeddings(directory: Path, vectors: dict[str, list[float]], lengths: 
         path = directory / f"{relative}.npy"
         path.parent.mkdir(parents=True, exist_ok=True)
         np.save(path, np.array(vector, dtype=np.float32))
+        (directory / f"{relative}.stripped").write_text("x\n")
     index = {
         "language": "python",
         "target": "/t",
@@ -74,3 +75,14 @@ def describe_compare_embeddings():
         other = write_embeddings(tmp_path / "other", {"x.py": [1, 0]})
         with pytest.raises(ValueError, match="dims"):
             compare_embeddings(a=a, b=other)
+
+    def it_pairs_files_one_to_one_and_reports_their_similarities(a, b):
+        report = compare_embeddings(a=a, b=b)
+        assert report["pairs"] == [["pkg/a.py", "c.py", pytest.approx(1.0)]]
+        assert report["paired_similarity_a_to_b"] == pytest.approx(0.5)
+        assert report["paired_similarity_b_to_a"] == pytest.approx(1.0)
+        assert (report["paired_count"], report["unpaired_a_count"], report["unpaired_b_count"]) == (1, 1, 0)
+
+    def it_weights_the_paired_similarity_by_the_embedded_line_counts(a, b):
+        (a / "pkg" / "a.py.stripped").write_text("x\n" * 3)
+        assert compare_embeddings(a=a, b=b)["paired_similarity_a_to_b_weighted"] == pytest.approx(0.75)
