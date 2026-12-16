@@ -4,7 +4,8 @@ from unittest.mock import patch
 import pytest
 
 from src.Codebase import REFERENCE_CHECKOUT
-from src.corpus import codebases_under, runs_under
+from src.corpus import EXCLUDE, codebases_under, runs_under
+from src.corpus import tests_view as build_tests_view
 from src.run_table import runs_table
 
 V2_CONDITION = {
@@ -122,3 +123,44 @@ def describe_runs_under():
         write_v2_run(tmp_path / "v2-models-effort" / "runs" / "effort")
         runs = runs_under(tmp_path, runs_table(), EXPERIMENT)
         assert [run["run_id"] for run in runs] == ["v1"]
+
+
+def describe_EXCLUDE():
+    def it_keeps_generated_code_and_tests_out_of_the_library_view():
+        assert EXCLUDE == [
+            "node_modules",
+            "__pycache__",
+            ".venv",
+            ".pytest_cache",
+            "dist",
+            "dev-deps",
+            "tests",
+            "test",
+            "integration-tests",
+            "conftest.py",
+            "*_test.py",
+            "test_*.py",
+            "*.test.ts",
+            "*.spec.ts",
+        ]
+
+
+def describe_tests_view():
+    def it_copies_only_the_test_files_outside_generated_code(tmp_path):
+        source = tmp_path / "port"
+        kept = ["tests/x.py", "test_a.py", "a_test.py", "foo.test.ts", "integration-tests/y.ts"]
+        for relative in [*kept, "src/a.py", "node_modules/tests/z.py"]:
+            (source / relative).parent.mkdir(parents=True, exist_ok=True)
+            (source / relative).write_text(relative)
+        view = build_tests_view(source, tmp_path / "view")
+        assert sorted(str(f.relative_to(view)) for f in view.rglob("*") if f.is_file()) == sorted(kept)
+        assert (view / "tests" / "x.py").read_text() == "tests/x.py"
+
+    def it_replaces_an_existing_view(tmp_path):
+        source = tmp_path / "port"
+        source.mkdir()
+        (source / "test_a.py").write_text("a")
+        (tmp_path / "view").mkdir()
+        (tmp_path / "view" / "stale_test.py").write_text("old")
+        view = build_tests_view(source, tmp_path / "view")
+        assert [f.name for f in view.iterdir()] == ["test_a.py"]
