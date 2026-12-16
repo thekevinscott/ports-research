@@ -48,7 +48,7 @@ def matches(relative: Path, patterns: list[str]) -> bool:
     return any(fnmatch(part, pattern) for pattern in patterns for part in [str(relative), *relative.parts])
 
 
-def tests_view(source: Path, destination: Path, *, language: str) -> Path:
+def tests_view(source: Path, destination: Path) -> Path:
     """Copy the test files under source into destination, keeping their relative paths."""
     if destination.exists():
         shutil.rmtree(destination)

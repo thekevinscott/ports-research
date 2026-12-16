@@ -152,7 +152,7 @@ def describe_tests_view():
         for relative in [*kept, "src/a.py", "node_modules/tests/z.py"]:
             (source / relative).parent.mkdir(parents=True, exist_ok=True)
             (source / relative).write_text(relative)
-        view = build_tests_view(source, tmp_path / "view", language="python")
+        view = build_tests_view(source, tmp_path / "view")
         assert sorted(str(f.relative_to(view)) for f in view.rglob("*") if f.is_file()) == sorted(kept)
         assert (view / "tests" / "x.py").read_text() == "tests/x.py"
 
@@ -162,5 +162,5 @@ def describe_tests_view():
         (source / "test_a.py").write_text("a")
         (tmp_path / "view").mkdir()
         (tmp_path / "view" / "stale_test.py").write_text("old")
-        view = build_tests_view(source, tmp_path / "view", language="python")
+        view = build_tests_view(source, tmp_path / "view")
         assert [f.name for f in view.iterdir()] == ["test_a.py"]
