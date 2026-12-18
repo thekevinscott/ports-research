@@ -62,3 +62,8 @@ reason = "the graph is read off real python and typescript parses; the grammar's
 path = "measure_ast/call_paths_test.py"
 rules = ["unmocked-collaborator"]
 reason = "call paths are traced over call graphs of real parses; a hand-built graph would only restate the resolver"
+
+[[python.exempt]]
+path = "measure_ast/surface_similarity_test.py"
+rules = ["unmocked-collaborator"]
+reason = "The contract compares real parsed source trees; mocked syntax would not verify equivalence or distinction."
